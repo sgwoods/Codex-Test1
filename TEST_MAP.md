@@ -30,7 +30,8 @@ It writes screenshots and a hash-bound receipt without rebuilding the input.
 `node tools/harness/check-narrow-controls.js FROZEN_BUNDLE NEW_OUTPUT BASELINE_SUMMARY`
 checks eight portrait/landscape/desktop sizes, unchanged board geometry, control
 bounds/hit testing/Tab order, Pilot keyboard activation/close, return to movement
-and fire, and Help/Settings panel bounds. The baseline receipt comes from the
+and fire, Help/Settings panel bounds, and mouse-clicked mute/pause/replay rail
+buttons not keeping focus from gameplay Space, game-over Enter or replay Space. The baseline receipt comes from the
 unmodified build; it is a geometry oracle, not an accessibility pass. Physical
 touch, screen readers and real-device safe areas remain separate checks. The
 shortest portrait cases are390/620/621x500; arbitrary smaller screens are not

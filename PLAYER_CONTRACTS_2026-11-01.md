@@ -59,6 +59,20 @@ aria-hidden ancestors. Enter/Space on native toolbar buttons no longer bubble
 into game-start shortcuts; the pilot close button follows the same rule.
 Board/canvas geometry and desktop button rectangles remain unchanged.
 
+Review found a gap in that guard: Chrome focuses a toolbar button on mouse
+click, so later gameplay Space/Enter went to the button. Mid-game Space then
+toggled mute/pause again instead of firing, and game-over Enter and replay
+Space were also swallowed. The check only tested after clicking the canvas,
+so it missed this. Now a pointer press on a rail button does not move focus.
+Keyboard Tab/Enter/Space activation and panel focus are unchanged. The check
+now clicks mute and pause mid-game and fires with Space without clicking the
+canvas. It also tests game-over Enter after a mute click and replay Space
+after opening replays by mouse. With the base receipt, all eight sizes pass
+on the review build. The same build without the guard fails all seven
+compact cases at the pointer-focus assertion. That unguarded run had no
+receipt, so its desktop case stopped earlier at the retained logo overlap. The replay check opens
+an empty catalog; recorded-replay playback is not exercised.
+
 Specialist acceptance passes320x568,390x667,390x844,844x390 and1100x1000:
 60 movement checks and10 fire/release checks, keyboard reachability and Pilot,
 Help/Settings bounds. At320x568 there is13px between controls and board. The

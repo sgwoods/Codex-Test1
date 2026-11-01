@@ -14,7 +14,7 @@ const report={source:sourceIdentity(),build:JSON.parse(fs.readFileSync(path.join
   bundleHash:before.sha256,methodHash:digest(fs.readFileSync(__filename)),
   helperHash:digest(fs.readFileSync(require.resolve('./browser-check-util'))),cases:[],
   limitations:['Desktop Chrome viewport emulation, not physical touch or OS focus switching.',
-    'Offline disposable guest contexts; no authentication or score writes.',
+    'Offline disposable guest contexts; no authentication or remote score writes (game-over checks write only disposable local storage).',
     'Short real-time movement/fire checks, not full careers.',
     'Portrait support measured at width >=320 and height >=500; landscape at width >=621 and height >=390. Smaller sizes and nonzero safe-area insets are not qualified.']};
 const viewports=[{width:320,height:568},{width:390,height:844},{width:390,height:667},
@@ -42,9 +42,16 @@ async function tabTo(page,id){
   }
   throw Error(`Tab could not reach ${id}: ${visited.join(',')}`);
 }
+const ready=page=>page.waitForFunction(()=>{const s=window.__galagaHarness__.inputState();return s.started&&s.spawn<=0&&s.inputResetHoldT<=0;});
+async function fire(page){
+  const count=()=>page.evaluate(()=>window.__galagaHarness__.sessionEvents(256).filter(e=>e.type==='player_shot').length);
+  const start=await count();await page.keyboard.down('Space');await page.waitForTimeout(260);await page.keyboard.up('Space');
+  await page.waitForTimeout(80);const released=await count();await page.waitForTimeout(300);
+  const after=await count();assert(released>start);assert.equal(after,released);return{start,released,after};
+}
 async function movement(page){
   await page.locator('#c').click({position:{x:5,y:5}});
-  await page.waitForFunction(()=>{const s=window.__galagaHarness__.inputState();return s.started&&s.spawn<=0&&s.inputResetHoldT<=0;});
+  await ready(page);
   const moves=[];
   for(const key of ['ArrowLeft','ArrowRight','a','d','z','c']){
     const initial=await page.evaluate(()=>window.__galagaHarness__.inputState());
@@ -52,10 +59,7 @@ async function movement(page){
     const final=await page.evaluate(()=>window.__galagaHarness__.inputState()),delta=final.playerX-initial.playerX;
     moves.push({key,delta});assert(['ArrowLeft','a','z'].includes(key)?delta< -8:delta>8,`${key} delta ${delta}`);assert.deepEqual(final.keys,[]);
   }
-  const count=()=>page.evaluate(()=>window.__galagaHarness__.sessionEvents(256).filter(e=>e.type==='player_shot').length);
-  const start=await count();await page.keyboard.down('Space');await page.waitForTimeout(260);await page.keyboard.up('Space');
-  await page.waitForTimeout(80);const released=await count();await page.waitForTimeout(300);
-  const after=await count();assert(released>start);assert.equal(after,released);return{moves,fire:{start,released,after}};
+  return{moves,fire:await fire(page)};
 }
 async function main(){
   for(const viewport of viewports){
@@ -117,6 +121,32 @@ async function main(){
         await page.screenshot({path:path.join(out,`${name}-${panel}.png`)});
         await page.keyboard.press('Escape');await page.locator(`#${panel}`).waitFor({state:'hidden'});
       }
+      const focused=()=>page.evaluate(()=>document.activeElement?.id||'');
+      const pressed=id=>page.locator(`#${id}`).getAttribute('aria-pressed');
+      row.pointerToolbar=[];
+      for(const [id,clicks] of [['muteToggleBtn',1],['pauseToggleBtn',2]]){
+        for(let n=0;n<clicks;n++)await page.locator(`#${id}`).click();
+        const state=await pressed(id),focus=await focused();
+        assert.notEqual(focus,id,`${id} kept pointer focus`);
+        await ready(page);const shots=await fire(page);
+        assert.equal(await pressed(id),state,`Space re-activated ${id}`);
+        row.pointerToolbar.push({id,clicks,pressed:state,focus,fire:shots});
+      }
+      await page.evaluate(()=>window.__galagaHarness__.triggerRemoteScoreGameOver({score:100,stage:1}));
+      assert.equal((await page.evaluate(()=>window.__galagaHarness__.gameOverView())).phase,'results');
+      const muted=await pressed('muteToggleBtn');await page.locator('#muteToggleBtn').click();
+      assert.notEqual(await pressed('muteToggleBtn'),muted,'Mute click ignored at game over');
+      await page.keyboard.press('Enter');
+      row.gameOverEnter={focus:await focused(),view:await page.evaluate(()=>window.__galagaHarness__.gameOverView())};
+      assert.equal(row.gameOverEnter.view.phase,'scoreboard','Game-over Enter swallowed after toolbar click');
+      assert.notEqual(await pressed('muteToggleBtn'),muted,'Game-over Enter re-activated mute');
+      assert(!(await page.evaluate(()=>window.__galagaHarness__.inputState())).started,'Game-over Enter launched gameplay');
+      await page.locator('#movieDockBtn').click();await page.locator('#moviePanel').waitFor({state:'visible'});
+      assert.notEqual(await focused(),'movieDockBtn','Replay dock kept pointer focus');
+      await page.keyboard.press('Space');await page.waitForTimeout(80);
+      row.replaySpace={open:await page.evaluate(()=>window.isMoviePanelOpen())};
+      assert(row.replaySpace.open,'Replay Space re-activated dock button');
+      await page.keyboard.press('Escape');await page.locator('#moviePanel').waitFor({state:'hidden'});
       assert.deepEqual(row.errors,[]);row.passed=true;
     });}catch(error){row.error=String(error.stack||error);}
   }

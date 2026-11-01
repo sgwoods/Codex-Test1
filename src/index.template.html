@@ -21,8 +21,9 @@
   <div class="shellPanel shellBottom"></div>
 </div>
 <div id="playfieldFrame" aria-hidden="true"></div>
-<!-- Native toolbar activation must not bubble into the game's Enter/Space shortcuts. -->
-<div id="cabinetLeftFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
+<!-- Keyboard toolbar activation must not bubble into the game's Enter/Space shortcuts;
+     pointer activation must not move focus away from gameplay or replay. -->
+<div id="cabinetLeftFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()" onmousedown="if(event.target.closest('button'))event.preventDefault()">
   <div id="pickerDock">
     <button id="gamePickerDockBtn" type="button" aria-expanded="false" aria-controls="gamePickerModal" aria-label="Choose game" title="Choose Game">
       <span id="gamePickerDockIcon" class="dockIcon" aria-hidden="true">🚀</span>
@@ -35,7 +36,7 @@
     </button>
   </div>
 </div>
-<div id="cabinetRightFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
+<div id="cabinetRightFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()" onmousedown="if(event.target.closest('button'))event.preventDefault()">
   <div id="statusDock">
     <div id="dockQuickTools">
       <div class="dockToolGroup dockToolGroupPilot">
