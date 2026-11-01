@@ -21,7 +21,8 @@
   <div class="shellPanel shellBottom"></div>
 </div>
 <div id="playfieldFrame" aria-hidden="true"></div>
-<div id="cabinetLeftFrame" aria-hidden="true">
+<!-- Native toolbar activation must not bubble into the game's Enter/Space shortcuts. -->
+<div id="cabinetLeftFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
   <div id="pickerDock">
     <button id="gamePickerDockBtn" type="button" aria-expanded="false" aria-controls="gamePickerModal" aria-label="Choose game" title="Choose Game">
       <span id="gamePickerDockIcon" class="dockIcon" aria-hidden="true">🚀</span>
@@ -34,7 +35,7 @@
     </button>
   </div>
 </div>
-<div id="cabinetRightFrame" aria-hidden="true">
+<div id="cabinetRightFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
   <div id="statusDock">
     <div id="dockQuickTools">
       <div class="dockToolGroup dockToolGroupPilot">
@@ -485,7 +486,7 @@
           </div>
         </div>
       </div>
-      <button type="button" id="accountPanelClose" aria-label="Close pilot panel">×</button>
+      <button type="button" id="accountPanelClose" aria-label="Close pilot panel" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">×</button>
     </div>
     <div id="accountIdentityGrid">
       <div class="accountIdentityCard">

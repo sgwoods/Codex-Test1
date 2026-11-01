@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const {withHarnessPage} = require('./browser-check-util');
 const {createFrozenOutput} = require('./frozen-output');
 
@@ -13,6 +14,25 @@ function fixture(t) {
   fs.writeFileSync(path.join(bundle,'index.html'),'fixture');
   return {root,bundle};
 }
+
+test('preboot preferences initialize only the top window, not opaque child frames', async t => {
+  const {bundle}=fixture(t);
+  let initialize, argument;
+  const page={on(){},addInitScript:async(fn,arg)=>{initialize=fn;argument=arg;},
+    goto:async()=>{},waitForFunction:async()=>{}};
+  const context={newPage:async()=>page,close:async()=>{}};
+  const browser={newContext:async()=>context,close:async()=>{}};
+  const server={closeAllConnections(){},close:cb=>cb()};
+  await withHarnessPage({root:bundle,skipStart:true},async()=>{},
+    {startServer:async()=>({server,port:1234}),launch:async()=>browser});
+  const writes=[], top={}; top.top=top;
+  const source=`(${initialize.toString()})(argument)`;
+  vm.runInNewContext(source,{window:top,argument,localStorage:{setItem:(...args)=>writes.push(args)}});
+  assert.equal(writes.length,6);
+  const child={window:{top:{}},argument};
+  Object.defineProperty(child,'localStorage',{get(){throw new Error('opaque frame storage accessed');}});
+  assert.doesNotThrow(()=>vm.runInNewContext(source,child));
+});
 
 test('frozen output refuses symlink aliases into input without writing', t => {
   const {root,bundle} = fixture(t), alias = path.join(root,'alias');

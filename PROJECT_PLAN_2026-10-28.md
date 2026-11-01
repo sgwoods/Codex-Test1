@@ -70,7 +70,7 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | --- | --- | --- | --- |
 | G1. Small, trustworthy tests and effective parallel execution | Agents can select checks, isolate work and demonstrate useful delivery efficiency | Foundations/cancellation merged; bounded two-worker pilot measures1.66x throughput; general containment incomplete | P2, agent operating model |
 | G2. Executable documentation and compact project memory | Current claims fail visibly when stale; current priorities are distinct from history | Twelve claims, compact packet and checked archive/index integrated; ongoing upkeep | P2, P4 |
-| G3. Explicit persona/input contracts and credible capabilities | Testing, Watch and Rival share defined behavior; human-control differences and skill limits remain explicit | Refreshed100-career and natural lifecycle panels pass; exact Expert rule locally integrated; human boundary open | P1 |
+| G3. Explicit persona/input contracts and credible capabilities | Testing, Watch and Rival share defined behavior; human-control differences and skill limits remain explicit | Refreshed100-career and natural lifecycle panels merged in PR265; human extraction qualified locally, bot inertia blocked | P1 |
 | G4. Reproducible failures and first-divergence diagnostics | Replay real runtime behavior with sufficient identity and checkpoints to explain failures | Collision explained; clock/restart/transition repairs merged; reusable full-state replay incomplete | P1, P2 |
 | G5. Bounded data-only content authoring | Agents change supported content safely and refuse unsupported behavior | PR263/264 integrated; one named configuration has visual/input evidence; broader variants remain gated | P3, P2 |
 | G6. Shared reference evidence with provenance | Cross-project findings improve measured fidelity without importing unverified constants | Three-claim crosswalk and156-file downloaded iCloud restore verified; broader recovery remains open | P4, reference/conformance workflow |
@@ -97,9 +97,9 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | Minor goal | Status and next action | Acceptance evidence |
 | --- | --- | --- |
 | G3.1 Characterize automated versus human control | Initial probe and November1 forced-axis actual-source audit complete; shadow trajectories remain next | Expert reverses6.16 units immediately at1/60s while human still drifts3.437 units opposite requested direction in the measured fixture; not human-feasibility proof |
-| G3.2 Qualify the narrow Expert safety candidate | November1 frozen build1257 panel passes; exact helper/dispatch locally integrated after independent review | Matched median102,020, reserved97,780; preserve regressing93007 and three censored Expert runs;115 source/collider tests and combined-build seed pass |
+| G3.2 Qualify the narrow Expert safety candidate | November1 frozen build1257 panel passes; exact helper/dispatch merged in PR265 | Matched median102,020, reserved97,780; preserve regressing93007 and three censored Expert runs;115 source/collider tests and combined-build seed pass |
 | G3.3 Full-persona and real-mode nonregression | Refreshed100 careers pass; natural1800-second Watch/Rival matrix passes12 cases/14 comparisons | Quiet/repeat/held equality within arm/mode; natural handoff and manual-owner updates observed. P1 idle, not human-feasibility or cross-mode trajectory equality |
-| G3.4 Decide input migration and skill-ladder scope | Decision pending after G3.1-G3.3; keep migration separate from policy tuning | Approved capability criteria and any migration's matched movement/collision/score/audio/human-feel acceptance; Wizard remains a later unranked stress-test option |
+| G3.4 Decide input migration and skill-ladder scope | Human-only calculation extraction qualified locally; do not enable bot inertia with the frozen predictor | 17,010 exact oracle cases, mixed traces and retained Expert career equality; six false-safe inertial endpoints require predictor alignment before migration/lifecycle/career qualification; Wizard remains unranked and deferred |
 
 ### G4: Reproducible Failures And Diagnostics
 
@@ -125,18 +125,18 @@ Any rule-changing variant needs distinct identity and scoring eligibility first.
 | Minor goal | Status and next action | Acceptance evidence |
 | --- | --- | --- |
 | G6.1 Cross-project reference crosswalk | Complete for three source-level claims in October30 phase review | Preserved revision/hash; cadence and no-fire agreement; non-perfect settlement discrepancy recorded without changing scoring |
-| G6.2 Measurement-led fidelity and defect work | November1 audio cancellation race reproduced and repaired locally; historical wrong-asset claim unproven | Real decoded-buffer identity and restart baseline failure/fix pass; no waveform or phrase retuning; see player-quality report |
+| G6.2 Measurement-led fidelity and defect work | Cancellation repair merged in PR265;20 controlled playback/recording observations retained | Current ending fits7s recorder window; Enter name-entry audio continues2.008-2.026s beyond recording. Bounded tail repair proposed; full-phrase/wrong-asset claim still unproven |
 | G6.3 Recoverable private evidence | Bounded scope complete November1: user-downloaded iCloud archive restored,156 files verified,138 JSON parsed | Archive SHA-256 and restored content verified; full lost-machine/password-manager recovery and broader archive coverage remain open |
 
 ## Current Recommended Order
 
-PR264 is merged (`b17c5d63`) and the bounded [iCloud restore](ICLOUD_RECOVERY_2026-10-31.md)
-is verified. The current [November1 cycle](PLAYER_QUALITY_2026-11-01.md) prioritizes
-player-quality repairs, then natural persona qualification. Audio cancellation,
-Rival HUD ownership and exact Expert integration now have local evidence.
-Finish reviewed integration, then separately qualify shared movement execution
-before recalibrating skill labels. Repair narrow board/toolbar accessibility and
-measure the full final-loss audio phrase; follow with a bounded Guardians
+PR265 is merged (`3439042e`) and the bounded [iCloud restore](ICLOUD_RECOVERY_2026-10-31.md)
+is verified. The [follow-through](PLAYER_CONTRACTS_2026-11-01.md) preserves human
+movement, repairs narrow toolbar access and measures actual ending/recording timing.
+Finish reviewed integration, then align private predictors with inertial movement
+before changing runtime bots or skill labels. Separately repair the demonstrated
+name-entry recording omission with bounded cancellation semantics; obtain original
+gameplay phrase boundaries before audio crop changes. Follow with a bounded Guardians
 core-loop slice. General containment/full-state replay remain open;
 the completed adoption packets do not imply those broader goals are complete.
 The following dated checkpoints preserve their historical state.

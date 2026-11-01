@@ -1,5 +1,9 @@
 # Work History Index
 
+- [Player contracts follow-through, November 1](PLAYER_CONTRACTS_2026-11-01.md):
+  PR265 merge, human movement extraction, bot-inertia diagnostic, narrow controls
+  and measured ending-audio follow-through. Current-cycle acceptance is explicit.
+
 Current instructions and next actions live in [Active Work](ACTIVE_WORK.md) and
 the [plan of record](PROJECT_PLAN_2026-10-28.md). The records below are historical
 evidence. Old pending tasks, permissions and release decisions are not revived

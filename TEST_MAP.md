@@ -27,11 +27,35 @@ before navigation. Offline account-field enabling is explicitly a DOM fixture,
 not authentication evidence. Inaccessible controls are failed coverage, not passes.
 It writes screenshots and a hash-bound receipt without rebuilding the input.
 
+`node tools/harness/check-narrow-controls.js FROZEN_BUNDLE NEW_OUTPUT BASELINE_SUMMARY`
+checks eight portrait/landscape/desktop sizes, unchanged board geometry, control
+bounds/hit testing/Tab order, Pilot keyboard activation/close, return to movement
+and fire, and Help/Settings panel bounds. The baseline receipt comes from the
+unmodified build; it is a geometry oracle, not an accessibility pass. Physical
+touch, screen readers and real-device safe areas remain separate checks. The
+shortest portrait cases are390/620/621x500; arbitrary smaller screens are not
+qualified by this matrix.
+
 `node tools/harness/check-reference-audio-lifecycle.js INSTRUMENTED_BUNDLE NEW_OUTPUT`
 checks real decoded buffer identity and delayed ending cancellation on restart.
 It requires a private fixture exposing `window.__qualityAudio`, never a public
 runtime export. Unit regressions run without private audio files in `test:sim`.
 Browser audio-node assertions do not establish speaker output or full-phrase fidelity.
+
+`node tools/harness/measure-player-movement-contract.js NEW_OUTPUT_PARENT`
+executes the frozen Expert policy, proposed inertial movement and actual colliders
+for six mirrored/timestep counterexamples. A completed diagnostic is not a
+qualified bot migration. `player-movement.test.js` separately checks the extracted
+human calculation against the frozen3439042e oracle and real ownership adapter.
+
+`node tools/harness/measure-ending-audio.js BUNDLE NEW_OUTPUT [matrix|enter-tail]`
+copies an existing private harness build and inserts a retained lexical fixture.
+It measures real final-loss handlers, WebAudio start/end/stop, bus PCM and native
+recording in offline disposable contexts. Controlled collisions and mocked score
+rank are not natural-career or authentication evidence. The offline Python
+`analyze-ending-audio.py RUN NEW_OUTPUT` requires NumPy, Pillow and ffmpeg; its
+signal tests run separately from the Node suite. The archived method/asset hashes
+and callback limitations must accompany any result. No runtime retuning is done.
 
 `node tools/harness/check-natural-persona-lifecycle.js --repo REPO --bundle CLEAN_BUILD1257 --policy FROZEN_POLICY --out NEW_OUTPUT`
 qualifies the private Expert experiment from natural Stage1 starts in Watch and

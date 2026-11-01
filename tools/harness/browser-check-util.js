@@ -142,6 +142,7 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
     if(cfg.extendFirst !== undefined) testCfg.extendFirst = Math.max(0, cfg.extendFirst || 0);
     if(cfg.extendRecurring !== undefined) testCfg.extendRecurring = Math.max(0, cfg.extendRecurring || 0);
     await page.addInitScript(local => {
+      if(window !== window.top)return;
       localStorage.setItem('auroraGalacticaAutoVideo', '0');
       localStorage.setItem('auroraGalacticaTestCfg', JSON.stringify(local.testCfg));
       localStorage.setItem('auroraGalacticaHarnessSeed', String(local.seed >>> 0));
