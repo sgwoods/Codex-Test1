@@ -277,7 +277,7 @@ npm run local:stop
 ### Shared Localhost Agreement
 
 Aurora owns ports **8780-8789**, with **8785** preferred, bound only to
-`127.0.0.1`. A restart reuses the recorded port when possible, then tries8785,
+`127.0.0.1`. A verified live-server replacement reuses its recorded port when possible, then tries8785,
 then the remaining ports in ascending order. When all are busy it reports
 holding processes through `lsof`; unavailable process inspection is explicit.
 It never reclaims foreign listeners. Legacy800x servers without matching
@@ -286,10 +286,14 @@ It never reclaims foreign listeners. Legacy800x servers without matching
 The foreground command serves the existing `dist/dev` build; it does not build,
 start the log viewer/dashboard, or publish. `local:resume` is a compatibility
 alias for this safe restart. Ctrl-C cleans up only its own state. `/whoami`
-reports project, port, PID, start identity, build version, build shortSHA,
-checkoutSHA and serving root. Missing build metadata is reported as unknown,
-not inferred from the checkout. Every HTML response gets a local-only title,
-favicon and small project/port/version header. Files on disk are unchanged.
+reports project, port, PID, start identity, version (served short commit, falling
+back to checkout), separate buildVersion, shortSHA, checkoutSHA and serving root.
+Missing buildVersion is unknown. Dead/stale state does not give its port priority.
+Every HTML response gets a local-only title, favicon and small project/port/version
+header. The header hides on overlap with HUD, playfield or controls, in fullscreen,
+or when a visible canvas has no known frame; title/favicon remain available.
+Placement guards have unit coverage, not browser layout qualification. Files on
+disk are unchanged.
 
 `audio:lab`, `youtube:player-demo` and `log-viewer` now safely refuse standalone
 startup, including direct invocation of their server files. They do not bind

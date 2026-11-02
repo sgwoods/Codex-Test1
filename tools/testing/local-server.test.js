@@ -64,6 +64,27 @@ test('HTML title survives runtime title changes, injection is local and escaped'
   vm.runInNewContext(output.match(/<script>([\s\S]*?)<\/script>/)[1],{document,MutationObserver:class{constructor(cb){callback=cb;}observe(){}}});
   callback();assert.equal(document.title,'aurora :8785');
 });
+test('local label hides on protected overlap, unknown canvas and fullscreen',()=>{
+  const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+  const node=r=>({style:{},getBoundingClientRect:()=>r});
+  const label=node(rect(0,0,200,18)),control=node(rect(10,0,40,30));
+  let nodes=[],canvas=null,frame=null;
+  const document={querySelector:s=>s==='[data-aurora-local]'?label:s==='canvas'?canvas:frame,querySelectorAll:()=>nodes,
+    defaultView:{getComputedStyle:()=>({display:'block',visibility:'visible',opacity:'1'})},body:{classList:{contains:()=>false}}};
+  api.updateLocalLabel(document);assert.equal(label.style.visibility,'visible');
+  nodes=[control];api.updateLocalLabel(document);assert.equal(label.style.visibility,'hidden');
+  nodes=[];canvas=node(rect(0,0,390,600));api.updateLocalLabel(document);assert.equal(label.style.visibility,'hidden');
+  frame=node(rect(10,50,300,450));nodes=[frame];api.updateLocalLabel(document);assert.equal(label.style.visibility,'visible');
+  document.fullscreenElement=canvas;api.updateLocalLabel(document);assert.equal(label.style.visibility,'hidden');
+});
+test('whoami version falls back to checkout only when served short commit is absent',async t=>{
+  const f=fixture(t);fs.writeFileSync(path.join(f.root,'build-info.json'),JSON.stringify({version:'release-only'}));
+  const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));
+  try {
+    const who=await api.request(state.port);assert.match(who.version,/^[a-f0-9]{8,}$/);
+    assert.equal(who.version,who.checkoutSHA);assert.equal(who.buildVersion,'release-only');
+  } finally {await api.stopRecorded(state);await child.done;}
+});
 test('recorded foreign PID, non-answer and out-of-block state never receive signals',async t=>{
   let signals=0;
   const server=await listen(t,(_req,res)=>res.end(JSON.stringify({project:'foreign',pid:process.pid})) ,8785);
@@ -93,7 +114,7 @@ test('real CLI serves loopback identity, containment and safe shutdown; restart 
   const f=fixture(t),before=fs.readFileSync(path.join(f.root,'index.html'));let child=launch(f);await ready(child);
   t.after(async()=>{if(fs.existsSync(f.state)){const state=JSON.parse(fs.readFileSync(f.state));await api.stopRecorded(state);}});
   let state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.port,8785);assert.equal(state.pid,child.pid);
-  const who=await api.request(state.port);assert.equal(who.project,'aurora');assert.equal(who.version,'test.1');assert.equal(who.shortSHA,'1234abcd');assert(!('token' in who));
+  const who=await api.request(state.port);assert.equal(who.project,'aurora');assert.equal(who.version,'1234abcd');assert.equal(who.buildVersion,'test.1');assert.equal(who.shortSHA,'1234abcd');assert(!('token' in who));
   for(const file of ['/','/other.html']){const res=await fetchLocal(state.port,file);assert.equal(res.status,200);assert.match(res.body,/<title>aurora :8785<\/title>/);assert(res.body.includes('data-aurora-local'));}
   fs.writeFileSync(path.join(f.dir,'secret'),'SECRET');fs.symlinkSync(path.join(f.dir,'secret'),path.join(f.root,'escape'));
   fs.symlinkSync(f.dir,path.join(f.root,'outside'));
@@ -129,10 +150,10 @@ test('all-busy bind simulation reports holders and never attempts outside block'
   assert.deepEqual(attempts.map(x=>x.port),[8785,8780,8781,8782,8783,8784,8786,8787,8788,8789]);
   assert(attempts.every(x=>x.host==='127.0.0.1'));assert(!fs.existsSync(f.state));
 });
-test('dead recorded PID reuses upper boundary; cleanup cannot erase replacement state',async t=>{
+test('dead recorded PID falls back to default; cleanup cannot erase replacement state',async t=>{
   const f=fixture(t);fs.mkdirSync(path.dirname(f.state));
   fs.writeFileSync(f.state,JSON.stringify({project:'aurora',pid:2147483647,port:8789,started:'old',token:'a'.repeat(64)}));
-  const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.port,8789);
+  const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.port,8785);
   const replacement={...state,token:'b'.repeat(64)};fs.writeFileSync(f.state,JSON.stringify(replacement));
   await api.stopRecorded(state);await child.done;assert.deepEqual(JSON.parse(fs.readFileSync(f.state)),replacement);
 });
@@ -164,7 +185,7 @@ test('machine status uses recorded agreement identity, not legacy ports or cwd g
   const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));
   try {
     const result=await common.localServiceStatus(f.config);
-    assert.equal(result.game.identity.pid,child.pid);assert.equal(result.game.identity.version,'test.1');
+    assert.equal(result.game.identity.pid,child.pid);assert.equal(result.game.identity.version,'1234abcd');assert.equal(result.game.identity.buildVersion,'test.1');
     assert.equal(result.game.url,'http://127.0.0.1:8785/');assert.equal(result.game.root_ok,false);assert.equal(result.game.ok,false);
   } finally { await api.stopRecorded(state);await child.done; }
 });

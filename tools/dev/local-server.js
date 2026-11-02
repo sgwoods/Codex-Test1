@@ -106,12 +106,31 @@ function holders(){
   catch(e){ return e.stdout?.toString().trim() || 'Listener process details unavailable (lsof absent or denied).'; }
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function updateLocalLabel(document){
+  const label = document.querySelector('[data-aurora-local]');
+  if(!label) return;
+  const box = label.getBoundingClientRect();
+  const visible = node => {
+    const style = document.defaultView.getComputedStyle(node), rect = node.getBoundingClientRect();
+    return style.display !== 'none' && style.visibility !== 'hidden' && +style.opacity !== 0 && rect.width > 0 && rect.height > 0;
+  };
+  const nodes = [...document.querySelectorAll('#hud,#playfieldFrame,button,input,select,textarea,[role="button"],[role="dialog"]')].filter(visible);
+  const intersects = nodes.some(node => {
+    const r = node.getBoundingClientRect();
+    return box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top;
+  });
+  // A full-window canvas has no safe inferred gameplay rectangle until its frame exists.
+  const canvas = document.querySelector('canvas'), frame = document.querySelector('#playfieldFrame');
+  const unknownCanvas = canvas && visible(canvas) && (!frame || !visible(frame));
+  const visibility = document.fullscreenElement || document.body.classList.contains('arcadeFullscreenActive') || intersects || unknownCanvas ? 'hidden' : 'visible';
+  if(label.style.visibility !== visibility) label.style.visibility = visibility;
+}
 function inject(html, identity){
   const title = escapeHtml(`${PROJECT} :${identity.port}`);
   html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi, '');
   html = html.replace(/<link\b(?=[^>]*\brel\s*=\s*["'][^"']*\bicon\b)[^>]*>/gi, '');
   const head = `<title>${title}</title><link rel="icon" href="/__aurora_favicon.svg"><script>(()=>{const title='aurora :${identity.port}';new MutationObserver(()=>{if(document.title!==title)document.title=title}).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script>`;
-  const banner = `<div data-aurora-local style="position:fixed;top:0;left:0;z-index:2147483647;font:11px monospace;background:#fff;color:#111;padding:2px 5px;pointer-events:none">${title} ${escapeHtml(identity.version)} ${escapeHtml(identity.shortSHA)}</div>`;
+  const banner = `<header data-aurora-local style="position:fixed;top:0;left:0;max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;visibility:hidden;z-index:2147483647;font:11px monospace;background:#fff;color:#111;padding:2px 5px;pointer-events:none">${title} ${escapeHtml(identity.version)}</header><script>(()=>{const update=${updateLocalLabel.toString()};let queued=false;const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update(document)})}};new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});addEventListener('resize',schedule);document.addEventListener('fullscreenchange',schedule);schedule()})();</script>`;
   html = /<head\b[^>]*>/i.test(html) ? html.replace(/<head\b[^>]*>/i, '$&'+head) : head+html;
   return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, '$&'+banner) : html+banner;
 }
@@ -173,9 +192,10 @@ async function start({config = path.join(os.homedir(),'.config'), root = path.jo
       const build = json(path.join(root,'build-info.json')) || {};
       let shortSHA = 'unknown';
       try { shortSHA = execFileSync('git',['rev-parse','--short=8','HEAD'],{cwd:repo,encoding:'utf8'}).trim(); } catch {}
-      identity = {project:PROJECT, port:DEFAULT, pid:process.pid, version:build.version || 'unknown', shortSHA:build.shortCommit || 'unknown', checkoutSHA:shortSHA, started:new Date().toISOString(), root};
+      identity = {project:PROJECT, port:DEFAULT, pid:process.pid, version:build.shortCommit || shortSHA, buildVersion:build.version || 'unknown', shortSHA:build.shortCommit || shortSHA, checkoutSHA:shortSHA, started:new Date().toISOString(), root};
     }
     const old = json(stateFile);
+    const verifiedReplacement = old ? await matches(old) : false;
     await stopRecorded(old);
     if(stop){ if(old && json(stateFile)?.token === old.token) fs.rmSync(stateFile,{force:true}); return null; }
     await register(config,repo,warn);
@@ -184,7 +204,7 @@ async function start({config = path.join(os.homedir(),'.config'), root = path.jo
     let closing = false;
     const shutdown = () => { if(closing) return; closing = true; server.close(() => { cleanup(); process.off('SIGTERM', shutdown); process.off('SIGINT', shutdown); process.off('exit',cleanup); }); server.closeAllConnections(); };
     const server = createServer(root,identity,token,shutdown);
-    const order = [...new Set([...(old && PORTS.includes(old.port) ? [old.port] : []),DEFAULT,...PORTS])];
+    const order = [...new Set([...(verifiedReplacement ? [old.port] : []),DEFAULT,...PORTS])];
     for(const port of order){
       identity.port = port;
       try {
@@ -212,5 +232,5 @@ async function main(args = process.argv.slice(2)){
   const running = await start(options);
   console.log(running ? `aurora running at http://${HOST}:${running.identity.port}/` : 'aurora recorded server stopped (or already exited)');
 }
-module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, matches, stopRecorded, createServer, inject, status, start, main, lock};
+module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, matches, stopRecorded, createServer, inject, updateLocalLabel, status, start, main, lock};
 if(require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
