@@ -7,7 +7,7 @@ const { writePortableSummary, portablePath } = require('./summary-path-util');
 const { ensureUsableVideoArtifact } = require('./video-artifact-util');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { listenHarness, localUrl } = require('../dev/harness-server');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -462,7 +462,7 @@ async function main(){
   const initAutoVideo = spec.autoVideo === false ? '0' : '1';
 
   const { server, port } = await serve(appRoot);
-  let browser;
+  let browser, primaryError;
 
   try{
     browser = await launchHarnessBrowser({ headed: !!args.headed });
@@ -564,10 +564,8 @@ async function main(){
     writePortableSummary(path.join(outDir, 'summary.json'), summary);
     summary.latest = writeLatestRunArtifacts(outBase, outDir, summary);
     console.log(JSON.stringify(summary, null, 2));
-  } finally {
-    try { if(browser) await browser.close(); }
-    finally { server.close(); }
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => {

@@ -165,6 +165,39 @@ test('CSP fixture source hash is unchanged but decorated HTTP bytes are explicit
     assert.match(res.body,/<script>/); // Requires browser CSP validation, not an equivalence assertion.
   } finally {await close(s);}
 });
+for(const failure of ['launch','newContext-and-close']){
+  test(`actual input-mapping caller releases identity on ${failure} and preserves primary error`,async t=>{
+    const f=fixture(t), s=new FakeServer(), primary=Error(failure);
+    const {main}=require('../harness/check-input-mapping');
+    let closed=false;
+    await assert.rejects(main({root:f.root,startServer:()=>listenHarness(s,f),launch:async()=>{
+      if(failure==='launch')throw primary;
+      return {newContext:async()=>{throw primary;},close:async()=>{closed=true;throw Error('secondary browser close');}};
+    }}),error=>error===primary);
+    assert(!s.listening);assert(!fs.existsSync(f.state));assert(!fs.existsSync(f.lock));
+    assert.equal(closed,failure!=='launch');
+  });
+}
+test('cleanup attempts server after context and browser rejection and reports failure', async()=>{
+  const {closeHarness}=require('../dev/harness-server'),calls=[];
+  await assert.rejects(closeHarness({close:async()=>{calls.push('browser');throw Error('browser');}},
+    {closeAllConnections(){calls.push('connections');},close(cb){calls.push('server');cb(Error('server'));}},
+    undefined,{close:async()=>{calls.push('context');throw Error('context');}}),
+  error=>error instanceof AggregateError && error.errors.length===3);
+  assert.deepEqual(calls,['context','browser','connections','server']);
+});
+test('explicit audio fixture executes public-safe availability without changing Host or source file',()=>{
+  const {publicSafeAudioFixture}=require('../harness/analyze-aurora-foreground-audio-balance');
+  const file=path.resolve(__dirname,'../../src/js/00-boot.js');
+  const source=fs.readFileSync(file,'utf8');
+  const original=source.match(/function referenceAudioPubliclyAvailable\(\)\{[\s\S]*?\n\}/)[0];
+  const context={BUILD_INFO:{publicArtifactBoundaryEnabled:true,releaseChannel:'development'},location:{hostname:'127.0.0.1'}};
+  assert.equal(vm.runInNewContext(original+';referenceAudioPubliclyAvailable()',context),true);
+  assert.equal(vm.runInNewContext(publicSafeAudioFixture(original)+';referenceAudioPubliclyAvailable()',context),false);
+  assert.equal(context.location.hostname,'127.0.0.1');assert.equal(fs.readFileSync(file,'utf8'),source);
+  assert.throws(()=>publicSafeAudioFixture('unrecognized bundle'),/exactly one/);
+  assert.throws(()=>publicSafeAudioFixture(original+original),/exactly one/);
+});
 test('real fixture serves identity and injected HTML; never touches PHP8787', {skip:process.env.AURORA_HARNESS_REAL_FIXTURE !== '1'}, async t => {
   const shared=path.join(os.homedir(),'.config/aurora');
   if(fs.existsSync(path.join(shared,'server.json'))||fs.existsSync(path.join(shared,'server.lock'))) { t.skip('Human preview/lease exists; no real fixture');return; }

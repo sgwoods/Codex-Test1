@@ -5,7 +5,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { listenHarness, localUrl } = require('../dev/harness-server');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -487,8 +487,9 @@ async function main(){
   const outDir = path.join(OUT_ROOT, `${stamp}-${commit}`);
   ensureDir(outDir);
   const { server, port } = await serve(APP_ROOT);
-  const browser = await launchHarnessBrowser();
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser();
     const windows = [];
     for(const [windowId, scenarioName] of Object.entries(WINDOW_SCENARIOS)){
       if(selected.size && !selected.has(windowId)) continue;
@@ -545,10 +546,8 @@ async function main(){
     }
     fs.writeFileSync(path.join(outDir, 'README.md'), `${lines.join('\n')}\n`);
     console.log(JSON.stringify({ ok: true, outDir, summary }, null, 2));
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => {

@@ -5,7 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const { createHash } = require('node:crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { listenHarness, localOrigin } = require('../dev/harness-server');
+const { listenHarness, closeHarness, localOrigin } = require('../dev/harness-server');
 const rootAt = process.argv.indexOf('--root');
 const root = path.resolve(rootAt >= 0 ? process.argv[rootAt + 1] : 'dist/dev');
 const out = path.resolve('private-artifacts/password-recovery-oct17/browser', rootAt >= 0 ? 'explicit' : 'dev');
@@ -69,9 +69,7 @@ function providerFixture(){
       res.end(bytes);
     });
   });
-  await listenHarness(server, {root});
-  const origin = localOrigin(server.address().port, { browser: true });
-  let browser;
+  let browser, primaryError;
   const errors = [];
   const report = { build: info.label, channel: info.releaseChannel, source: info.commit,
     bundleHash: createHash('sha256').update(fs.readFileSync(path.join(root, 'index.html'))).digest('hex'),
@@ -79,6 +77,8 @@ function providerFixture(){
     limitations: ['Synthetic Supabase factory; no credentials, email tokens or real account mutation.',
       'Proves built UI/event handling, not live emailed-link or provider acceptance.'] };
   try{
+    await listenHarness(server, {root});
+    const origin = localOrigin(server.address().port, { browser: true });
     browser = await launchHarnessBrowser();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, serviceWorkers: 'block' });
     await context.addInitScript(providerFixture);
@@ -153,10 +153,10 @@ function providerFixture(){
     assert.equal(fixture.updates, 3); assert.equal(fixture.creates, 1); assert.deepEqual(errors, []);
     assert.deepEqual(fixture.unexpected, []);
     Object.assign(report, { ok: true, fixture, errors });
-  }catch(error){ report.ok = false; report.failure = String(error.stack); process.exitCode = 1; }
+  }catch(error){ primaryError = error; report.ok = false; report.failure = String(error.stack); process.exitCode = 1; }
   finally{
-    fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2), { mode: 0o600 });
-    if(browser)await browser.close(); await new Promise(resolve => server.close(resolve));
+    try { fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2), { mode: 0o600 }); }
+    finally { await closeHarness(browser, server, primaryError); }
   }
   console.log(JSON.stringify(report, null, 2));
 })().catch(error => { console.error(error); process.exitCode = 1; });

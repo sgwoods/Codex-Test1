@@ -4,7 +4,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { DIST_DEV } = require('../build/paths');
 const { SYSTEM_CHROME, launchHarnessBrowser } = require('./browser-launch');
-const { listenHarness, localUrl } = require('../dev/harness-server');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -102,7 +102,7 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
     throw new Error(`Built app not found at ${appRoot}. Run "npm run build" first.`);
   }
   const { server, port } = await startServer(appRoot);
-  let browser, context;
+  let browser, context, primaryError;
   try{
     browser = await launch(cfg);
     context = await browser.newContext({
@@ -166,18 +166,8 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
       }, testCfg.extendFirst !== undefined ? { extendFirst: testCfg.extendFirst } : {}, testCfg.extendRecurring !== undefined ? { extendRecurring: testCfg.extendRecurring } : {}));
     }
     return await fn({ page, context, browser, port, root: appRoot });
-  } finally {
-    try {
-      await context?.close();
-    } finally {
-      try {
-        await browser?.close();
-      } finally {
-        server.closeAllConnections();
-        await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
-      }
-    }
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError, context); }
 }
 
 async function waitForHarness(page, predicate, timeoutMs = 4000, intervalMs = 50){

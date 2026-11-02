@@ -6,7 +6,7 @@ const assert = require('assert/strict');
 const { createHash } = require('crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_BETA } = require('../build/paths');
-const { listenHarness, localUrl } = require('../dev/harness-server');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 const { ensureLaneBuildFresh } = require('./browser-check-util');
 
 const args = process.argv.slice(2);
@@ -23,7 +23,7 @@ const APP_ROOT = exactPackage ? fs.realpathSync(args[rootIndex + 1]) : DIST_BETA
 function fail(message, payload){
   console.error(message);
   if(payload) console.error(JSON.stringify(payload, null, 2));
-  process.exit(1);
+  throw new Error(message);
 }
 
 function mime(file){
@@ -71,9 +71,9 @@ async function main(){
     && !html.includes('scoreTableQuery(gameKey).insert(payload)')
     && html.includes("return !!LEADERBOARD.user?.id;");
   const { server, port } = await serve(APP_ROOT);
-  const browser = await launchHarnessBrowser();
-
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1800 } });
     const page = await context.newPage();
     await page.goto(localUrl(port, '/index.html', { browser: true }), { waitUntil: 'networkidle' });
@@ -123,10 +123,8 @@ async function main(){
       'Account check changed the package');
     console.log(JSON.stringify({ ok: true, exactPackage, bundleHash, ...result }, null, 2));
     await context.close();
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => fail(err && err.stack || String(err)));

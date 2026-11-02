@@ -182,4 +182,19 @@ function listenHarness(server, {root, config = path.join(os.homedir(), '.config'
   })();
   return ready;
 }
-module.exports = {listenHarness, LOCAL_BIND_HOST, localOrigin, localUrl};
+async function closeHarness(browser, server, primaryError, context){
+  const errors = [];
+  for(const resource of [context, browser]){
+    try { await resource?.close(); } catch(error){ errors.push(error); }
+  }
+  try {
+    server.closeAllConnections?.();
+    await new Promise((resolve,reject)=>server.close(error=>error ? reject(error) : resolve()));
+  } catch(error){ errors.push(error); }
+  if(errors.length){
+    if(primaryError){
+      console.error('Harness cleanup also failed:', ...errors);
+    } else throw new AggregateError(errors, 'Harness cleanup failed');
+  }
+}
+module.exports = {listenHarness, closeHarness, LOCAL_BIND_HOST, localOrigin, localUrl};
