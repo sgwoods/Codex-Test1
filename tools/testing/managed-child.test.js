@@ -152,6 +152,63 @@ test('late worker error preserves timeout and cleanup uncertainty', { skip: proc
   assert.equal(result.cleanup.status, 'incomplete');
 });
 
+for (const state of ['absent', 'zombie', 'live', 'inspection-failure']) {
+  test(`EPERM requires subsequent termination evidence: ${state}`, { timeout: 4000 }, async () => {
+    const child = new EventEmitter(); child.pid = 20000001;
+    let reads = 0, stopped = false;
+    const sent = [];
+    const result = await managedNode([], { timeout: 1 }, async () => {
+      reads++;
+      if (stopped && state === 'inspection-failure') throw new Error('snapshot unavailable');
+      return [
+        { pid: process.pid, parent: 1, group: 20000003, state: 'S' },
+        ...(!stopped || state !== 'absent' ? [{ pid: child.pid, parent: process.pid, group: child.pid,
+          state: stopped && state === 'zombie' ? 'Z' : 'S' }] : []),
+        { pid: 20000004, parent: 1, group: 20000004, state: 'S' },
+      ];
+    }, { spawn: () => child, signal: (target, name) => {
+      sent.push(target);
+      if (!stopped) { stopped = true; child.emit('close', null, name); }
+      const error = new Error('kill EPERM'); error.code = 'EPERM'; throw error;
+    } });
+    assert(reads >= 2);
+    assert(sent.every(pid => Math.abs(pid) === child.pid), 'Never signal unrelated fixture');
+    assert.match(result.error.message, /timed out/);
+    assert.equal(result.cleanup.detachedDescendants, 'not-verifiable');
+    const verified = state === 'absent' || state === 'zombie';
+    assert.equal(result.cleanup.status, verified ? 'verified' : 'incomplete');
+    assert(result.cleanup.signalErrors.length > 0);
+    assert(result.cleanup.signalErrors.every(e => e.resolvedBySnapshot === verified));
+    if (!verified) assert.match(result.error.message, /kill EPERM/);
+  });
+}
+
+test('snapshot begun before EPERM cannot resolve the failed signal', { timeout: 4000 }, async () => {
+  const child = new EventEmitter(); child.pid = 20000001;
+  const supervisor = { pid: process.pid, parent: 1, group: 20000003, state: 'S' };
+  let pendingRead, armed = false, failed = false, readsAfterFailure = 0;
+  const started = performance.now();
+  const result = await managedNode([], { timeout: 1 }, async () => {
+    if (failed) { readsAfterFailure++; throw new Error('No fresh snapshot'); }
+    // Keep a read in flight across the independent 500ms kill timer.
+    if (performance.now() - started >= 350) {
+      armed = true;
+      return new Promise(resolve => { pendingRead = resolve; });
+    }
+    return [supervisor, { pid: child.pid, parent: process.pid, group: child.pid, state: 'S' }];
+  }, { spawn: () => child, signal: (_, name) => {
+    if (name !== 'SIGKILL') return;
+    failed = true;
+    pendingRead?.([supervisor]);
+    child.emit('close', null, name);
+    const error = new Error('kill EPERM'); error.code = 'EPERM'; throw error;
+  } });
+  assert(armed && readsAfterFailure > 0);
+  assert.equal(result.cleanup.status, 'incomplete');
+  assert.match(result.error.message, /No fresh snapshot/);
+  assert(result.cleanup.signalErrors.every(e => !e.resolvedBySnapshot));
+});
+
 test('supervisor preserves normal status and launch errors', { skip: process.platform === 'win32' }, async () => {
   const result = await managedNode(['-e', 'process.exit(7)'], { timeout: 5000, stdio: 'ignore' });
   assert.equal(result.status, 7);
@@ -271,7 +328,7 @@ test('interrupt terminates a detached SIGTERM-resistant descendant too', { skip:
   });
   assert.match(result.error.message, /^Interrupted browser run;/);
   assert.match(result.error.message, /cannot verify unobserved detached descendants/);
-  assert.equal(result.cleanup.status, 'verified');
+  assert.equal(result.cleanup.status, 'verified', result.error?.message);
   const row = processTable().find(row => row.pid === pid);
   assert(!row || row.state.startsWith('Z'), `Descendant ${pid} survived: ${row?.state}`);
 });
@@ -291,7 +348,7 @@ test('timeout also kills a child created by a detached shutdown handler', { skip
   const parent = `const cp=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(detached)}],{detached:true,stdio:'ignore'});require('node:fs').writeFileSync(${JSON.stringify(pidFile)},String(cp.pid));setInterval(()=>{},1000);`;
   const result = await managedNode(['-e', parent], { timeout: 1000, stdio: 'ignore' });
   assert.match(result.error.message, /^Browser run timed out after 1000ms;/);
-  assert.equal(result.cleanup.status, 'verified');
+  assert.equal(result.cleanup.status, 'verified', result.error?.message);
   const rows = processTable();
   for (const file of [pidFile, lateFile]) {
     const pid = Number(fs.readFileSync(file, 'utf8'));
