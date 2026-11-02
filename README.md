@@ -65,15 +65,14 @@ If you are looking for the active issue tracker, use:
 ## Live Lanes
 
 - local `localhost`:
-  - `http://localhost:8000/`
+  - `http://127.0.0.1:8785/` preferred; use the URL printed by `npm run local:restart`
 - hosted `/dev`:
   - `https://sgwoods.github.io/Aurora-Galactica/dev/`
 - hosted `/beta`:
   - `https://sgwoods.github.io/Aurora-Galactica/beta/`
 - hosted `/production`:
   - `https://sgwoods.github.io/Aurora-Galactica/`
-- local log viewer:
-  - `http://localhost:4311/`
+- local log viewer: standalone startup disabled pending agreement migration
 
 ## First-Class Hosted Documentation
 
@@ -258,22 +257,74 @@ store, point `AURORA_PRIVATE_REFERENCE_AUDIO_ROOT` at the machine-local
 npm run machine:audio:bootstrap
 ```
 
-2. Start the local game and log viewer together:
+2. Start or replace the recorded local game server (foreground):
 
 ```bash
-npm run local:resume
+npm run local:restart
 ```
 
 3. Open:
 
-- `http://localhost:8000/`
-- `http://localhost:4311/`
+- `http://127.0.0.1:8785/` (use the exact URL printed at startup).
 
-To stop the tracked local services cleanly:
+To inspect all registered projects or stop only the verified Aurora server:
 
 ```bash
+npm run local:status
 npm run local:stop
 ```
+
+### Shared Localhost Agreement
+
+Aurora owns ports **8780-8789**, with **8785** preferred, bound only to
+`127.0.0.1`. A restart reuses the recorded port when possible, then tries8785,
+then the remaining ports in ascending order. When all are busy it reports
+holding processes through `lsof`; unavailable process inspection is explicit.
+It never reclaims foreign listeners. Legacy800x servers without matching
+`/whoami` identity are not stopped or migrated automatically.
+
+The foreground command serves the existing `dist/dev` build; it does not build,
+start the log viewer/dashboard, or publish. `local:resume` is a compatibility
+alias for this safe restart. Ctrl-C cleans up only its own state. `/whoami`
+reports project, port, PID, start identity, build version, build shortSHA,
+checkoutSHA and serving root. Missing build metadata is reported as unknown,
+not inferred from the checkout. Every HTML response gets a local-only title,
+favicon and small project/port/version header. Files on disk are unchanged.
+
+`audio:lab`, `youtube:player-demo` and `log-viewer` now safely refuse standalone
+startup, including direct invocation of their server files. They do not bind
+their old ports. Machine status/doctor use the recorded agreement identity;
+another checkout's build is reported as a root mismatch. Machine bootstrap no
+longer starts services automatically: after building, run `local:restart`
+explicitly in another terminal and rerun status. Setup reports this next step
+when readiness is incomplete, rather than launching or killing legacy servers.
+
+Shared state is `~/.config/aurora/server.json` (mode0600); registration is
+`~/.config/local-ports.tsv`, with columns `name`, `ports`, `default`, `repo`.
+Other rows/comments are retained and overlapping reservations warn. Status
+probes every registered block for matching `/whoami`, reporting port/version
+or an explicit unverified/non-answering status, without changing registration.
+
+Replacement requires the recorded live PID and matching project/port/start
+identity. An authenticated loopback POST requests graceful stop. Bounded
+SIGTERM/SIGKILL escalation rechecks that same identity before each signal;
+non-answering or foreign processes are never signaled. The stop endpoint rejects
+GET, missing credentials, browser-origin requests and non-loopback Host values.
+Random credentials stay in the private state file, never `/whoami` or HTML.
+Project and registry directory locks serialize writers. A crashed lock is not
+automatically stolen: inspect its owner before manually removing it.
+
+For isolated checks, use `--config-dir /absolute/temporary/config` and
+`--root /absolute/built/site` after the npm command's `--`. Do not point tests
+at the real config. `npm run test:local-server` uses temporary config and real
+loopback HTTP/child processes, never browsers. It needs8780/8785/8789 free for
+specific fixtures; existing listeners elsewhere in the block are left alone.
+The all-busy case uses a bind simulation and never touches the known unrelated
+PHP listener on8787. No real user-config approval is implied by test success.
+Static serving denies traversal, dot paths and symlinks escaping the serving
+root. The build tree is trusted local input, not a concurrently hostile
+filesystem; no OS-level sandbox is claimed. Port status is identity discovery,
+not proof of ownership against a malicious same-user process.
 
 Automated browser harnesses use Playwright-managed Chromium, not the user's
 installed Google Chrome. In Codex Desktop on macOS, run browser-backed harnesses

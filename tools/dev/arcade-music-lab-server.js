@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('./refuse-legacy-server')('Arcade Music Lab');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');

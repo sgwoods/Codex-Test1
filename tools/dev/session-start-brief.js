@@ -38,6 +38,7 @@ function gitLine(args){
 
 function localServiceSummary(service, fallbackLabel){
   if(!service) return `${fallbackLabel}: unknown`;
+  if(service.supported === false) return `${fallbackLabel}: unsupported (${service.message})`;
   const state = service.ok ? 'running' : (service.reachable ? 'reachable but mismatched' : 'not running');
   return `${fallbackLabel}: ${state} (${service.url})`;
 }
@@ -146,7 +147,7 @@ async function main(){
   printSection('Helpful Commands', [
     'npm run machine:status',
     'npm run release:show-authority',
-    'npm run local:resume',
+    'npm run local:restart',
     'npm run harness:run:guardians-fullrun',
     'npm run harness:check:portable-paths'
   ]);

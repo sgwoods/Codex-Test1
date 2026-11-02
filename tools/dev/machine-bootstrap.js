@@ -53,9 +53,7 @@ async function main(){
   actions.push('npm run machine:ensure-browser');
   runCommandOrThrow('npm', ['run', 'build'], 'npm run build');
   actions.push('npm run build');
-  runCommandOrThrow('npm', ['run', 'local:resume'], 'npm run local:resume');
-  actions.push('npm run local:resume');
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  console.log('Local server startup is explicit: run npm run local:restart in another terminal. No legacy services were started or stopped.');
 
   const successfulAt = new Date().toISOString();
   writeJson(MACHINE_PROFILE_FILE, buildMachineProfile(identity, checks, successfulAt));
@@ -73,7 +71,7 @@ async function main(){
     public_sync: snapshot.public_sync,
     ran: actions,
     warnings,
-    next: snapshot.next
+    next: ['npm run local:restart', ...snapshot.next]
   }, null, 2));
   if(!ok){
     process.exit(1);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+require('../dev/refuse-legacy-server')('Log viewer');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');

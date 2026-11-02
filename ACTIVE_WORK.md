@@ -101,6 +101,13 @@ writes, database changes, hosted publication or new beta decision authorized.
 
 ## Next Minor Goals
 
+Isolated localhost agreement implementation, November2: branch
+`codex/aurora-localhost-agreement`, baseline3439042e. Loopback8780-8789,
+verified-PID replacement, shared registration and local response identity added.
+Focused15/15 tests use temporary config; legacy auxiliary launchers now refuse.
+No real config migration, legacy800x
+shutdown, browser qualification or release gate claimed. Lead owns integration.
+
 1. Review/merge PR265 after final documentation validation; no deployment implied.
 2. G3.4: separately qualify a shared human/automated movement executor before
    retuning the skill ladder. Measured Expert reverses instantly; humans retain

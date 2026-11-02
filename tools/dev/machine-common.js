@@ -6,7 +6,7 @@ const http = require('http');
 const https = require('https');
 const { execFileSync, spawnSync } = require('child_process');
 const { ROOT } = require('../build/paths');
-const { localUrl } = require('./local-host-config');
+const agreement = require('./local-server');
 
 const MACHINE_PROFILE_FILE = path.join(ROOT, '.machine-profile.json');
 const RELEASE_AUTHORITY_FILE = path.join(ROOT, 'release-authority.json');
@@ -279,17 +279,21 @@ async function localServiceDetail({ url, port }){
   };
 }
 
-async function localServiceStatus(){
+async function localServiceStatus(config = path.join(os.homedir(), '.config')){
+  const state = readJsonIfExists(path.join(config, 'aurora/server.json'));
+  const verified = await agreement.matches(state);
+  const identity = verified ? await agreement.request(state.port) : null;
+  const sameIdentity = identity?.project === 'aurora' && identity.pid === state?.pid && identity.started === state?.started;
+  const rootOk = !!sameIdentity && identity.root === path.join(ROOT, 'dist/dev');
   return {
-    game: await localServiceDetail({
-      url: localUrl(8000, '/', { browser: true }),
-      port: 8000
-    }),
-    viewer: await localServiceDetail({
-      url: localUrl(4311, '/api/runs', { browser: true }),
-      port: 4311
-    }),
-    state_dir: LOCAL_SERVICES_DIR
+    game: {ok:rootOk, reachable:!!sameIdentity,
+      root_ok:rootOk,
+      url:sameIdentity ? `http://127.0.0.1:${state.port}/` : null,
+      identity:sameIdentity ? identity : null,
+      message:sameIdentity ? 'Verified localhost agreement identity' : 'No verified recorded server; run npm run local:restart'},
+    viewer: {ok:false, supported:false, reachable:false, url:null,
+      message:'Legacy auxiliary server disabled; not probed or stopped'},
+    state_dir:path.join(config,'aurora')
   };
 }
 
