@@ -1,5 +1,6 @@
-const LOCAL_BIND_HOST = process.env.AURORA_LOCAL_BIND_HOST || '127.0.0.1';
-const LOCAL_BROWSER_HOST = process.env.AURORA_LOCAL_BROWSER_HOST || 'localhost';
+// Shared localhost agreement: neither listeners nor browser URLs accept host overrides.
+const LOCAL_BIND_HOST = '127.0.0.1';
+const LOCAL_BROWSER_HOST = '127.0.0.1';
 
 function normalizePathname(pathname = '/'){
   if(!pathname) return '/';

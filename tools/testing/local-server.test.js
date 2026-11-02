@@ -10,16 +10,33 @@ const {spawn} = require('node:child_process');
 const api = require('../dev/local-server');
 const cli = path.resolve(__dirname,'../dev/local-server.js');
 const sleep = ms => new Promise(r => setTimeout(r,ms));
-function temp(t){ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aurora-server-test-')); t.after(()=>fs.rmSync(dir,{recursive:true,force:true})); return dir; }
+test.before(async()=>{
+  for(const port of [8780,8785,8789]){
+    const server=http.createServer();
+    await new Promise((resolve,reject)=>{
+      server.once('error',()=>reject(Error(`Localhost tests require free127.0.0.1:${port}; existing owner was not stopped. Close your preview explicitly or use isolated CI.`)));
+      server.listen(port,'127.0.0.1',()=>server.close(resolve));
+    });
+  }
+});
+function temp(t){
+  const dir=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'aurora-server-test-')));
+  t.after(async()=>{
+    const state=path.join(dir,'config/aurora/server.json');
+    if(fs.existsSync(state))await api.stopRecorded(JSON.parse(fs.readFileSync(state)));
+    fs.rmSync(dir,{recursive:true,force:true});
+  });
+  return dir;
+}
 function fixture(t){
   const dir=temp(t),root=path.join(dir,'site'),config=path.join(dir,'config');fs.mkdirSync(root);fs.mkdirSync(config);
   fs.writeFileSync(path.join(root,'index.html'),'<html><head><title>Old</title><link rel="icon" href="old.ico"></head><body>game</body></html>');
   fs.writeFileSync(path.join(root,'other.html'),'<html><head><title>Other</title></head><body>other</body></html>');
-  fs.writeFileSync(path.join(root,'build-info.json'),JSON.stringify({version:'test.1',shortCommit:'1234abcd'}));
+  fs.writeFileSync(path.join(root,'build-info.json'),JSON.stringify({version:'package.1',versionLine:'test.1',shortCommit:'1234abcd',dirty:true}));
   return {dir,root,config,state:path.join(config,'aurora/server.json')};
 }
-function launch(f,args=[]){
-  const child=spawn(process.execPath,[cli,'--config-dir',f.config,'--root',f.root,...args],{stdio:['ignore','pipe','pipe']});
+function launch(f,args=[],entrypoint=cli){
+  const child=spawn(process.execPath,[entrypoint,'--config-dir',f.config,'--root',f.root,...args],{stdio:['ignore','pipe','pipe']});
   child.output='';child.stdout.on('data',b=>child.output+=b);child.stderr.on('data',b=>child.output+=b);
   child.done=new Promise(resolve=>child.on('exit',(code,signal)=>resolve({code,signal,output:child.output})));
   return child;
@@ -40,8 +57,8 @@ async function listen(t,handler,port){
 }
 function fetchLocal(port,url='/',options={}){
   return new Promise((resolve,reject)=>{
-    const req=http.request({host:'127.0.0.1',port,path:url,...options},res=>{let body='';res.on('data',b=>body+=b);res.on('end',()=>resolve({status:res.statusCode,body,headers:res.headers}));});
-    req.on('error',reject);req.end();
+    const req=http.request({host:'127.0.0.1',port,path:url,agent:false,...options},res=>{let body='';res.on('data',b=>body+=b);res.on('end',()=>resolve({status:res.statusCode,body,headers:res.headers}));});
+    req.on('error',reject);req.end(options.body);
   });
 }
 
@@ -54,9 +71,32 @@ test('registry preserves other projects, header and comments; warns on overlap; 
   assert.equal(lines[0],api.HEADER);assert(lines.includes(other));assert(lines.includes('# preserved'));
   assert.equal(lines.filter(l=>l.startsWith('aurora\t')).length,1);assert.equal(warnings.length,2);
 });
+test('local host configuration ignores external and localhost environment overrides',()=>{
+  const source=fs.readFileSync(path.resolve(__dirname,'../dev/local-host-config.js'),'utf8'),module={exports:{}};
+  vm.runInNewContext(source,{module,process:{env:{AURORA_LOCAL_BIND_HOST:'0.0.0.0',AURORA_LOCAL_BROWSER_HOST:'localhost'}}});
+  assert.equal(module.exports.LOCAL_BIND_HOST,'127.0.0.1');assert.equal(module.exports.LOCAL_BROWSER_HOST,'127.0.0.1');
+  assert.equal(module.exports.localUrl(8785,'/',{browser:true}),'http://127.0.0.1:8785/');
+});
+test('active harness identity refuses preview replacement without stop request',async t=>{
+  const f=fixture(t),state={project:'aurora',mode:'harness',pid:process.pid,port:8785,started:'fixture',token:'a'.repeat(64)},posts=[];
+  fs.mkdirSync(path.dirname(f.state));fs.writeFileSync(f.state,JSON.stringify(state));
+  await listen(t,(req,res)=>{if(req.method==='POST')posts.push(req.url);res.end(JSON.stringify(state));},8785);
+  try {
+    const refused=await launch(f).done;assert.equal(refused.code,1);assert.match(refused.output,/Active harness/);assert.deepEqual(posts,[]);
+  } finally {fs.rmSync(f.state);}
+});
 test('busy lock is bounded and never stolen',async t=>{
   const file=path.join(temp(t),'lock');fs.mkdirSync(file);
   await assert.rejects(api.lock(file,()=>assert.fail('entered'),50),/Lock busy/);assert(fs.existsSync(file));
+});
+test('suite preflight fails without disturbing an existing preview owner',async t=>{
+  await listen(t,(_req,res)=>res.end('existing-owner'),8785);
+  const env={...process.env};delete env.NODE_TEST_CONTEXT;
+  const child=spawn(process.execPath,['--test',__filename],{env,stdio:['ignore','pipe','pipe']});
+  let output='';child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
+  const code=await new Promise(resolve=>child.once('exit',resolve));
+  assert.equal(code,1,output);assert.match(output,/existing owner was not stopped/);
+  assert.equal((await fetchLocal(8785)).body,'existing-owner');
 });
 test('HTML title survives runtime title changes, injection is local and escaped',()=>{
   const output=api.inject('<head><title>old</title></head><body>game</body>',{port:8785,version:'<unsafe>',shortSHA:'abcd'});
@@ -105,11 +145,19 @@ test('escalation reverifies identity after grace; changed identity prevents sign
   await assert.rejects(api.stopRecorded(state,{waitMs:10,signal:()=>signals++}),/identity no longer verified/);
   assert.equal(signals,0);
 });
-test('escalation is bounded and uses only the reverified recorded PID',async t=>{
-  const state={project:'aurora',pid:process.pid,port:8785,started:'now',token:'a'.repeat(64)},signals=[];
-  await listen(t,(req,res)=>res.end(JSON.stringify(req.method==='POST'?{stopping:true}:state)),8785);
+test('escalation requests authenticated self-stop without parent termination signals',async t=>{
+  const state={project:'aurora',pid:process.pid,port:8785,started:'now',token:'a'.repeat(64)},signals=[],requests=[];
+  await listen(t,(req,res)=>{requests.push({url:req.url,token:req.headers['x-aurora-stop-token']});res.end(JSON.stringify(req.method==='POST'?{stopping:true,forced:req.url==='/__aurora_force_stop'}:state));},8785);
   await assert.rejects(api.stopRecorded(state,{waitMs:1,signal:(pid,sig)=>signals.push([pid,sig])}),/did not exit/);
-  assert.deepEqual(signals,[[process.pid,'SIGTERM'],[process.pid,'SIGKILL']]);
+  assert.deepEqual(signals,[]);assert.equal(requests.filter(r=>r.url==='/__aurora_force_stop'&&r.token===state.token).length,1);
+});
+test('force-stop authenticates and invokes only server-local selfKill after acknowledgement',async t=>{
+  const f=fixture(t);let killed=0;
+  const server=api.createServer(f.root,{port:8785},'secret',()=>{}, {selfKill:()=>killed++});
+  await listen(t,server.listeners('request')[0],8785);
+  assert.equal((await fetchLocal(8785,'/__aurora_force_stop',{method:'POST'})).status,403);assert.equal(killed,0);
+  assert.equal((await fetchLocal(8785,'/__aurora_force_stop',{method:'POST',headers:{'x-aurora-stop-token':'secret'}})).status,200);
+  await sleep(0);assert.equal(killed,1);
 });
 test('real CLI serves loopback identity, containment and safe shutdown; restart reuses port',async t=>{
   const f=fixture(t),before=fs.readFileSync(path.join(f.root,'index.html'));let child=launch(f);await ready(child);
@@ -171,18 +219,64 @@ test('status checks all registered blocks without modifying config',async t=>{
   const result=await api.status(config);assert.equal(result.length,2);assert.equal(result[0].servers.length,0);assert.equal(result[1].servers[0].version,'other-v2');
   assert.equal(fs.readFileSync(file,'utf8'),text);
 });
-test('legacy auxiliary entrypoints refuse before filesystem or network side effects',()=>{
-  for(const relative of ['../dev/arcade-music-lab-server.js','../dev/youtube-player-demo-server.js','../log-viewer/server.js']){
-    const source=fs.readFileSync(path.resolve(__dirname,relative),'utf8');
-    assert.throws(()=>vm.runInNewContext(source,{require:name=>{
-      if(name.endsWith('/refuse-legacy-server'))return require('../dev/refuse-legacy-server');
-      throw Error('Unexpected side effect dependency: '+name);
-    }}),/standalone listener disabled/);
+test('supported wrappers replace one preview through game, lab, demo and viewer modes',async t=>{
+  const f=fixture(t);fs.copyFileSync(path.join(f.root,'index.html'),path.join(f.root,'share-embed-responsive.html'));
+  fs.writeFileSync(path.join(f.root,'server.js'),'not a public viewer asset');
+  let child=launch(f);await ready(child);
+  t.after(async()=>{if(fs.existsSync(f.state))await api.stopRecorded(JSON.parse(fs.readFileSync(f.state)));});
+  for(const [mode,relative] of [['lab','../dev/arcade-music-lab-server.js'],['demo','../dev/youtube-player-demo-server.js'],['viewer','../log-viewer/server.js'],['game','../dev/local-resume.js']]){
+    const old=child;child=launch(f,[],path.resolve(__dirname,relative));await ready(child);await old.done;
+    const state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.pid,child.pid);assert.equal(state.port,8785);
+    assert.equal((await api.request(state.port)).mode,mode);assert.equal((await fetchLocal(state.port)).status,200);
+    if(mode==='viewer')assert.equal((await fetchLocal(state.port,'/server.js')).status,403);
   }
+  // Missing lab assets cannot stop a working game preview.
+  const missing=path.join(f.dir,'missing-lab');fs.mkdirSync(missing);
+  const failed=await launch({...f,root:missing},[],path.resolve(__dirname,'../dev/arcade-music-lab-server.js')).done;
+  assert.equal(failed.code,1);assert.match(failed.output,/existing preview was not replaced/);
+  assert.equal((await api.request(8785)).pid,child.pid);
+  for(const kind of ['directory','outside-symlink']){
+    const entry=path.join(missing,'index.html');
+    if(kind==='directory')fs.mkdirSync(entry);else fs.symlinkSync(path.join(f.root,'index.html'),entry);
+    const bad=await launch({...f,root:missing},[],path.resolve(__dirname,'../dev/arcade-music-lab-server.js')).done;
+    assert.equal(bad.code,1);assert.match(bad.output,/regular contained file/);assert.equal((await api.request(8785)).pid,child.pid);
+    fs.rmSync(entry,{recursive:true});
+  }
+  await api.stopRecorded(JSON.parse(fs.readFileSync(f.state)));await child.done;
+});
+test('viewer API confines artifacts and preserves authorized clip/issue actions',async t=>{
+  const f=fixture(t),artifacts=path.join(f.dir,'harness-artifacts'),run=path.join(artifacts,'run');fs.mkdirSync(run,{recursive:true});
+  const outside=path.join(f.dir,'private.json');fs.writeFileSync(outside,'{"secret":true}');
+  fs.writeFileSync(path.join(run,'summary.json'),JSON.stringify({files:[outside],state:{score:42}}));
+  fs.symlinkSync(outside,path.join(run,'escape.json'));
+  const issued=[];const app=require('../log-viewer/server').createApp({repo:f.dir,issueCreator:p=>{issued.push(p);return{url:'fixture-issue'};}});
+  const server=api.createServer(f.root,{project:'aurora',port:8785,pid:process.pid,version:'fixture'},'token',()=>{}, {app,publicFiles:['index.html']});
+  await listen(t,server.listeners('request')[0],8785);
+  const runs=JSON.parse((await fetchLocal(8785,'/api/runs')).body);assert.equal(runs.runs[0].score,42);
+  const detail=JSON.parse((await fetchLocal(8785,'/api/run?dir=run')).body);assert.equal(detail.session,null);
+  for(const url of ['/artifacts/run/escape.json','/api/run?dir=../','/server.js'])assert([403,404].includes((await fetchLocal(8785,url)).status));
+  const body=JSON.stringify({dataUrl:'data:image/png;base64,aGVsbG8=',runId:'fixture'});
+  assert.equal((await fetchLocal(8785,'/api/clips',{method:'POST',body})).status,403);
+  const headers={'x-aurora-action':'1',Origin:'http://127.0.0.1:8785'};
+  const clip=await fetchLocal(8785,'/api/clips',{method:'POST',headers,body});assert.equal(clip.status,200);
+  assert(fs.existsSync(JSON.parse(clip.body).file));
+  assert.equal((await fetchLocal(8785,'/api/issues',{method:'POST',headers:{...headers,Origin:'http://foreign'},body:'{"title":"test"}'})).status,403);
+  const issue=await fetchLocal(8785,'/api/issues',{method:'POST',headers,body:'{"title":"test"}'});assert.equal(issue.status,200);assert.equal(issued.length,1);
+});
+test('non-HTML HEAD reads no body; GET streams with Content-Length',async t=>{
+  const f=fixture(t),file=path.join(f.root,'clip.webm');fs.writeFileSync(file,Buffer.alloc(4096,42));
+  const server=api.createServer(f.root,{port:8785},'token',()=>{});await listen(t,server.listeners('request')[0],8785);
+  const read=fs.promises.readFile,stream=fs.createReadStream;let streams=0;
+  fs.promises.readFile=async function(target,...args){assert.notEqual(target,file,'Binary asset buffered');return read.call(this,target,...args);};
+  fs.createReadStream=function(target,...args){if(target===file)streams++;return stream.call(this,target,...args);};
+  try {
+    const head=await fetchLocal(8785,'/clip.webm',{method:'HEAD'});assert.equal(head.body,'');assert.equal(head.headers['content-length'],'4096');assert.equal(streams,0);
+    const get=await fetchLocal(8785,'/clip.webm');assert.equal(get.body.length,4096);assert.equal(streams,1);
+  }finally{fs.promises.readFile=read;fs.createReadStream=stream;}
 });
 test('machine status uses recorded agreement identity, not legacy ports or cwd guesses',async t=>{
   const f=fixture(t),common=require('../dev/machine-common');
-  const empty=await common.localServiceStatus(f.config);assert.equal(empty.game.ok,false);assert.equal(empty.viewer.supported,false);
+  const empty=await common.localServiceStatus(f.config);assert.equal(empty.game.ok,false);assert.equal(empty.viewer.supported,true);
   const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));
   try {
     const result=await common.localServiceStatus(f.config);
@@ -200,4 +294,12 @@ test('bootstrap does not launch foreground server or unsupported auxiliaries',as
   await sleep(0);
   assert(commands.length>0);assert(!commands.some(command=>command.some(arg=>/^local:|http.server/.test(arg))));
   assert(messages.some(message=>message.includes('No legacy services were started or stopped')));
+});
+test('repository and private roots are refused before replacing a preview',async t=>{
+  const f=fixture(t);
+  const result=await launch({...f,root:path.resolve(__dirname,'../..')}).done;
+  assert.equal(result.code,1);assert.match(result.output,/Refusing broad/);
+  const secret=path.join(f.dir,'private-artifacts');fs.mkdirSync(secret);fs.writeFileSync(path.join(secret,'index.html'),'secret');
+  const privateResult=await launch({...f,root:secret}).done;assert.equal(privateResult.code,1);assert.match(privateResult.output,/Refusing broad/);
+  assert(!fs.existsSync(f.state));
 });

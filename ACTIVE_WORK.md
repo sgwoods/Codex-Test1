@@ -104,7 +104,8 @@ writes, database changes, hosted publication or new beta decision authorized.
 Isolated localhost agreement implementation, November2: branch
 `codex/aurora-localhost-agreement`, baseline3439042e. Loopback8780-8789,
 verified-PID replacement, shared registration and local response identity added.
-Focused17/17 tests use temporary config; legacy auxiliary launchers now refuse.
+Auxiliary modes now share the singleton;24 focused checks use temporary config.
+Harness ephemeral listeners remain a separate unmodified compliance gap.
 No real config migration, legacy800x
 shutdown, browser qualification or release gate claimed. Lead owns integration.
 

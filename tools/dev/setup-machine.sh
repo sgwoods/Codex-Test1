@@ -285,7 +285,7 @@ echo
 echo "Local development URLs:"
 echo "  Game:   use the URL printed by npm run local:restart (127.0.0.1:8785 preferred)"
 echo "  Status: npm run local:status"
-echo "  Legacy viewer and auxiliary servers are disabled until migrated."
+echo "  Viewer/lab/demo commands select a mode on the same shared server."
 echo
 echo "For future sessions, the one-step refresh command is:"
 echo "  cd \"$TARGET_DIR\""

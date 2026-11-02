@@ -11,8 +11,13 @@ npm run youtube:player-demo
 Then open:
 
 ```text
-http://localhost:8311/
+http://127.0.0.1:8785/ (use the printed URL)
 ```
+
+This selects demo mode on the shared Aurora singleton, replacing its verified
+preview. No8311 listener is started. Since the baseline lacks index.html, the
+entry page is the checked-in share-embed-responsive.html. Other checked-in
+pages remain available under the same printed origin.
 
 ## What It Is
 
@@ -30,7 +35,9 @@ For the PlatinumArcade1981 playlist shared from YouTube/Iframely, the hostname m
 - `http://localhost:8311/...` can render a working embedded player
 - `http://127.0.0.1:8311/...` can show `Video unavailable` for the exact same iframe code
 
-So when checking the plain embed case, prefer `localhost` over `127.0.0.1`.
+That hostname finding is historical. The current agreement requires127.0.0.1;
+it does not authorize a localhost alias or an out-of-block playback workaround.
+Third-party playback on the new origin is unqualified.
 Adding `origin=http://127.0.0.1:8311` to the YouTube embed URL did not change the `127.0.0.1` failure in Chrome.
 
 ## Optional Query Param
@@ -38,7 +45,7 @@ Adding `origin=http://127.0.0.1:8311` to the YouTube embed URL did not change th
 Use a different playlist:
 
 ```text
-http://localhost:8311/?list=YOUR_PLAYLIST_ID
+http://127.0.0.1:8785/?list=YOUR_PLAYLIST_ID
 ```
 
 ## Plain Share Embed
@@ -46,23 +53,23 @@ http://localhost:8311/?list=YOUR_PLAYLIST_ID
 There is also a plain non-API iframe page for testing the exact `Share -> Embed` path:
 
 ```text
-http://localhost:8311/share-embed.html?video=VIDEO_ID
+http://127.0.0.1:8785/share-embed.html?video=VIDEO_ID
 ```
 
 Example:
 
 ```text
-http://localhost:8311/share-embed.html?video=OZGRW-T2Vgk&si=AVLoqe9px6LQK_xe
+http://127.0.0.1:8785/share-embed.html?video=OZGRW-T2Vgk&si=AVLoqe9px6LQK_xe
 ```
 
 There is also a responsive playlist embed page using the plain `<iframe>` wrapper pattern:
 
 ```text
-http://localhost:8311/share-embed-responsive.html?list=PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH&si=2EVKnsRK37Kbwx3H
+http://127.0.0.1:8785/share-embed-responsive.html?list=PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH&si=2EVKnsRK37Kbwx3H
 ```
 
 There is also an Iframely-style playlist page using the exact wrapper pattern the user tested manually:
 
 ```text
-http://localhost:8311/iframely-playlist-embed.html?list=PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH&si=X6srHue0rQA7rfFE
+http://127.0.0.1:8785/iframely-playlist-embed.html?list=PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH&si=X6srHue0rQA7rfFE
 ```

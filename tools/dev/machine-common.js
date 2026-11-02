@@ -284,15 +284,17 @@ async function localServiceStatus(config = path.join(os.homedir(), '.config')){
   const verified = await agreement.matches(state);
   const identity = verified ? await agreement.request(state.port) : null;
   const sameIdentity = identity?.project === 'aurora' && identity.pid === state?.pid && identity.started === state?.started;
-  const rootOk = !!sameIdentity && identity.root === path.join(ROOT, 'dist/dev');
+  const rootOk = !!sameIdentity && identity.mode === 'game' && identity.root === path.join(ROOT, 'dist/dev');
   return {
     game: {ok:rootOk, reachable:!!sameIdentity,
       root_ok:rootOk,
       url:sameIdentity ? `http://127.0.0.1:${state.port}/` : null,
       identity:sameIdentity ? identity : null,
       message:sameIdentity ? 'Verified localhost agreement identity' : 'No verified recorded server; run npm run local:restart'},
-    viewer: {ok:false, supported:false, reachable:false, url:null,
-      message:'Legacy auxiliary server disabled; not probed or stopped'},
+    viewer: {ok:!!sameIdentity && identity.mode === 'viewer', supported:true,
+      reachable:!!sameIdentity && identity.mode === 'viewer',
+      url:sameIdentity && identity.mode === 'viewer' ? `http://127.0.0.1:${state.port}/` : null,
+      message:'Viewer is a selectable shared singleton mode, not a second listener'},
     state_dir:path.join(config,'aurora')
   };
 }

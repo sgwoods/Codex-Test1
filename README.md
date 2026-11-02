@@ -72,7 +72,7 @@ If you are looking for the active issue tracker, use:
   - `https://sgwoods.github.io/Aurora-Galactica/beta/`
 - hosted `/production`:
   - `https://sgwoods.github.io/Aurora-Galactica/`
-- local log viewer: standalone startup disabled pending agreement migration
+- local log viewer: `npm run log-viewer` selects viewer mode on the shared server
 
 ## First-Class Hosted Documentation
 
@@ -295,11 +295,23 @@ or when a visible canvas has no known frame; title/favicon remain available.
 Placement guards have unit coverage, not browser layout qualification. Files on
 disk are unchanged.
 
-`audio:lab`, `youtube:player-demo` and `log-viewer` now safely refuse standalone
-startup, including direct invocation of their server files. They do not bind
-their old ports. This disables existing user workflows, not a completed migration:
-integration needs explicit user acceptance of that tradeoff or migration of these
-services into the shared singleton. Do not describe this as feature-complete.
+`audio:lab`, `youtube:player-demo` and `log-viewer` select `lab`, `demo` and
+`viewer` modes on the same singleton, including direct invocation of their
+server files. They replace the verified current preview, never add a listener.
+`local:restart`/`local:resume` select game mode; `--mode game|lab|demo|viewer`
+is also available on the shared CLI. `/whoami` includes mode. Game metadata uses
+the served build's versionLine (then version) for buildVersion, with buildDirty
+and buildLabel separate from checkoutSHA.
+
+Each mode has a narrow asset root. Viewer exposes only its three public assets
+and contained harness-artifacts, not arbitrary absolute paths/private stores.
+Viewer clip and issue POST actions require a same-origin action header; issue
+creation still happens only on an explicit UI action. Artifact HTML receives
+the same local identity injection. Repository/home/private roots are refused.
+The demo opens its checked-in responsive embed page. The baseline lacks the
+music lab index.html: lab mode needs restored assets or an explicit narrow
+`--root`, and fails without stopping the current preview when absent. No new lab
+UI or third-party playback certification is claimed.
 Machine status/doctor use the recorded agreement identity;
 another checkout's build is reported as a root mismatch. Machine bootstrap no
 longer starts services automatically: after building, run `local:restart`
@@ -314,8 +326,9 @@ or an explicit unverified/non-answering status, without changing registration.
 
 Replacement requires the recorded live PID and matching project/port/start
 identity. An authenticated loopback POST requests graceful stop. Bounded
-SIGTERM/SIGKILL escalation rechecks that same identity before each signal;
-non-answering or foreign processes are never signaled. The stop endpoint rejects
+escalation reverifies identity then sends an authenticated self-stop request;
+the server acknowledges and signals only its own PID. The parent never sends
+termination signals. Non-answering or foreign processes are never signaled. The stop endpoint rejects
 GET, missing credentials, browser-origin requests and non-loopback Host values.
 Random credentials stay in the private state file, never `/whoami` or HTML.
 Project and registry directory locks serialize writers. A crashed lock is not
@@ -326,12 +339,25 @@ For isolated checks, use `--config-dir /absolute/temporary/config` and
 at the real config. `npm run test:local-server` uses temporary config and real
 loopback HTTP/child processes, never browsers. It needs8780/8785/8789 free for
 specific fixtures; existing listeners elsewhere in the block are left alone.
+Preflight fails before fixtures if those ports are occupied; it never stops
+the current owner. The dedicated Localhost agreement PR workflow runs this
+suite on an isolated CI runner, separate from the general fast suite.
 The all-busy case uses a bind simulation and never touches the known unrelated
 PHP listener on8787. No real user-config approval is implied by test success.
 Static serving denies traversal, dot paths and symlinks escaping the serving
 root. The build tree is trusted local input, not a concurrently hostile
 filesystem; no OS-level sandbox is claimed. Port status is identity discovery,
 not proof of ownership against a malicious same-user process.
+Non-HTML assets stream with Content-Length; HEAD does not read their bodies.
+HTML is read for local identity injection. HTTP Range seeking remains unsupported.
+Preview commands refuse to replace or stop a live harness-mode owner.
+Browser and bind hosts are fixed to127.0.0.1 regardless of environment overrides.
+
+Scope limitation: developer preview commands are migrated here, not every
+project listener. Existing automated harnesses still use ephemeral ports
+(including run-gameplay, browser-check-util and natural-lifecycle). They remain
+an explicit project-wide compliance gap requiring a separate reviewed migration;
+this change does not certify the whole repository's port agreement.
 
 Automated browser harnesses use Playwright-managed Chromium, not the user's
 installed Google Chrome. In Codex Desktop on macOS, run browser-backed harnesses

@@ -1,17 +1,12 @@
 #!/usr/bin/env node
-require('../dev/refuse-legacy-server')('Log viewer');
 const fs = require('fs');
-const http = require('http');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { localUrl } = require('../dev/local-host-config');
 
-const ROOT = path.resolve(__dirname, '..', '..');
-const STATIC_ROOT = __dirname;
-const ARTIFACT_ROOT = path.join(ROOT, 'harness-artifacts');
+function createApp({repo = path.resolve(__dirname, '../..'), artifactRoot = path.join(repo, 'harness-artifacts'), issueCreator} = {}){
+const ROOT = fs.realpathSync(repo);
+const ARTIFACT_ROOT = path.join(fs.realpathSync(path.dirname(artifactRoot)),path.basename(artifactRoot));
 const CLIP_ROOT = path.join(ARTIFACT_ROOT, 'viewer-clips');
-const HOST = '127.0.0.1';
-const PORT = +(process.env.LOG_VIEWER_PORT || 4311);
 
 function mime(file){
   if(file.endsWith('.html')) return 'text/html; charset=utf-8';
@@ -24,8 +19,14 @@ function mime(file){
 }
 
 function safeResolve(base, rel){
-  const file = path.resolve(base, '.' + rel);
-  return file.startsWith(base) ? file : null;
+  try {
+    if(rel.includes('\\') || rel.split('/').some(part => part.startsWith('.'))) return null;
+    const canonicalBase = fs.realpathSync(base);
+    if(canonicalBase !== path.resolve(base)) return null;
+    const file = fs.realpathSync(path.resolve(base, '.' + rel));
+    const relative = path.relative(canonicalBase,file);
+    return relative === '' || (!relative.startsWith('..'+path.sep) && relative !== '..' && !path.isAbsolute(relative)) ? file : null;
+  } catch { return null; }
 }
 
 function readJson(file, fallback=null){
@@ -51,12 +52,7 @@ function resolveRunFile(dir, candidate){
   if(!candidate) return null;
   const raw = String(candidate);
   const baseName = path.basename(raw);
-  const localSibling = path.join(dir, baseName);
-  if(fs.existsSync(localSibling)) return localSibling;
-  if(path.isAbsolute(raw) && fs.existsSync(raw)) return raw;
-  const relativeLocal = path.join(dir, raw);
-  if(fs.existsSync(relativeLocal)) return relativeLocal;
-  return null;
+  return safeResolve(dir,'/'+baseName) || (!path.isAbsolute(raw) ? safeResolve(dir,'/'+raw) : null);
 }
 
 function runVideoFile(summary, dir){
@@ -106,7 +102,7 @@ function summarizeRun(summaryFile){
 function loadRun(relDir){
   const dir = safeResolve(ARTIFACT_ROOT, '/' + relDir);
   if(!dir || !fs.existsSync(dir)) return null;
-  const summary = readJson(path.join(dir, 'summary.json'), {});
+  const summary = readJson(safeResolve(dir, '/summary.json'), {});
   const session = readJson(sessionFile(summary, dir), null);
   const video = runVideoFile(summary, dir);
   return {
@@ -145,11 +141,17 @@ function saveClip(payload){
   const dataUrl = payload.dataUrl || '';
   const match = dataUrl.match(/^data:image\/png;base64,(.+)$/);
   if(!match) throw new Error('clip must be a PNG data URL');
-  const dir = ensureDir(path.join(CLIP_ROOT, new Date().toISOString().slice(0, 10)));
+  if(!safeResolve(ARTIFACT_ROOT,'/')) throw new Error('Artifact root missing or symlinked');
+  ensureDir(CLIP_ROOT);
+  if(!safeResolve(ARTIFACT_ROOT,'/viewer-clips')) throw new Error('Unsafe clip directory');
+  const date = new Date().toISOString().slice(0, 10);
+  ensureDir(path.join(CLIP_ROOT,date));
+  const dir = safeResolve(CLIP_ROOT,'/'+date);
+  if(!dir) throw new Error('Unsafe clip directory');
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const safeRun = String(payload.runId || 'run').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);
   const file = path.join(dir, `${safeRun}-${stamp}.png`);
-  fs.writeFileSync(file, Buffer.from(match[1], 'base64'));
+  fs.writeFileSync(file, Buffer.from(match[1], 'base64'), {flag:'wx'});
   return {
     file,
     url: '/artifacts/' + path.relative(ARTIFACT_ROOT, file).split(path.sep).map(encodeURIComponent).join('/')
@@ -178,54 +180,58 @@ function collectBody(req){
     let data = '';
     req.on('data', chunk => {
       data += chunk;
-      if(data.length > 2 * 1024 * 1024) reject(new Error('request too large'));
+      if(data.length > 2 * 1024 * 1024){ reject(new Error('request too large')); req.destroy(); }
     });
     req.on('end', () => resolve(data));
     req.on('error', reject);
   });
 }
 
-const server = http.createServer(async (req, res) => {
+return async function viewerRequest(req, res, {serveFile}){
   try {
-    const url = new URL(req.url || '/', `http://${HOST}:${PORT}`);
+    const url = new URL(req.url || '/', `http://${req.headers.host}`);
+    if(!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/artifacts/')) return false;
+    const finish = (code,data) => { sendJson(res,code,data); return true; };
+    const writing = req.method === 'POST';
+    if(writing && (req.headers['x-aurora-action'] !== '1' ||
+      (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) ||
+      (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin')))
+      return finish(403,{error:'Same-origin viewer action required'});
+    if(!['GET','HEAD','POST'].includes(req.method)) return finish(405,{error:'Method not allowed'});
+    if(writing && !['/api/issues','/api/clips'].includes(url.pathname)) return finish(405,{error:'Method not allowed'});
     if(url.pathname === '/api/runs'){
-      const runs = walk(ARTIFACT_ROOT).map(summarizeRun).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt));
-      return sendJson(res, 200, { runs });
+      const runs = safeResolve(ARTIFACT_ROOT,'/') ? walk(ARTIFACT_ROOT).filter(file=>safeResolve(path.dirname(file),'/summary.json')).map(summarizeRun).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)) : [];
+      return finish(200, { runs });
     }
     if(url.pathname === '/api/run'){
       const relDir = url.searchParams.get('dir') || '';
       const run = loadRun(relDir);
-      if(!run) return sendJson(res, 404, { error: 'run not found' });
-      return sendJson(res, 200, run);
+      if(!safeResolve(ARTIFACT_ROOT,'/') || !run) return finish(404, { error: 'run not found' });
+      return finish(200, run);
     }
     if(url.pathname === '/api/issues' && req.method === 'POST'){
       const payload = JSON.parse(await collectBody(req) || '{}');
-      if(!payload.title) return sendJson(res, 400, { error: 'title required' });
-      const created = createIssue(payload);
-      return sendJson(res, 200, created);
+      if(typeof payload.title !== 'string' || !payload.title) return finish(400, { error: 'title required' });
+      const created = (issueCreator || createIssue)(payload);
+      return finish(200, created);
     }
     if(url.pathname === '/api/clips' && req.method === 'POST'){
       const payload = JSON.parse(await collectBody(req) || '{}');
       const saved = saveClip(payload);
-      return sendJson(res, 200, saved);
+      return finish(200, saved);
     }
     if(url.pathname.startsWith('/artifacts/')){
       const rel = decodeURIComponent(url.pathname.slice('/artifacts'.length));
       const file = safeResolve(ARTIFACT_ROOT, rel);
-      if(!file || !fs.existsSync(file)) return sendJson(res, 404, { error: 'file not found' });
-      res.writeHead(200, { 'content-type': mime(file), 'cache-control': 'no-store' });
-      return fs.createReadStream(file).pipe(res);
+      if(!file || !fs.statSync(file).isFile()) return finish(404, { error: 'file not found' });
+      await serveFile(file);return true;
     }
-    const rel = url.pathname === '/' ? '/index.html' : url.pathname;
-    const file = safeResolve(STATIC_ROOT, rel);
-    if(!file || !fs.existsSync(file)) return sendJson(res, 404, { error: 'not found' });
-    res.writeHead(200, { 'content-type': mime(file), 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
+    return finish(404,{error:'Unknown viewer route'});
   } catch (err) {
-    sendJson(res, 500, { error: err.message || String(err) });
+    sendJson(res, 500, { error: err.message || String(err) });return true;
   }
-});
+};
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(JSON.stringify({ ok: true, url: localUrl(server.address().port, '/', { browser: true }) }, null, 2));
-});
+module.exports = {createApp};
+if(require.main === module) require('../dev/local-server').main([...process.argv.slice(2),'--mode','viewer']).catch(e=>{console.error(e.message);process.exitCode=1;});
