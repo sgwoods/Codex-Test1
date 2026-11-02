@@ -5,7 +5,7 @@ const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
 const { ROOT, DIST_DEV } = require('../build/paths');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST } = require('../dev/local-host-config');
+const { listenHarness,  } = require('../dev/harness-server');
 const { OFFLINE_SAMPLE_RATE, renderSpecToWav, specScheduledDurationSeconds } = require('./audio-spec-renderer');
 
 const OUT_DIR = path.join(ROOT, 'reference-artifacts', 'analyses', 'aurora-foreground-audio-balance');
@@ -75,9 +75,7 @@ function serve(root){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 function clone(value){

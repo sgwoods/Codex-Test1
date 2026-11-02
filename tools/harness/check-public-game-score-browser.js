@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const {listenHarness} = require('../dev/harness-server');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {launchHarnessBrowser}=require('./browser-launch');
 const root=path.resolve(process.argv[2]);
@@ -30,8 +31,8 @@ function fixture(){
   if(!f.startsWith(root+path.sep)){res.writeHead(403).end();return;}
   fs.readFile(f,(e,b)=>{if(e){res.writeHead(404).end();return;}res.setHeader('content-type',path.extname(f)==='.html'?'text/html':path.extname(f)==='.js'?'application/javascript':'application/octet-stream');res.end(b);});
  });
- await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const origin=`http://localhost:${server.address().port}`;
+ await listenHarness(server, {root});
+ const origin=`http://127.0.0.1:${server.address().port}`;
  let browser;
  try{
   browser=await launchHarnessBrowser();

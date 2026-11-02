@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const {listenHarness} = require('../dev/harness-server');
 // Private copied-bundle probe. Never builds, publishes, or changes the input bundle.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -211,7 +212,7 @@ async function worker(job) {
         res.end(req.method === 'HEAD' ? undefined : bytes);
       } catch { res.writeHead(404).end(); }
     });
-    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+    await listenHarness(server, {root:job.bundle, repo:job.repo});
     const origin = `http://127.0.0.1:${server.address().port}`;
     const helper = path.join(job.repo, 'tools/harness/browser-launch.js');
     assert.equal(digest(fs.readFileSync(helper)), job.helperSha256, 'Browser helper changed');

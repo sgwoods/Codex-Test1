@@ -7,7 +7,7 @@ const { writePortableSummary, portablePath } = require('./summary-path-util');
 const { ensureUsableVideoArtifact } = require('./video-artifact-util');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -51,9 +51,7 @@ function serve(root){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({server, port: server.address().port}));
-  });
+  return listenHarness(server, {root});
 }
 
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }

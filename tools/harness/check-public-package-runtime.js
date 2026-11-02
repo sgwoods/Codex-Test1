@@ -5,7 +5,7 @@ const http = require('http');
 const path = require('path');
 const { createHash } = require('crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localOrigin } = require('../dev/local-host-config');
+const { listenHarness, localOrigin } = require('../dev/harness-server');
 
 async function clickLiveControl(page, selector){
   const target = page.locator(selector);
@@ -175,7 +175,7 @@ async function main(){
   let browser;
   const errors = [], missing = [], privateRequests = [], blocked = [], results = [], securityPages = [];
   try{
-    await new Promise(resolve => server.listen(0, LOCAL_BIND_HOST, resolve));
+    await listenHarness(server, {root});
     const origin = localOrigin(server.address().port, { browser: true });
     browser = await launchHarnessBrowser();
     const policyContext = await browser.newContext({ serviceWorkers: 'block' });

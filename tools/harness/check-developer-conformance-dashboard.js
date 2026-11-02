@@ -5,7 +5,7 @@ const path = require('path');
 const { withHarnessPage } = require('./browser-check-util');
 const { ROOT } = require('./browser-check-util');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localOrigin, localUrl } = require('../dev/local-host-config');
+const { listenHarness, localOrigin, localUrl } = require('../dev/harness-server');
 
 function fail(message, details = {}){
   console.error(JSON.stringify({ ok: false, message, details }, null, 2));
@@ -102,9 +102,7 @@ function serveLocalDev(){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root, index:'conformance-dashboard.html'});
 }
 
 async function checkDashboardViewportFit(){

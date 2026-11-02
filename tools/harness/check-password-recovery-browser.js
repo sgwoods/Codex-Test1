@@ -5,7 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const { createHash } = require('node:crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localOrigin } = require('../dev/local-host-config');
+const { listenHarness, localOrigin } = require('../dev/harness-server');
 const rootAt = process.argv.indexOf('--root');
 const root = path.resolve(rootAt >= 0 ? process.argv[rootAt + 1] : 'dist/dev');
 const out = path.resolve('private-artifacts/password-recovery-oct17/browser', rootAt >= 0 ? 'explicit' : 'dev');
@@ -69,7 +69,7 @@ function providerFixture(){
       res.end(bytes);
     });
   });
-  await new Promise(resolve => server.listen(0, LOCAL_BIND_HOST, resolve));
+  await listenHarness(server, {root});
   const origin = localOrigin(server.address().port, { browser: true });
   let browser;
   const errors = [];

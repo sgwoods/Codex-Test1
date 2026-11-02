@@ -6,7 +6,7 @@ const assert = require('assert/strict');
 const { createHash } = require('crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_BETA } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, localUrl } = require('../dev/harness-server');
 const { ensureLaneBuildFresh } = require('./browser-check-util');
 
 const args = process.argv.slice(2);
@@ -48,9 +48,7 @@ function serve(root = APP_ROOT){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 async function main(){
