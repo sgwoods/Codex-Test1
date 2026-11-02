@@ -32,7 +32,8 @@ async function ready(child){
   }
   throw Error('Server readiness timeout: '+child.output);
 }
-async function listen(t,handler,port=0){
+async function listen(t,handler,port){
+  assert(api.PORTS.includes(port),'Test listeners must use an explicit Aurora block port');
   const server=http.createServer(handler);
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
   t.after(()=>new Promise(resolve=>{server.closeAllConnections();server.close(resolve);}));return server;

@@ -297,7 +297,10 @@ disk are unchanged.
 
 `audio:lab`, `youtube:player-demo` and `log-viewer` now safely refuse standalone
 startup, including direct invocation of their server files. They do not bind
-their old ports. Machine status/doctor use the recorded agreement identity;
+their old ports. This disables existing user workflows, not a completed migration:
+integration needs explicit user acceptance of that tradeoff or migration of these
+services into the shared singleton. Do not describe this as feature-complete.
+Machine status/doctor use the recorded agreement identity;
 another checkout's build is reported as a root mismatch. Machine bootstrap no
 longer starts services automatically: after building, run `local:restart`
 explicitly in another terminal and rerun status. Setup reports this next step
