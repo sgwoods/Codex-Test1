@@ -363,10 +363,8 @@ async function main(){
   const outDir = path.join(OUT_ROOT, `${stamp}-${gitShortCommit()}`);
   ensureDir(outDir);
 
-  const [baseline, current] = await Promise.all([
-    captureRoot(baselineRoot, profile),
-    captureRoot(currentRoot, profile)
-  ]);
+  const baseline = await captureRoot(baselineRoot, profile);
+  const current = await captureRoot(currentRoot, profile);
 
   const report = {
     generatedAt: new Date().toISOString(),

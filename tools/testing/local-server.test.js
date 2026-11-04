@@ -98,12 +98,43 @@ test('suite preflight fails without disturbing an existing preview owner',async 
   assert.equal(code,1,output);assert.match(output,/existing owner was not stopped/);
   assert.equal((await fetchLocal(8785)).body,'existing-owner');
 });
-test('HTML title survives runtime title changes, injection is local and escaped',()=>{
-  const output=api.inject('<head><title>old</title></head><body>game</body>',{port:8785,version:'<unsafe>',shortSHA:'abcd'});
-  assert(output.includes('aurora :8785'));assert(output.includes('&lt;unsafe&gt;'));assert(!output.includes('<unsafe>'));
-  let callback;const document={title:'runtime changed',head:{}};
-  vm.runInNewContext(output.match(/<script>([\s\S]*?)<\/script>/)[1],{document,MutationObserver:class{constructor(cb){callback=cb;}observe(){}}});
-  callback();assert.equal(document.title,'aurora :8785');
+function runHead(html){
+  let value=/<title>([\s\S]*?)<\/title>/.exec(html)[1];
+  class Document {}
+  Object.defineProperty(Document.prototype,'title',{configurable:true,get(){return value;},set(v){value=String(v);}});
+  const document=new Document(),window={};
+  vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{window,document,Document});
+  return {window,document};
+}
+test('HTML keeps app titles and appends local identity on runtime changes; injection is escaped',()=>{
+  const output=api.inject('<head><title>Galaxy Guardians</title></head><body>game</body>',{port:8785,mode:'game',version:'<unsafe>'});
+  assert(output.includes('<title>Galaxy Guardians - aurora :8785</title>'));assert(output.includes('&lt;unsafe&gt;'));assert(!output.includes('<unsafe>'));
+  const {window,document}=runHead(output);
+  assert.equal(document.title,'Galaxy Guardians - aurora :8785');
+  document.title='Aurora Galactica';assert.equal(document.title,'Aurora Galactica - aurora :8785');
+  document.title=document.title;assert.equal(document.title,'Aurora Galactica - aurora :8785');
+  document.title='';assert.equal(document.title,'aurora :8785');
+  assert.equal(window.AURORA_LOCAL_IDENTITY.mode,'game');
+  assert(api.inject('<head></head><body></body>',{port:8781,version:'v'}).includes('<title>aurora :8781</title>'));
+});
+test('harness Supabase bypass follows served harness identity, never port or seed alone',()=>{
+  const source=fs.readFileSync(path.resolve(__dirname,'../../src/js/05-supabase.js'),'utf8');
+  const line=source.match(/^const HARNESS_SUPABASE_BYPASS=.*$/m)[0];
+  const bypass=(mode,seed)=>{
+    const {window}=runHead(api.inject('<head><title>Aurora Galactica</title></head><body></body>',{port:8785,mode,version:'v'}));
+    return vm.runInNewContext(line+';HARNESS_SUPABASE_BYPASS',{window,location:{hostname:'127.0.0.1',port:'8785'},readPref:()=>seed,SEED_PREF_KEY:'seed'});
+  };
+  assert.equal(bypass('game','42'),false);assert.equal(bypass('harness',''),false);assert.equal(bypass('harness','42'),true);
+});
+test('preview links discover the recorded game port and default otherwise',t=>{
+  const config=path.join(temp(t),'links');
+  assert.equal(api.previewUrl('/release-dashboard.html',config),'http://127.0.0.1:8785/release-dashboard.html');
+  fs.mkdirSync(path.join(config,'aurora'),{recursive:true});
+  const state={project:'aurora',mode:'game',pid:process.pid,port:8781,started:'now',token:'a'.repeat(64)};
+  fs.writeFileSync(path.join(config,'aurora/server.json'),JSON.stringify(state));
+  assert.equal(api.previewUrl('/',config),'http://127.0.0.1:8781/');
+  fs.writeFileSync(path.join(config,'aurora/server.json'),JSON.stringify({...state,mode:'viewer'}));
+  assert.equal(api.previewUrl('/',config),'http://127.0.0.1:8785/');
 });
 test('local label hides on protected overlap, unknown canvas and fullscreen',()=>{
   const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
@@ -163,8 +194,8 @@ test('real CLI serves loopback identity, containment and safe shutdown; restart 
   const f=fixture(t),before=fs.readFileSync(path.join(f.root,'index.html'));let child=launch(f);await ready(child);
   t.after(async()=>{if(fs.existsSync(f.state)){const state=JSON.parse(fs.readFileSync(f.state));await api.stopRecorded(state);}});
   let state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.port,8785);assert.equal(state.pid,child.pid);
-  const who=await api.request(state.port);assert.equal(who.project,'aurora');assert.equal(who.version,'1234abcd');assert.equal(who.buildVersion,'test.1');assert.equal(who.shortSHA,'1234abcd');assert(!('token' in who));
-  for(const file of ['/','/other.html']){const res=await fetchLocal(state.port,file);assert.equal(res.status,200);assert.match(res.body,/<title>aurora :8785<\/title>/);assert(res.body.includes('data-aurora-local'));}
+  const who=await api.request(state.port);assert.equal(who.project,'aurora');assert.equal(who.version,'1234abcd');assert.equal(who.buildVersion,'test.1');assert(!('shortSHA' in who));assert(!('token' in who));
+  for(const [file,title] of [['/','Old'],['/other.html','Other']]){const res=await fetchLocal(state.port,file);assert.equal(res.status,200);assert(res.body.includes(`<title>${title} - aurora :8785</title>`));assert(res.body.includes('data-aurora-local'));}
   fs.writeFileSync(path.join(f.dir,'secret'),'SECRET');fs.symlinkSync(path.join(f.dir,'secret'),path.join(f.root,'escape'));
   fs.symlinkSync(f.dir,path.join(f.root,'outside'));
   for(const file of ['/../secret','/%2e%2e/secret','/escape','/outside/secret','/.env','/%00','/%5csecret'])assert.equal((await fetchLocal(state.port,file)).status,403,file);
@@ -177,6 +208,29 @@ test('real CLI serves loopback identity, containment and safe shutdown; restart 
   const old=child;child=launch(f);await ready(child);await old.done;
   state=JSON.parse(fs.readFileSync(f.state));assert.equal(state.port,8785);assert.equal(state.pid,child.pid);
   const stopped=await launch(f,['--stop']).done;assert.equal(stopped.code,0,stopped.output);await child.done;assert(!fs.existsSync(f.state));
+});
+test('real server keeps identity during graceful drain so authenticated self-stop ends a hung copy',async t=>{
+  const f=fixture(t);fs.writeFileSync(path.join(f.root,'large.webm'),Buffer.alloc(64*1024*1024));
+  const child=launch(f);await ready(child);const state=JSON.parse(fs.readFileSync(f.state));
+  const held=await new Promise((resolve,reject)=>{
+    const req=http.get({host:'127.0.0.1',port:state.port,path:'/large.webm',agent:false},res=>{res.pause();resolve(req);});
+    req.on('error',reject);
+  });
+  held.on('error',()=>{});
+  try {
+    await api.stopRecorded(state,{waitMs:300});
+    const result=await child.done;assert.equal(result.signal,'SIGKILL',result.output);
+  } finally {held.destroy();}
+});
+test('live recorded PID without matching identity refuses startup with recovery guidance',async t=>{
+  const f=fixture(t);fs.mkdirSync(path.dirname(f.state));
+  const state={project:'aurora',mode:'game',pid:process.pid,port:8785,started:'stale',token:'a'.repeat(64)};
+  fs.writeFileSync(f.state,JSON.stringify(state));
+  try {
+    const result=await launch(f).done;assert.equal(result.code,1);
+    assert(result.output.includes(`lsof -nP -p ${process.pid}`),result.output);assert(result.output.includes(`delete ${f.state}`),result.output);
+    assert.deepEqual(JSON.parse(fs.readFileSync(f.state)),state);
+  } finally {fs.rmSync(f.state);}
 });
 test('busy default falls back inside block and replacement retains selected port',async t=>{
   const f=fixture(t);await listen(t,(_q,r)=>r.end('foreign'),8785);

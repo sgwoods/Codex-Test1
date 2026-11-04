@@ -73,7 +73,7 @@ function listenHarness(server, {root, config = path.join(os.homedir(), '.config'
               const who = await request(old.port);
               if(old.mode === 'harness' && who?.project === 'aurora' && who.mode === 'harness' &&
                 who.pid === old.pid && who.port === old.port && who.started === old.started) return;
-              throw Error(`Existing preview/process owns the lease (pid ${old.pid}, port ${old.port}, ${who?.project || 'not answering'}). Stop it explicitly; harness will not replace it.`);
+              throw Error(`Existing preview/process owns the lease (pid ${old.pid}, port ${old.port}, ${who?.project || 'not answering'}). Stop it explicitly; harness will not replace it. If \`lsof -nP -p ${old.pid}\` shows it is not an Aurora server, delete ${stateFile} and retry.`);
             }
           }
           await register(config, repo);
@@ -82,7 +82,7 @@ function listenHarness(server, {root, config = path.join(os.homedir(), '.config'
           let version = build.shortCommit;
           if(!version) { try { version = execFileSync('git', ['rev-parse', '--short=8', 'HEAD'], {cwd:repo, encoding:'utf8'}).trim(); } catch { version = 'unknown'; } }
           const identity = {project:'aurora', mode:'harness', pid:process.pid, port:8785,
-            version, shortSHA:version, buildVersion:build.versionLine || build.version || 'unknown', root, started:new Date().toISOString()};
+            version, buildVersion:build.versionLine || build.version || 'unknown', root, started:new Date().toISOString()};
           const handlers = server.listeners('request');
           server.removeAllListeners('request');
           server.on('request', (req, res) => {

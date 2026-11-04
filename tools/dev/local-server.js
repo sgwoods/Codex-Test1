@@ -87,16 +87,24 @@ function validState(state){
     PORTS.includes(state.port) && typeof state.started === 'string' &&
     typeof state.token === 'string' && /^[a-f0-9]{64}$/.test(state.token);
 }
+function recorded(config = path.join(os.homedir(),'.config')){
+  const state = json(path.join(path.resolve(config),PROJECT,'server.json'));
+  return validState(state) ? state : null;
+}
+function previewUrl(pathname = '/', config){
+  const state = recorded(config);
+  return `http://${HOST}:${state?.mode === 'game' ? state.port : DEFAULT}${pathname.startsWith('/') ? pathname : '/'+pathname}`;
+}
 async function matches(state){
   if(!validState(state) || !alive(state.pid)) return false;
   const who = await request(state.port);
   return who?.project === PROJECT && who.pid === state.pid && who.port === state.port && who.started === state.started;
 }
-async function stopRecorded(state, {waitMs = 1500} = {}){
+async function stopRecorded(state, {waitMs = 1500, stateFile = 'aurora/server.json'} = {}){
   if(!state) return;
   if(!validState(state)) throw Error('Invalid recorded identity; refusing to stop anything');
   if(!alive(state.pid)) return;
-  if(!await matches(state)) throw Error('Recorded PID is foreign or not answering /whoami; refusing to stop it');
+  if(!await matches(state)) throw Error(`Recorded PID ${state.pid} on port ${state.port} is foreign or not answering /whoami; refusing to stop it. Nothing was signalled. If \`lsof -nP -p ${state.pid}\` shows it is not an Aurora server, delete ${stateFile} and retry.`);
   const reply = await request(state.port, 'POST', '/__aurora_stop', {'x-aurora-stop-token':state.token});
   if(!reply?.stopping) throw Error('Authenticated graceful stop refused; no signal sent');
   for(const force of [false,true]){
@@ -133,17 +141,20 @@ function updateLocalLabel(document){
   if(label.style.visibility !== visibility) label.style.visibility = visibility;
 }
 function inject(html, identity){
-  const title = escapeHtml(`${PROJECT} :${identity.port}`);
+  const label = escapeHtml(`${PROJECT} :${identity.port}`);
+  const appTitle = /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html)?.[1].trim();
+  const title = appTitle ? `${appTitle} - ${label}` : label;
   html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi, '');
   html = html.replace(/<link\b(?=[^>]*\brel\s*=\s*["'][^"']*\bicon\b)[^>]*>/gi, '');
-  const head = `<title>${title}</title><link rel="icon" href="/__aurora_favicon.svg"><script>(()=>{const title='aurora :${identity.port}';new MutationObserver(()=>{if(document.title!==title)document.title=title}).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script>`;
-  const banner = `<header data-aurora-local style="position:fixed;top:0;left:0;max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;visibility:hidden;z-index:2147483647;font:11px monospace;background:#fff;color:#111;padding:2px 5px;pointer-events:none">${title} ${escapeHtml(identity.buildVersion || 'unknown')} ${escapeHtml(identity.version)}${identity.buildDirty ? ' dirty' : ''}</header><script>(()=>{const update=${updateLocalLabel.toString()};let queued=false;const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update(document)})}};new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});addEventListener('resize',schedule);document.addEventListener('fullscreenchange',schedule);schedule()})();</script>`;
+  const local = JSON.stringify({project:PROJECT, mode:identity.mode || null, port:identity.port}).replace(/</g, '\\u003c');
+  const head = `<title>${title}</title><link rel="icon" href="/__aurora_favicon.svg"><script>(()=>{const local=Object.freeze(${local}),label=local.project+' :'+local.port,suffix=' - '+label,d=Object.getOwnPropertyDescriptor(Document.prototype,'title');Object.defineProperty(window,'AURORA_LOCAL_IDENTITY',{value:local});Object.defineProperty(document,'title',{configurable:true,get(){return d.get.call(this)},set(v){v=String(v).trim();d.set.call(this,!v||v===label?label:v.endsWith(suffix)?v:v+suffix)}})})();</script>`;
+  const banner = `<header data-aurora-local style="position:fixed;top:0;left:0;max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;visibility:hidden;z-index:2147483647;font:11px monospace;background:#fff;color:#111;padding:2px 5px;pointer-events:none">${label} ${escapeHtml(identity.buildVersion || 'unknown')} ${escapeHtml(identity.version)}${identity.buildDirty ? ' dirty' : ''}</header><script>(()=>{const update=${updateLocalLabel.toString()};let queued=false;const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;update(document)})}};new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});addEventListener('resize',schedule);document.addEventListener('fullscreenchange',schedule);schedule()})();</script>`;
   html = /<head\b[^>]*>/i.test(html) ? html.replace(/<head\b[^>]*>/i, '$&'+head) : head+html;
   return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, '$&'+banner) : html+banner;
 }
 const MIME = {'.html':'text/html; charset=utf-8','.htm':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.m4a':'audio/mp4','.wav':'audio/wav','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf'};
 function inside(root, file){ const relative = path.relative(root,file); return relative === '' || (!relative.startsWith('..'+path.sep) && relative !== '..' && !path.isAbsolute(relative)); }
-function createServer(root, identity, token, shutdown, {entry = 'index.html', app = null, publicFiles = null, selfKill = () => process.kill(process.pid,'SIGKILL')} = {}){
+function createServer(root, identity, token, shutdown, {entry = 'index.html', app = null, publicFiles = null, selfKill = () => process.kill(process.pid,'SIGKILL'), closing = () => false} = {}){
   return http.createServer(async (req, res) => {
     const send = (code, body, type = 'application/json') => {
       res.writeHead(code, {'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
@@ -159,6 +170,7 @@ function createServer(root, identity, token, shutdown, {entry = 'index.html', ap
       send(200, '{"stopping":true}'); setImmediate(shutdown); return;
     }
     if(req.url === '/whoami') return send(['GET','HEAD'].includes(req.method) ? 200 : 405, JSON.stringify(identity));
+    if(closing()){ res.setHeader('Connection','close'); return send(503, '{}'); }
     if(req.url === '/__aurora_favicon.svg' && ['GET','HEAD'].includes(req.method)) return send(200, '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" rx="4" fill="#087f8c"/><text x="16" y="24" text-anchor="middle" font-size="24" fill="white">A</text></svg>', 'image/svg+xml');
     try {
       const serveFile = async file => {
@@ -222,29 +234,32 @@ async function start({config = path.join(os.homedir(),'.config'), root, repo = R
       const build = json(path.join(root,'build-info.json')) || {};
       let shortSHA = 'unknown';
       try { shortSHA = execFileSync('git',['rev-parse','--short=8','HEAD'],{cwd:repo,encoding:'utf8'}).trim(); } catch {}
-      identity = {project:PROJECT, mode, port:DEFAULT, pid:process.pid, version:build.shortCommit || shortSHA, buildVersion:build.versionLine || build.version || 'unknown', buildDirty:build.dirty ?? null, buildLabel:build.label || null, shortSHA:build.shortCommit || shortSHA, checkoutSHA:shortSHA, started:new Date().toISOString(), root};
+      identity = {project:PROJECT, mode, port:DEFAULT, pid:process.pid, version:build.shortCommit || shortSHA, buildVersion:build.versionLine || build.version || 'unknown', buildDirty:build.dirty ?? null, buildLabel:build.label || null, checkoutSHA:shortSHA, started:new Date().toISOString(), root};
     }
     const old = json(stateFile);
     const verifiedReplacement = old ? await matches(old) : false;
     if(verifiedReplacement && (old.mode === 'harness' || (await request(old.port))?.mode === 'harness'))
       throw Error('Active harness owns the shared singleton; preview startup/stop refused until that harness exits');
-    await stopRecorded(old);
+    await stopRecorded(old,{stateFile});
     if(stop){ if(old && json(stateFile)?.token === old.token) fs.rmSync(stateFile,{force:true}); return null; }
     await register(config,repo,warn);
     const token = crypto.randomBytes(32).toString('hex');
     const cleanup = () => { try { if(json(stateFile)?.token === token) fs.rmSync(stateFile,{force:true}); } catch {} };
-    let closing = false;
-    const shutdown = () => { if(closing) return; closing = true; server.close(() => { cleanup(); process.off('SIGTERM', shutdown); process.off('SIGINT', shutdown); process.off('exit',cleanup); }); server.closeAllConnections(); };
+    let closing = false, active = 0;
+    const finish = () => { server.close(); server.closeAllConnections(); process.exit(0); };
+    const shutdown = () => { if(closing) return; closing = true; server.closeIdleConnections(); if(!active) finish(); else setTimeout(finish, 5000); };
     const app = mode === 'viewer' ? require('../log-viewer/server').createApp({repo}) : null;
     const publicFiles = mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
-    const server = createServer(root,identity,token,shutdown,{entry:MODES[mode].entry,app,publicFiles});
+    const server = createServer(root,identity,token,shutdown,{entry:MODES[mode].entry,app,publicFiles,closing:()=>closing});
+    server.on('request',(_req,res) => { active++; res.once('close',() => { if(!--active && closing) finish(); }); });
     const order = [...new Set([...(verifiedReplacement ? [old.port] : []),DEFAULT,...PORTS])];
     for(const port of order){
       identity.port = port;
       try {
         await new Promise((resolve,reject) => { const fail = e => { server.off('listening',ready); reject(e); }; const ready = () => { server.off('error',fail); resolve(); }; server.once('error',fail); server.once('listening',ready); server.listen(port,HOST); });
-        try { atomic(stateFile,JSON.stringify({...identity,token},null,2)+'\n'); } catch(e){ shutdown(); throw e; }
-        process.on('SIGTERM',shutdown); process.on('SIGINT',shutdown); process.on('exit',cleanup);
+        try { atomic(stateFile,JSON.stringify({...identity,token},null,2)+'\n'); } catch(e){ server.close(); throw e; }
+        for(const signal of ['SIGTERM','SIGINT','SIGHUP']) process.on(signal,shutdown);
+        process.on('exit',cleanup);
         return {server, identity, shutdown};
       } catch(e){ if(e.code !== 'EADDRINUSE') throw e; }
     }
@@ -269,5 +284,5 @@ async function main(args = process.argv.slice(2)){
   const running = await start(options);
   console.log(running ? `aurora running at http://${HOST}:${running.identity.port}/` : 'aurora recorded server stopped (or already exited)');
 }
-module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, matches, stopRecorded, createServer, inject, updateLocalLabel, status, start, main, lock};
+module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, recorded, previewUrl, matches, stopRecorded, createServer, inject, updateLocalLabel, status, start, main, lock};
 if(require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });

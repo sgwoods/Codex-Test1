@@ -48,7 +48,7 @@ async function main(){
       assert.equal(state.port,Number(new URL(url).port));
       const who=await request(state.port);
       assert.equal(who.pid,viewer.pid);assert.equal(who.started,state.started);
-      assert.equal(who.mode,'viewer');assert.equal(who.version,who.shortSHA);assert(!('token' in who));
+      assert.equal(who.mode,'viewer');assert.equal(who.version,who.checkoutSHA);assert(!('shortSHA' in who));assert(!('token' in who));
       for(const pathname of ['', 'api/runs']){
         const response=await fetch(new URL(pathname,url),{signal:AbortSignal.timeout(5000)});
         assert.equal(response.status,200);

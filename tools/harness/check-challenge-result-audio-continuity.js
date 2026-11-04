@@ -6,6 +6,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { ROOT, launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
+const { recorded, matches, request } = require('../dev/local-server');
 
 async function main(){
   const option = process.argv.slice(2).find(arg => arg.startsWith('--stages='));
@@ -15,6 +16,12 @@ async function main(){
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
   const hash = bytes => createHash('sha256').update(bytes).digest('hex');
   const bundleHash = hash(fs.readFileSync(path.join(DIST_DEV, 'index.html')));
+  const state = recorded();
+  assert.ok(state && await matches(state), 'No verified Aurora preview is recorded; run npm run local:restart and retry');
+  const who = await request(state.port);
+  assert.equal(who?.mode, 'game', 'Recorded Aurora preview is not in game mode; run npm run local:restart');
+  assert.equal(who.root, fs.realpathSync(DIST_DEV), 'Recorded Aurora preview serves a different root than the measured artifact');
+  const origin = `http://127.0.0.1:${state.port}`;
   const browser = await launchHarnessBrowser();
   const results = [];
   let build;
@@ -49,11 +56,9 @@ async function main(){
           return stop.apply(this, args);
         };
       });
-      await page.goto('http://localhost:8000/', { waitUntil: 'networkidle' });
+      await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
       build = await page.evaluate(() => fetch('build-info.json').then(response => response.json()));
       assert.equal(build.commit, commit, 'Localhost serves a different source commit');
-      const served = await page.request.get('http://localhost:8000/index.html');
-      assert.equal(hash(await served.body()), bundleHash, 'Localhost bundle differs from the measured artifact');
       await page.evaluate(stage => window.__galagaHarness__.start({
         stage, challenge: true, ships: 3, autoVideo: false,
         audioTheme: 'galaga-reference-assets'

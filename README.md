@@ -287,10 +287,15 @@ The foreground command serves the existing `dist/dev` build; it does not build,
 start the log viewer/dashboard, or publish. `local:resume` is a compatibility
 alias for this safe restart. Ctrl-C cleans up only its own state. `/whoami`
 reports project, port, PID, start identity, version (served short commit, falling
-back to checkout), separate buildVersion, shortSHA, checkoutSHA and serving root.
+back to checkout), separate buildVersion, checkoutSHA and serving root (kept for root/build
+verification).
 Missing buildVersion is unknown. Dead/stale state does not give its port priority.
-Every HTML response gets a local-only title, favicon and small project/port/version
-header. The header hides on overlap with HUD, playfield or controls, in fullscreen,
+Every HTML response gets a favicon, a small project/port/version header and a
+title that keeps the page's own title with ` - aurora :<port>` appended (runtime
+title changes keep the suffix; no observer rewrites titles). Pages also receive
+`window.AURORA_LOCAL_IDENTITY` (project, mode, port): Supabase is bypassed for a
+saved harness seed only when the served mode is `harness`, never by port or seed
+alone. The header hides on overlap with HUD, playfield or controls, in fullscreen,
 or when a visible canvas has no known frame; title/favicon remain available.
 Placement guards have unit coverage, not browser layout qualification. Files on
 disk are unchanged.
@@ -308,7 +313,10 @@ and contained harness-artifacts, not arbitrary absolute paths/private stores.
 Viewer clip and issue POST actions require a same-origin action header; issue
 creation still happens only on an explicit UI action. Artifact HTML receives
 the same local identity injection. Repository/home/private roots are refused.
-The demo opens its checked-in responsive embed page. The baseline lacks the
+The in-game Open Viewer button explains this: run `npm run log-viewer`, then
+open the URL it prints. Generated dashboards link to the recorded game-mode
+port (default 8785); the evidence-cycle dashboard is opened under the
+`local:restart` URL. The demo opens its checked-in responsive embed page. The baseline lacks the
 music lab index.html: lab mode needs restored assets or an explicit narrow
 `--root`, and fails without stopping the current preview when absent. No new lab
 UI or third-party playback certification is claimed.
@@ -327,11 +335,18 @@ or an explicit unverified/non-answering status, without changing registration.
 Replacement requires the recorded live PID and matching project/port/start
 identity. An authenticated loopback POST requests graceful stop. Bounded
 escalation reverifies identity then sends an authenticated self-stop request;
-the server acknowledges and signals only its own PID. The parent never sends
+the server acknowledges and signals only its own PID. During graceful stop the
+listener keeps answering `/whoami` and the authenticated stop endpoints while
+in-flight responses drain (other requests get 503); it exits once they finish,
+or after 5 seconds, so escalation reaches a stuck copy. SIGINT, SIGTERM and
+SIGHUP use the same bounded shutdown. The parent never sends
 termination signals. Non-answering or foreign processes are never signaled. The stop endpoint rejects
 GET, missing credentials, browser-origin requests and non-loopback Host values.
 Random credentials stay in the private state file, never `/whoami` or HTML.
-Project and registry directory locks serialize writers. A crashed lock is not
+A live recorded PID that does not answer with matching identity (for example a
+reused PID after a crash) blocks startup: the error names the PID and port and
+says to check `lsof -nP -p <pid>` and delete the recorded `server.json` if it is
+not Aurora. Nothing is signalled. Project and registry directory locks serialize writers. A crashed lock is not
 automatically stolen: inspect its owner before manually removing it.
 
 For isolated checks, use `--config-dir /absolute/temporary/config` and
@@ -357,7 +372,9 @@ Browser harness listeners also use the shared Aurora state and port block.
 They refuse to replace an active human preview: stop it explicitly before a
 socket-backed harness run. Concurrent harnesses wait up to five seconds for the
 exclusive lease, then fail clearly without terminating the owner. Run these jobs
-sequentially; offline tests can still run in parallel. Closing the harness server
+sequentially; offline tests can still run in parallel. Tools that compare a
+baseline and current build capture them one after another in the same process.
+Closing the harness server
 releases its owned state. A confirmed dead owner's state can be replaced, but a
 non-answering live owner is never stopped or overwritten.
 

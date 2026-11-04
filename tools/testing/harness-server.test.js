@@ -63,7 +63,7 @@ test('waiting harness serializes after prior close', async t => {
 test('recorded living non-answering PID is never stopped or overwritten', async t => {
   const f=fixture(t), s=new FakeServer(), state={project:'aurora',pid:process.pid,port:8785,started:'fixture',token:'a'.repeat(64)};
   fs.writeFileSync(f.state,JSON.stringify(state));
-  await assert.rejects(listenHarness(s,f),/Stop it explicitly/);
+  await assert.rejects(listenHarness(s,f),error=>error.message.includes('Stop it explicitly')&&error.message.includes(`delete ${f.state}`));
   assert.equal(s.attempts.length,0); assert.deepEqual(JSON.parse(fs.readFileSync(f.state)),state);
 });
 test('invalid recorded state fails closed before binding', async t => {
@@ -115,7 +115,7 @@ test('normal exit cleanup is token checked and refuses an occupied startup lock'
 test('HTTP wrapper serves favicon, versionLine, HEAD and refuses shutdown', async t => {
   const f=fixture(t), s=new FakeServer();
   fs.writeFileSync(path.join(f.root,'build-info.json'),JSON.stringify({shortCommit:'1234abcd',version:'short',versionLine:'complete build'}));
-  s.on('request',(_req,res)=>{res.writeHead(200,{'content-type':'text/html'});res.end('<html><head></head><body>x</body></html>');});
+  s.on('request',(_req,res)=>{res.writeHead(200,{'content-type':'text/html'});res.end('<html><head><title>Galaxy Guardians</title></head><body>x</body></html>');});
   const lines=[], log=console.log;console.log=line=>lines.push(line);
   try {await listenHarness(s,f);} finally {console.log=log;}
   assert.deepEqual(lines,['aurora running at http://127.0.0.1:8785/']);
@@ -128,7 +128,11 @@ test('HTTP wrapper serves favicon, versionLine, HEAD and refuses shutdown', asyn
   assert.equal(get('/__aurora_favicon.svg','HEAD').body,undefined);
   assert.equal(get('/whoami','HEAD').body,undefined);
   assert.equal(get('/__aurora_stop').code,403);
-  assert.match(get('/').body,/<title>aurora :8785<\/title>/);
+  const page=get('/').body;assert(page.includes('<title>Galaxy Guardians - aurora :8785</title>'));
+  let title='';class Document {}Object.defineProperty(Document.prototype,'title',{get(){return title;},set(v){title=String(v);}});
+  const window={},document=new Document();vm.runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{window,document,Document});
+  assert.equal(window.AURORA_LOCAL_IDENTITY.mode,'harness');document.title='Aurora Galactica';assert.equal(document.title,'Aurora Galactica - aurora :8785');
+  assert(!('shortSHA' in JSON.parse(get('/whoami').body)));
   assert(!get('/','HEAD').body.includes('__aurora_favicon'));
   await close(s);
 });
@@ -211,7 +215,7 @@ test('real fixture serves identity and injected HTML; never touches PHP8787', {s
   try {
     const get=url=>new Promise((resolve,reject)=>{http.get(localUrl(port,url),res=>{let body='';res.on('data',d=>body+=d);res.on('end',()=>resolve({code:res.statusCode,body}));}).on('error',reject);});
     const who=JSON.parse((await get('/whoami')).body);assert.equal(who.version,'1234abcd');assert.equal(who.mode,'harness');assert(!('token' in who));
-    const page=await get('/');assert.equal(page.code,200);assert(page.body.includes(`<title>aurora :${port}</title>`));
+    const page=await get('/');assert.equal(page.code,200);assert(page.body.includes(`<title>old - aurora :${port}</title>`));
     assert.equal((await get('/__aurora_stop')).code,403);
   } finally {await close(s);}
   });

@@ -2943,9 +2943,6 @@ function openSettings(){
  syncSettingsUi();
  syncPauseUi();
 }
-function logViewerUrl(){
- return 'http://localhost:4311/';
-}
 function projectGuideUrl(){
  return `${location.origin}${location.pathname.replace(/[^/]*$/,'')}project-guide.html`;
 }
@@ -3058,11 +3055,7 @@ function setHelpMode(mode='controls'){
  syncHelpUi();
 }
 function openLogViewer(){
- const win=window.open(logViewerUrl(), '_blank', 'noopener');
- if(win){
-  try{win.focus();}catch{}
-  showToast('Opened log viewer');
- }else showToast('Allow popups to open the log viewer');
+ showToast('Log viewer shares this localhost slot: run npm run log-viewer, then open the URL it prints');
 }
 function exportAndReturnToWaitMode(reason='manual_capture_reset'){
  if(!REC)resetSession();

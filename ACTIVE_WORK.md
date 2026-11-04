@@ -24,6 +24,10 @@ byte for byte and links completed cycles. Keep this packet at150 lines or fewer.
 - Quality package retains 40 verified file hashes; independent review found no
   blocking scoped defects and passed 99 focused tests. Integration must preserve
   returned controls-pipeline fixes; it has not happened yet.
+- Review repair round: app titles kept with Aurora suffix, harness-only Supabase
+  bypass via served mode, bounded drain keeps identity for self-stop, paired
+  captures serialized, legacy 4311/8000 links replaced. `test:local-server`
+  28/28 and `test:harness-server` 26 pass/1 opt-in skip; browser runs untested.
 - Historical gameplay evidence below describes prior cycles, not new acceptance.
 
 ## Major Goal Status
