@@ -353,11 +353,20 @@ HTML is read for local identity injection. HTTP Range seeking remains unsupporte
 Preview commands refuse to replace or stop a live harness-mode owner.
 Browser and bind hosts are fixed to127.0.0.1 regardless of environment overrides.
 
-Scope limitation: developer preview commands are migrated here, not every
-project listener. Existing automated harnesses still use ephemeral ports
-(including run-gameplay, browser-check-util and natural-lifecycle). They remain
-an explicit project-wide compliance gap requiring a separate reviewed migration;
-this change does not certify the whole repository's port agreement.
+Browser harness listeners also use the shared Aurora state and port block.
+They refuse to replace an active human preview: stop it explicitly before a
+socket-backed harness run. Concurrent harnesses wait up to five seconds for the
+exclusive lease, then fail clearly without terminating the owner. Run these jobs
+sequentially; offline tests can still run in parallel. Closing the harness server
+releases its owned state. A confirmed dead owner's state can be replaced, but a
+non-answering live owner is never stopped or overwritten.
+
+`npm run test:harness-server` exercises the adapter and its callers. Set
+`AURORA_HARNESS_REAL_FIXTURE=1` to include the live fixture when no human preview
+owns the lease. CI runs that fixture and the viewer-origin check sequentially.
+Local HTML identity decoration leaves source files unchanged, but HTTP HTML bytes
+differ from the packaged files. Browser/CSP and media acceptance must be checked
+explicitly; a source hash alone is not proof of equivalent served behavior.
 
 Automated browser harnesses use Playwright-managed Chromium, not the user's
 installed Google Chrome. In Codex Desktop on macOS, run browser-backed harnesses

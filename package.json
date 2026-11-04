@@ -79,6 +79,7 @@
     "local:restart": "node tools/dev/local-server.js",
     "local:status": "node tools/dev/local-server.js --status",
     "test:local-server": "node --test tools/testing/local-server.test.js",
+    "test:harness-server": "node --test tools/testing/harness-server.test.js tools/harness/browser-check-util.test.js",
     "harness:analyze": "node tools/harness/analyze-run.js",
     "harness:analyze:boss-timing": "node tools/harness/analyze-galaga-boss-timing.js",
     "harness:analyze:timing-alignment": "node tools/harness/analyze-galaga-timing-alignment.js",

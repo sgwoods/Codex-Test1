@@ -1,6 +1,6 @@
 # Active Work
 
-Updated November 1, 2026. Owner: Codex lead in Aurora Project Lead.
+Updated November 4, 2026. Owner: Codex lead in Aurora Project Lead.
 Primary lead chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 
 ## Read First
@@ -14,18 +14,17 @@ byte for byte and links completed cycles. Keep this packet at150 lines or fewer.
 
 ## Current Cycle
 
-- User authorized two hours of uninterrupted player quality, then persona work.
-- Lead branch `codex/guest-input-audit`, merged baseline `b17c5d63` (PR264).
-- Two isolated specialists prepared measurements and independently reviewed
-  evidence; lead alone integrates. Full-career browser jobs ran sequentially.
-- Local changes: pending reference-audio cancellation; correct human1UP score
-  after Rival completion; exact qualified Expert body-veto safety rule.
-- Frozen Expert policy/thresholds retained; no simultaneous actuator migration.
-- [November1 report](PLAYER_QUALITY_2026-11-01.md) records implementation,
-  accepted evidence, failed fixtures, limitations and next work.
-- Status: PR265 passed the no-mistakes pipeline and CI at `125d6eca`;
-  final evidence/status documentation follows that tested runtime. Not merged.
-  Review corrected live-human queued/simulated HUD states and a source-only test.
+- Current branch `codex/aurora-localhost-agreement`, baseline `3439042e`:
+  shared loopback/singleton agreement for interactive and harness servers.
+- One lead and two isolated specialists; lead integrates. No deployment or merge.
+- PR265 is already merged. The separate player-controls branch remains in
+  review-pipeline custody pending the user's toolbar-focus decision.
+- Cleanup repair `b1b7fd50` has 22 independently passing tests; its pipeline
+  awaits an evidence-retention decision. Broader issue259 containment remains open.
+- Quality package retains 40 verified file hashes; independent review found no
+  blocking scoped defects and passed 99 focused tests. Integration must preserve
+  returned controls-pipeline fixes; it has not happened yet.
+- Historical gameplay evidence below describes prior cycles, not new acceptance.
 
 ## Major Goal Status
 
@@ -101,15 +100,15 @@ writes, database changes, hosted publication or new beta decision authorized.
 
 ## Next Minor Goals
 
-Isolated localhost agreement implementation, November2: branch
-`codex/aurora-localhost-agreement`, baseline3439042e. Loopback8780-8789,
-verified-PID replacement, shared registration and local response identity added.
-Auxiliary modes now share the singleton;24 focused checks use temporary config.
-Harness ephemeral listeners remain a separate unmodified compliance gap.
-No real config migration, legacy800x
-shutdown, browser qualification or release gate claimed. Lead owns integration.
+Interactive and harness listeners now use loopback8780-8789, shared ownership
+and identity. Interactive replacement uses authenticated self-shutdown, not
+parent PID signals. Lead independently passed 24 interactive tests. Combined
+harness tests pass 27/27, including live ownership and caller-failure cleanup.
+Docs and canonical-origin checks pass. PR validation is next; no release gate claimed.
+Legacy servers without /whoami remain untouched. Main checkout remains clean.
 
-1. Review/merge PR265 after final documentation validation; no deployment implied.
+1. Complete localhost PR validation, resolve cleanup evidence and controls-focus
+   decisions, then integrate the quality package through review. No deployment.
 2. G3.4: separately qualify a shared human/automated movement executor before
    retuning the skill ladder. Measured Expert reverses instantly; humans retain
    momentum. Preserve policy baseline and compare trajectories/collisions/scores.
