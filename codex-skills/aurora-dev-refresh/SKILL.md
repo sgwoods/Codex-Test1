@@ -46,8 +46,8 @@ Treat them as the workflow source of truth.
    - `npm install`
 6. Rebuild the generated local dev output:
    - `npm run build`
-7. Bring local debugging services back up:
-   - `npm run local:resume`
+7. Start or replace the local game server (foreground; see README's Shared Localhost Agreement):
+   - `npm run local:restart`
 8. If the user wants beta readiness too, promote beta:
    - `npm run promote:beta`
 9. Report clearly:
@@ -56,10 +56,7 @@ Treat them as the workflow source of truth.
    - whether dependencies are installed
    - whether `dist/dev/` is current
    - whether local play is ready
-   - whether the log viewer is ready
-10. If the user wants the local game only, the lower-level command is:
-   - `python3 -m http.server 8000 --directory dist/dev`
-11. If the user wants the viewer only, the lower-level command is:
+10. The log viewer is a mode of the same singleton server (it replaces the game preview):
    - `npm run log-viewer`
 
 ## Output Pattern
@@ -98,7 +95,7 @@ cd /path/to/Codex-Test1
 git pull --rebase origin main
 npm install
 npm run build
-npm run local:resume
+npm run local:restart
 ```
 
 Ready for beta publish:

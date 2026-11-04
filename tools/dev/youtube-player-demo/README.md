@@ -15,7 +15,7 @@ http://127.0.0.1:8785/ (use the printed URL)
 ```
 
 This selects demo mode on the shared Aurora singleton, replacing its verified
-preview. No8311 listener is started. Since the baseline lacks index.html, the
+preview. No 8311 listener is started. Since the baseline lacks index.html, the
 entry page is the checked-in share-embed-responsive.html. Other checked-in
 pages remain available under the same printed origin.
 
@@ -35,7 +35,7 @@ For the PlatinumArcade1981 playlist shared from YouTube/Iframely, the hostname m
 - `http://localhost:8311/...` can render a working embedded player
 - `http://127.0.0.1:8311/...` can show `Video unavailable` for the exact same iframe code
 
-That hostname finding is historical. The current agreement requires127.0.0.1;
+That hostname finding is historical. The current agreement requires 127.0.0.1;
 it does not authorize a localhost alias or an out-of-block playback workaround.
 Third-party playback on the new origin is unqualified.
 Adding `origin=http://127.0.0.1:8311` to the YouTube embed URL did not change the `127.0.0.1` failure in Chrome.

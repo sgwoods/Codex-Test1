@@ -277,10 +277,10 @@ npm run local:stop
 ### Shared Localhost Agreement
 
 Aurora owns ports **8780-8789**, with **8785** preferred, bound only to
-`127.0.0.1`. A verified live-server replacement reuses its recorded port when possible, then tries8785,
+`127.0.0.1`. A verified live-server replacement reuses its recorded port when possible, then tries 8785,
 then the remaining ports in ascending order. When all are busy it reports
 holding processes through `lsof`; unavailable process inspection is explicit.
-It never reclaims foreign listeners. Legacy800x servers without matching
+It never reclaims foreign listeners. Legacy 800x servers without matching
 `/whoami` identity are not stopped or migrated automatically.
 
 The foreground command serves the existing `dist/dev` build; it does not build,
@@ -327,7 +327,7 @@ longer starts services automatically: after building, run `local:restart`
 explicitly in another terminal and rerun status. Setup reports this next step
 when readiness is incomplete, rather than launching or killing legacy servers.
 
-Shared state is `~/.config/aurora/server.json` (mode0600); registration is
+Shared state is `~/.config/aurora/server.json` (mode 0600); registration is
 `~/.config/local-ports.tsv`, with columns `name`, `ports`, `default`, `repo`.
 Other rows/comments are retained and overlapping reservations warn. Status
 probes every registered block for matching `/whoami`, reporting port/version
@@ -353,13 +353,13 @@ automatically stolen: inspect its owner before manually removing it.
 For isolated checks, use `--config-dir /absolute/temporary/config` and
 `--root /absolute/built/site` after the npm command's `--`. Do not point tests
 at the real config. `npm run test:local-server` uses temporary config and real
-loopback HTTP/child processes, never browsers. It needs8780/8785/8789 free for
+loopback HTTP/child processes, never browsers. It needs 8780/8785/8789 free for
 specific fixtures; existing listeners elsewhere in the block are left alone.
 Preflight fails before fixtures if those ports are occupied; it never stops
 the current owner. The dedicated Localhost agreement PR workflow runs this
 suite on an isolated CI runner, separate from the general fast suite.
 The all-busy case uses a bind simulation and never touches the known unrelated
-PHP listener on8787. No real user-config approval is implied by test success.
+PHP listener on 8787. No real user-config approval is implied by test success.
 Static serving denies traversal, dot paths and symlinks escaping the serving
 root. The build tree is trusted local input, not a concurrently hostile
 filesystem; no OS-level sandbox is claimed. Port status is identity discovery,
@@ -367,7 +367,7 @@ not proof of ownership against a malicious same-user process.
 Non-HTML assets stream with Content-Length; HEAD does not read their bodies.
 HTML is read for local identity injection. HTTP Range seeking remains unsupported.
 Preview commands refuse to replace or stop a live harness-mode owner.
-Browser and bind hosts are fixed to127.0.0.1 regardless of environment overrides.
+Browser and bind hosts are fixed to 127.0.0.1 regardless of environment overrides.
 
 Browser harness listeners also use the shared Aurora state and port block.
 They refuse to replace an active human preview: stop it explicitly before a

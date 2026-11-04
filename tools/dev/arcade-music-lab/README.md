@@ -15,7 +15,7 @@ http://127.0.0.1:8785/ (use the printed URL)
 ```
 
 This selects lab mode on the shared Aurora singleton, replacing its verified
-current preview. No8310 listener is started. The current baseline lacks this
+current preview. No 8310 listener is started. The current baseline lacks this
 directory's index.html; restore the lab assets or supply a narrow `--root`
 directory. Missing assets fail before stopping an existing preview.
 

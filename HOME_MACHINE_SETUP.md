@@ -71,12 +71,9 @@ curl -fsSL https://raw.githubusercontent.com/sgwoods/Codex-Test1/main/tools/dev/
 ```
 
 That creates or reuses `./Codex-Test1` in the folder where you run it.
-If it succeeds cleanly, localhost should be ready immediately afterward:
-
-- game:
-  - `http://localhost:8000/`
-- viewer:
-  - `http://localhost:4311/`
+Bootstrap does not start a local server. Run `npm run local:restart` in another
+terminal and open the URL it prints (`http://127.0.0.1:8785/` preferred); see the
+Shared Localhost Agreement in [README.md](README.md).
 
 Preferred rule:
 
@@ -159,17 +156,10 @@ Do not commit that file.
    ```bash
    npm run machine:status
    ```
-4. Open:
-   - `http://localhost:8000`
-   - `http://localhost:4311/`
+4. Start the local server with `npm run local:restart` and open the URL it
+   prints (`http://127.0.0.1:8785/` preferred).
 
-If you only want the game without the viewer, the lower-level command is:
-
-```bash
-python3 -m http.server 8000 --directory dist/dev
-```
-
-When you want to stop the locally tracked services cleanly:
+When you want to stop the verified Aurora server cleanly:
 
 ```bash
 npm run local:stop
@@ -208,9 +198,8 @@ Start by itself:
 npm run log-viewer
 ```
 
-Open:
-
-- `http://localhost:4311/`
+This selects viewer mode on the shared Aurora server (replacing the game
+preview); open the URL it prints.
 
 The viewer expects artifacts under:
 
@@ -364,7 +353,7 @@ If you want the least-friction two-machine workflow:
 3. rebuild and run:
    ```bash
    npm run build
-   npm run local:resume
+   npm run local:restart
    ```
 4. push before switching machines
 5. publish from either machine only after the preflight passes
