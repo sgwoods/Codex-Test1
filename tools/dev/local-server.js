@@ -91,10 +91,6 @@ function recorded(config = path.join(os.homedir(),'.config')){
   const state = json(path.join(path.resolve(config),PROJECT,'server.json'));
   return validState(state) ? state : null;
 }
-function previewUrl(pathname = '/', config){
-  const state = recorded(config);
-  return `http://${HOST}:${state?.mode === 'game' ? state.port : DEFAULT}${pathname.startsWith('/') ? pathname : '/'+pathname}`;
-}
 async function matches(state){
   if(!validState(state) || !alive(state.pid)) return false;
   const who = await request(state.port);
@@ -284,5 +280,5 @@ async function main(args = process.argv.slice(2)){
   const running = await start(options);
   console.log(running ? `aurora running at http://${HOST}:${running.identity.port}/` : 'aurora recorded server stopped (or already exited)');
 }
-module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, recorded, previewUrl, matches, stopRecorded, createServer, inject, updateLocalLabel, status, start, main, lock};
+module.exports = {PORTS, DEFAULT, HEADER, register, registryRows, request, recorded, matches, stopRecorded, createServer, inject, updateLocalLabel, status, start, main, lock};
 if(require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });

@@ -117,24 +117,19 @@ test('HTML keeps app titles and appends local identity on runtime changes; injec
   assert.equal(window.AURORA_LOCAL_IDENTITY.mode,'game');
   assert(api.inject('<head></head><body></body>',{port:8781,version:'v'}).includes('<title>aurora :8781</title>'));
 });
-test('harness Supabase bypass follows served harness identity, never port or seed alone',()=>{
-  const source=fs.readFileSync(path.resolve(__dirname,'../../src/js/05-supabase.js'),'utf8');
-  const line=source.match(/^const HARNESS_SUPABASE_BYPASS=.*$/m)[0];
+test('real bypass module sees only harness identity injected ahead of page scripts',()=>{
+  const module=fs.readFileSync(path.resolve(__dirname,'../../src/js/04-local-identity.js'),'utf8');
+  const page=`<html><head><title>Aurora Galactica</title><script>${module};result=harnessSupabaseBypassAllowed();</script></head><body></body></html>`;
   const bypass=(mode,seed)=>{
-    const {window}=runHead(api.inject('<head><title>Aurora Galactica</title></head><body></body>',{port:8785,mode,version:'v'}));
-    return vm.runInNewContext(line+';HARNESS_SUPABASE_BYPASS',{window,location:{hostname:'127.0.0.1',port:'8785'},readPref:()=>seed,SEED_PREF_KEY:'seed'});
+    const html=api.inject(page,{port:8785,mode,version:'v'});
+    let title='';class Document {}Object.defineProperty(Document.prototype,'title',{get(){return title;},set(v){title=String(v);}});
+    const context={document:new Document(),Document,location:{hostname:'127.0.0.1',port:'8785'},readPref:key=>key==='seed'?seed:null,SEED_PREF_KEY:'seed'};
+    context.window=context;vm.createContext(context);
+    const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
+    for(const script of scripts.slice(0,2))vm.runInContext(script,context);
+    return context.result;
   };
   assert.equal(bypass('game','42'),false);assert.equal(bypass('harness',''),false);assert.equal(bypass('harness','42'),true);
-});
-test('preview links discover the recorded game port and default otherwise',t=>{
-  const config=path.join(temp(t),'links');
-  assert.equal(api.previewUrl('/release-dashboard.html',config),'http://127.0.0.1:8785/release-dashboard.html');
-  fs.mkdirSync(path.join(config,'aurora'),{recursive:true});
-  const state={project:'aurora',mode:'game',pid:process.pid,port:8781,started:'now',token:'a'.repeat(64)};
-  fs.writeFileSync(path.join(config,'aurora/server.json'),JSON.stringify(state));
-  assert.equal(api.previewUrl('/',config),'http://127.0.0.1:8781/');
-  fs.writeFileSync(path.join(config,'aurora/server.json'),JSON.stringify({...state,mode:'viewer'}));
-  assert.equal(api.previewUrl('/',config),'http://127.0.0.1:8785/');
 });
 test('local label hides on protected overlap, unknown canvas and fullscreen',()=>{
   const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});

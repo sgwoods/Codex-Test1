@@ -2,7 +2,6 @@
 const fs = require('fs');
 const path = require('path');
 const { localUrl } = require('../dev/local-host-config');
-const { previewUrl } = require('../dev/local-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOURCE_DATA = path.join(ROOT, 'reference-artifacts', 'analyses', 'release-conformance-dashboard', 'latest.json');
@@ -61,8 +60,8 @@ function isoNow(){
 function html(data, options = {}){
   const title = options.title || 'Aurora Conformance Dashboard';
   const subtitle = options.subtitle || 'Internal localhost view of the current conformance plan, release gates, measurement debt, and highest-value next investments. This page reads generated artifacts and refreshes without exposing anything publicly.';
-  const gameHref = options.gameHref || previewUrl('/');
-  const releaseHref = options.releaseHref || previewUrl('/release-dashboard.html');
+  const gameHref = options.gameHref || localUrl(8785, '/', { browser: true });
+  const releaseHref = options.releaseHref || localUrl(8785, '/release-dashboard.html', { browser: true });
   const markdownHref = options.markdownHref || '/RELEASE_CONFORMANCE_DASHBOARD.md';
   const markdownLabel = options.markdownLabel || 'Markdown';
   const dataHref = options.dataHref || 'conformance-dashboard-data.json';

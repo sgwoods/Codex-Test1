@@ -314,9 +314,10 @@ Viewer clip and issue POST actions require a same-origin action header; issue
 creation still happens only on an explicit UI action. Artifact HTML receives
 the same local identity injection. Repository/home/private roots are refused.
 The in-game Open Viewer button explains this: run `npm run log-viewer`, then
-open the URL it prints. Generated dashboards link to the recorded game-mode
-port (default 8785); the evidence-cycle dashboard is opened under the
-`local:restart` URL. The demo opens its checked-in responsive embed page. The baseline lacks the
+open the URL it prints. Generated dashboards link to the default port 8785
+(use the printed URL if startup fell back); the evidence-cycle dashboard is
+opened under the `local:restart` URL. Tools that drive the preview discover its
+port from the recorded state and verify it with `/whoami`. The demo opens its checked-in responsive embed page. The baseline lacks the
 music lab index.html: lab mode needs restored assets or an explicit narrow
 `--root`, and fails without stopping the current preview when absent. No new lab
 UI or third-party playback certification is claimed.
