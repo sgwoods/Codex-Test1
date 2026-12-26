@@ -10,6 +10,24 @@
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+for (const frame of document.querySelectorAll('#cabinetLeftFrame, #cabinetRightFrame')) {
+  frame.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (['muteToggleBtn','pauseToggleBtn','arcadeMusicToggleBtn'].includes(button.id)) {
+      if (event.detail > 0) document.getElementById('c').focus({preventScroll:true});
+      return;
+    }
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (panel && panel.getClientRects().length && !panel.contains(document.activeElement)) {
+      panel.querySelector('button:not(:disabled), input:not(:disabled), [tabindex="0"]')?.focus();
+    }
+  });
+}
+});
+</script>
 <div id="cabinetShell" aria-hidden="true">
   <div class="shellPanel shellTop">
     <div id="cabinetMarquee">
@@ -23,7 +41,7 @@
 <div id="playfieldFrame" aria-hidden="true"></div>
 <!-- Keyboard toolbar activation must not bubble into the game's Enter/Space shortcuts;
      pointer activation must not move focus away from gameplay or replay. -->
-<div id="cabinetLeftFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()" onmousedown="if(event.target.closest('button'))event.preventDefault()">
+<div id="cabinetLeftFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
   <div id="pickerDock">
     <button id="gamePickerDockBtn" type="button" aria-expanded="false" aria-controls="gamePickerModal" aria-label="Choose game" title="Choose Game">
       <span id="gamePickerDockIcon" class="dockIcon" aria-hidden="true">🚀</span>
@@ -36,7 +54,7 @@
     </button>
   </div>
 </div>
-<div id="cabinetRightFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()" onmousedown="if(event.target.closest('button'))event.preventDefault()">
+<div id="cabinetRightFrame" onkeydown="if(event.key==='Enter'||event.key===' ')event.stopPropagation()">
   <div id="statusDock">
     <div id="dockQuickTools">
       <div class="dockToolGroup dockToolGroupPilot">

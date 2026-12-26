@@ -1,0 +1,86 @@
+{
+  "baseline": "3439042ec7716033ebd3ed9e4b95eb942e3083f9",
+  "node": "v25.9.0",
+  "platform": "darwin",
+  "files": {
+    "tools/testing/managed-child.js": "acf744626bad36b1ea0fae624f8e8a9b44fe3b5b48f28d13787f81ed137cd99b",
+    "tools/testing/managed-child.test.js": "4887f65a843b4a0dfcc9095b33ce77494206ceb698a7c0f657c315f4580cfda3"
+  },
+  "runs": {
+    "baseline-repeats": {
+      "runs": 10,
+      "passed": 7,
+      "failed": 3,
+      "receipts": {
+        "1.txt": "ba9f8202146e6afde7155be75686bdb8734b3043ddc96b07beaf67cd0a2f57b4",
+        "10.txt": "8fe4643c6425af29028775c15b5ac89626a342d434b9baeef906779193f3795d",
+        "2.txt": "1abaa7c36f66495588ad9759d9f61a85b0e21b3af6bbe6c83e2ce27c9e1ba70c",
+        "3.txt": "64e5240594397e33859727fb6aa618478cc43ae2b561266887c11a0885e67a16",
+        "4.txt": "31de407f08499ab13588ea2a87f33304a82ea4ee8c94f2c1b04929db08b1e62f",
+        "5.txt": "f78530335531d30bd7faba710a379b79044b691e4547f1a5780966d05272f415",
+        "6.txt": "66897165b018dc575c526188d78d5b8733e319f7d071a247e0dd9b34d28c134e",
+        "7.txt": "b22192a28fc217573a2d5ac20d9b5ac4324c83eaf54d6eafac66396c7fcfd9eb",
+        "8.txt": "77116e0301b9f203fa28ea037af81de3dee9de7df05f42c6bbb5765bb6776dd5",
+        "9.txt": "42de698d267a758f890c06b437ba43e9d3c7c6badf3b76f1b4dece6cadd31cc3",
+        "results.json": "846f54aa3a374ac1b65cdef746adda070e4a41b79f60f2a3109611422608d0ee"
+      }
+    },
+    "diagnostic-repeats": {
+      "runs": 10,
+      "passed": 7,
+      "failed": 3,
+      "receipts": {
+        "1.txt": "2625cd8d25290730dc08ef87300a8ab395637416fb43ce47e45d5cf176c41933",
+        "10.txt": "768f2723bbdbc26b2cb1f6da38dcea91eb065850b375cab09a16db64f96a5dd6",
+        "2.txt": "a90fb293e23a77b4b43f68c9650525075fd6e2f6077539b5d1d1a140505f0865",
+        "3.txt": "d77b8eb33fad4b571e8d60b2890ffbf06cd6cf51d679404769696124c8fa2aef",
+        "4.txt": "bd11d544e32d7e6f779b39eadac5869b1bb676b962ac5d6a09a71effae5ea77d",
+        "5.txt": "3a407309db5d61496f66b92c85dda6bb178f9b0d4f25323dd46936f1f410df45",
+        "6.txt": "fc9065255bb7b114c89ac803d47807cbf1a3878819f66d3c7e18e06602458861",
+        "7.txt": "f643b110c4aef67c60b4b08e502f643b8c417fe5b614853deddd3638689ff971",
+        "8.txt": "083c695c920e8ed5af9216aec3b529a4f52f22645e9f63a97897348ea970dac5",
+        "9.txt": "a4c604305ea785081b737e8a92b21e9e600488d8d3e0b4798bd4c3731b1f7bf2",
+        "results.json": "0aae277a52f2c43d00cf529e461a8c3d1d97ab90e6409dd98dfc817731444d2e"
+      }
+    },
+    "fixed-repeats": {
+      "runs": 20,
+      "passed": 20,
+      "failed": 0,
+      "receipts": {
+        "1.txt": "e8d45561ef6f51d240b63d40c3162f5d37a5626cbd4ae23b347d9727520ae30c",
+        "10.txt": "66fdeb9f2c53fd639948aa1f6bf47e61a154fb840a5709674e72cfdeec686a51",
+        "11.txt": "6b11e46e6dfbdffaf81e1b19426dac96acaed27ff3eb1feefd94bfa7d86eb5f3",
+        "12.txt": "6d650b42514b421596a4fad7f75d972bf0bacfd1c87ffa25800cf42d3c1805f7",
+        "13.txt": "21b833a33799cb63eb4bda27f3f897838491783d364102bdafe5d1a4f91d1432",
+        "14.txt": "593c97eb431553ad9be44f057eb38cdab4c81c8d67d7126b6fa193296316dc73",
+        "15.txt": "77aac9cb86ffc6ad717a9292b0ffa73dbe351c901b121505457c2ff96f01cb9f",
+        "16.txt": "8e698eecbe0d5dab38e3fdb73a86f9728263a31a6516ec32f3061402b9f62e25",
+        "17.txt": "cc879cf0016ab2926b4401362b3e0ce3c66e01cdc5be1f67d8e6217c51995091",
+        "18.txt": "0e68e70aa0c9f8158cc6f061e729e5e753da5c04be9bd875604af6ba0c96dd2a",
+        "19.txt": "de20b906e906173d540ac000ec70aac3d4c2f8c9e5897bf333774bf52965cd8b",
+        "2.txt": "09b86fe0335e2db6b4eca9c0161859284b498c1d62ad07b72377b71205d7fe38",
+        "20.txt": "329177539ff4307977c16ff45b5871585022dc5d1a5fa67307c3c380b7c0abaa",
+        "3.txt": "66cf4d92a2234b7c379b75f40178131a50858d23641515f905d39fad8430b970",
+        "4.txt": "ab26b6c39dfcac046deec79928643508fd848a8b257f332916b201ab8a367a11",
+        "5.txt": "3fdd50c47ff41223b2f33179c514929c52b9f7a0e233040b5206145bf1047b18",
+        "6.txt": "753e26bab7c8721407975ebcf46531ef31328268d4e57474ce06dadf775cad40",
+        "7.txt": "c4541277dbac79be4ea61a7fcb169786a6cbe56e902777a7425ef9523604c99f",
+        "8.txt": "0e29bc7c5fabf65865d8655473a8a27f4d886497981aca1ce04a1927964fed30",
+        "9.txt": "f28e34a2789f956f0957c7b8f3ea36e33b7f72f3d827be8752c54432f3454af9",
+        "results.json": "91a3c67b002f3317d9ec683f74abbce9f3a4ba35d5670d6ed8c67430ae066f37"
+      }
+    },
+    "full-fixed": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "receipts": {
+        "1.txt": "01a069be903c23c48777aa4070181f700d9ccf2e1c8a047619ff8877cd7ae5da",
+        "2.txt": "10fa6e18cfdb936a867e45e221a9ed14f36c06980e10375dba7d18097a6e7fc9",
+        "3.txt": "eb18cf51646d10edbca45d8ed99801afdb71616e47ca4f5d13def8a11d7e3903",
+        "results.json": "21bf642bbee1248e4721c8a5892d9017381084e5dd745e119c4aefb0e90b9160"
+      }
+    }
+  }
+}

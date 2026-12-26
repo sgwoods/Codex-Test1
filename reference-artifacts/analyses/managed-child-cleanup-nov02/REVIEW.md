@@ -31,10 +31,9 @@ scope remain unchanged. No verified assertion was relaxed.
 - Real tests signal only fixture-owned processes; fake tests assert unrelated
   fixture PIDs never receive signals. No unrelated processes were killed.
 
-Commands: node --test tools/testing/managed-child.test.js; repeat driver and
-hash-bound raw logs are retained in the specialist worktree at
-private-artifacts/managed-child-cleanup-nov02/{repeat.js,receipt.json,
-baseline-repeats,diagnostic-repeats,fixed-repeats,full-fixed}.
+Run `node --test tools/testing/managed-child.test.js` or run
+`node repeat.js NEW_DIRECTORY 20` here. See receipt.json for source and log hashes.
+Raw logs are private under private-artifacts/localhost-cleanup-nov02/cleanup-evidence/.
 Real-process tests require unsandboxed process-table access on this macOS host.
 
 ## Limits
