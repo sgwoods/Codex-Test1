@@ -9,7 +9,7 @@ const {execFileSync} = require('node:child_process');
 
 const PROJECT = 'aurora', HOST = '127.0.0.1', DEFAULT = 8785;
 const PORTS = Array.from({length:10}, (_, i) => 8780 + i);
-const HEADER = 'name\tports\tdefault\trepo';
+const HEADER = 'name\tfirst-last\tdefault\trepo';
 const REPO = path.resolve(__dirname, '../..');
 const MODES = {
   game: {root:'dist/dev', entry:'index.html'},
@@ -42,7 +42,7 @@ async function lock(file, fn, timeout = 5000){
   finally { fs.rmSync(file, {recursive:true, force:true}); }
 }
 function registryRows(text){
-  return text.split(/\r?\n/).filter(line => line && !line.startsWith('#') && line !== HEADER).map(line => {
+  return text.split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => {
     const [name, range, preferred, repo] = line.split('\t');
     const match = /^(\d+)-(\d+)$/.exec(range || '');
     if(!name || !match) return null;
@@ -62,7 +62,7 @@ async function register(config, repo, warn = console.warn){
     const lines = text.split('\n');
     if(lines.at(-1) === '') lines.pop();
     const kept = lines.filter(line => line.split('\t')[0] !== PROJECT);
-    if(!kept.length || kept[0].replace(/\r$/, '') !== HEADER) kept.unshift(HEADER);
+    if(kept[0]?.split('\t')[0] !== 'name') kept.unshift(HEADER);
     atomic(file, [...kept, `${PROJECT}\t8780-8789\t${DEFAULT}\t${repo}`].join('\n')+'\n');
   });
 }
@@ -149,7 +149,7 @@ function inject(html, identity){
   html = /<head\b[^>]*>/i.test(html) ? html.replace(/<head\b[^>]*>/i, '$&'+head) : head+html;
   return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, '$&'+banner) : html+banner;
 }
-const MIME = {'.html':'text/html; charset=utf-8','.htm':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.m4a':'audio/mp4','.wav':'audio/wav','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf'};
+const MIME = {'.html':'text/html; charset=utf-8','.htm':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.md':'text/markdown; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.m4a':'audio/mp4','.wav':'audio/wav','.webm':'video/webm','.mp4':'video/mp4','.pdf':'application/pdf'};
 function inside(root, file){ const relative = path.relative(root,file); return relative === '' || (!relative.startsWith('..'+path.sep) && relative !== '..' && !path.isAbsolute(relative)); }
 function createServer(root, identity, token, shutdown, {entry = 'index.html', app = null, publicFiles = null, selfKill = () => process.kill(process.pid,'SIGKILL'), closing = () => false} = {}){
   return http.createServer(async (req, res) => {
@@ -196,6 +196,13 @@ function createServer(root, identity, token, shutdown, {entry = 'index.html', ap
       await serveFile(file);
     } catch(e){ send(e instanceof URIError ? 400 : e.code === 'ENOENT' ? 404 : 403, '{}'); }
   });
+}
+function dashboardApp(repo){
+  return async (req, res, {serveFile}) => {
+    if(req.url.split('?')[0] !== '/RELEASE_CONFORMANCE_DASHBOARD.md' || !['GET','HEAD'].includes(req.method)) return false;
+    await serveFile(path.join(repo,'RELEASE_CONFORMANCE_DASHBOARD.md'));
+    return true;
+  };
 }
 async function status(config){
   let text = '';
@@ -245,8 +252,8 @@ async function start({config = path.join(os.homedir(),'.config'), root, repo = R
     let closing = false, active = 0;
     const finish = () => { server.close(); server.closeAllConnections(); process.exit(0); };
     const shutdown = () => { if(closing) return; closing = true; server.closeIdleConnections(); if(!active) finish(); else setTimeout(finish, 5000); };
-    const app = mode === 'viewer' ? require('../log-viewer/server').createApp({repo}) : null;
-    const publicFiles = mode === 'dashboard' ? [MODES.dashboard.entry] : mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
+    const app = mode === 'viewer' ? require('../log-viewer/server').createApp({repo}) : mode === 'dashboard' ? dashboardApp(repo) : null;
+    const publicFiles = mode === 'dashboard' ? [MODES.dashboard.entry,'conformance-dashboard-data.json'] :  mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
     const server = createServer(root,identity,token,shutdown,{entry:MODES[mode].entry,app,publicFiles,closing:()=>closing});
     server.on('request',(_req,res) => { active++; res.once('close',() => { if(!--active && closing) finish(); }); });
     const order = [...new Set([...(verifiedReplacement ? [old.port] : []),DEFAULT,...PORTS])];

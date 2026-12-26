@@ -71,6 +71,18 @@ test('registry preserves other projects, header and comments; warns on overlap; 
   assert.equal(lines[0],api.HEADER);assert(lines.includes(other));assert(lines.includes('# preserved'));
   assert.equal(lines.filter(l=>l.startsWith('aurora\t')).length,1);assert.equal(warnings.length,2);
 });
+test('registry keeps an existing alternate header and adds the agreed header only when missing',async t=>{
+  for(const [initial,header] of [['name\tports\tdefault\trepo\nother\t8790-8799\t8795\t/o\n','name\tports\tdefault\trepo'],['other\t8790-8799\t8795\t/o\n',api.HEADER],['',api.HEADER]]){
+    const config=temp(t),file=path.join(config,'local-ports.tsv');
+    if(initial)fs.writeFileSync(file,initial);
+    await api.register(config,'/repo',()=>{});
+    const lines=fs.readFileSync(file,'utf8').trimEnd().split('\n');
+    assert.equal(lines[0],header);assert.equal(lines.filter(l=>l.split('\t')[0]==='name').length,1);
+    assert.equal(lines.at(-1),'aurora\t8780-8789\t8785\t/repo');
+    if(initial)assert(lines.includes('other\t8790-8799\t8795\t/o'));
+  }
+  assert.equal(api.HEADER,'name\tfirst-last\tdefault\trepo');
+});
 test('local host configuration ignores external and localhost environment overrides',()=>{
   const source=fs.readFileSync(path.resolve(__dirname,'../dev/local-host-config.js'),'utf8'),module={exports:{}};
   vm.runInNewContext(source,{module,process:{env:{AURORA_LOCAL_BIND_HOST:'0.0.0.0',AURORA_LOCAL_BROWSER_HOST:'localhost'}}});
@@ -284,7 +296,15 @@ test('supported wrappers replace one preview through game, lab, demo and viewer 
   assert.equal((await api.request(8785)).mode,'dashboard');
   assert.equal((await fetchLocal(8785,'/')).status,200);
   assert.equal((await fetchLocal(8785,'/server.js')).status,403);
+  fs.writeFileSync(path.join(f.root,'conformance-dashboard-data.json'),'{"games":[]}');
+  const data=await fetchLocal(8785,'/conformance-dashboard-data.json?ts=1');
+  assert.equal(data.status,200);assert.deepEqual(JSON.parse(data.body),{games:[]});
+  const markdown=await fetchLocal(8785,'/RELEASE_CONFORMANCE_DASHBOARD.md');
+  assert.equal(markdown.status,200);assert.match(markdown.headers['content-type'],/^text\/markdown/);assert.match(markdown.body,/^# Release Conformance Dashboard/);
+  for(const url of ['/package.json','/README.md','/%2e%2e/package.json','/reference-artifacts/analyses/release-conformance-dashboard/latest.json'])
+    assert.notEqual((await fetchLocal(8785,url)).status,200,url);
   child=launch(f);await ready(child);
+  assert.equal((await fetchLocal(8785,'/RELEASE_CONFORMANCE_DASHBOARD.md')).status,404);
   // Missing lab assets cannot stop a working game preview.
   const missing=path.join(f.dir,'missing-lab');fs.mkdirSync(missing);
   const failed=await launch({...f,root:missing},[],path.resolve(__dirname,'../dev/arcade-music-lab-server.js')).done;
