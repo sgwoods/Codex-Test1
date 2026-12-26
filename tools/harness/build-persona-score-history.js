@@ -38,11 +38,19 @@ const safety=read('reference-artifacts/analyses/persona-calibration-oct22/safety
 const expertVeto=read('reference-artifacts/analyses/persona-calibration-oct29/expert-body-veto.json');
 const currentBuild=read('reference-artifacts/analyses/persona-calibration-oct30/current-build.json');
 const novemberBuild=read('reference-artifacts/analyses/persona-calibration-nov01/current-build.json');
+const inertiaPanels=['inertia-a2','inertia-a3','inertia-a6','inertia-a7','inertia-a8'].map(name=>read(`reference-artifacts/analyses/persona-calibration-nov01/${name}.json`));
+for(const p of inertiaPanels)if(p.verifiedRows!==100||p.rows.length!==100||p.naturalRepeatObservations!==0)
+  throw Error('Inertia history requires100 verified careers, without smoke/natural repeats');
 if(novemberBuild.verifiedRows!==100 || novemberBuild.rows.length!==100 || novemberBuild.naturalRepeatObservations!==0)
   throw Error('Nov 1 requires the verified 100-row qualification export, without natural repeats');
 const normalize = r => ({persona:r.persona, seed:r.seed, score:r.score, stage:r.stage,
   outcome:r.outcome || (typeof r.latest?.gameOver === 'boolean' ? (r.latest.gameOver ? 'game-over':'time-limit') : 'unknown')});
 const versions = [
+  ...inertiaPanels.flatMap((p,i)=>[['a','matched','control'],['b','matched','candidate'],['c','reserved','control'],['d','reserved','candidate']].map(([suffix,panel,arm])=>({
+    id:`A${11+i}${suffix}`,game:'aurora',label:`Nov 1-2 | ${['A2 inertia','A3 Expert prediction','A6 shared prediction','A7 capture budget','A8 capture approach'][i]} | ${panel} ${arm} (${arm==='control'?'CONTROL':p.passed?'PRIVATE':'REJECTED'})`,
+    identity:p[arm+'IndexSha256'],method:'Hash-bound offline browser Watch',seeds:panel==='matched'?'91001-91010':'93001-93010',
+    rows:p.rows.filter(r=>r.panel===panel&&r.arm===arm).map(normalize)
+  }))),
   ...[['A10a','matched','control'],['A10b','matched','candidate'],['A10c','reserved','control'],['A10d','reserved','candidate']].map(([id,panel,arm])=>({
     id,game:'aurora',label:`Nov 1 | build1257 / ${novemberBuild.sourceCommit.slice(0,8)} ${panel} ${arm}${arm==='candidate'?' (LOCAL / UNSHIPPED)':''}`,
     identity:novemberBuild[arm+'IndexSha256'],method:'Hash-bound snapshot browser Watch',seeds:panel==='matched'?'91001-91010':'93001-93010',
@@ -74,7 +82,9 @@ const colors = {novice:'#657585',advanced:'#087f8c',expert:'#7652aa',professiona
 const median = a => {const b=[...a].sort((x,y)=>x-y);return (b[(b.length-1)>>1]+b[b.length>>1])/2;};
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 function chart(game,ids=null) {
-  const panels=versions.filter(v=>v.game===game&&(!ids||ids.includes(v.id))), max=game==='aurora'?400000:20000;
+  const panels=versions.filter(v=>v.game===game&&(!ids||ids.includes(v.id)));
+  const floor=game==='aurora'?400000:20000,unit=game==='aurora'?100000:5000;
+  const max=Math.max(floor,Math.ceil(Math.max(0,...panels.flatMap(v=>v.rows.map(r=>r.score)))/unit)*unit);
   const width=1400,height=170+panels.length*260;
   let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>${game} persona score distributions</title><rect width="100%" height="100%" fill="#ffffff"/><style>text{font-family:Arial,sans-serif;fill:#20252b;font-size:17px}.small{font-size:14px;fill:#52616b}.title{font-size:29px;font-weight:bold}.heading{font-size:20px;font-weight:bold}</style>`;
   const text=(x,y,s,cls='')=>`<text x="${x}" y="${y}" class="${cls}">${esc(s)}</text>`;
@@ -143,11 +153,11 @@ for(const v of versions){
   for(const r of v.rows){if(!Number.isFinite(r.score)||r.score<0||keys.has(`${r.persona}/${r.seed}`))throw Error(`Invalid run ${v.id}`);keys.add(`${r.persona}/${r.seed}`);}
   for(const p of new Set(v.rows.map(r=>r.persona)))if(v.rows.filter(r=>r.persona===p).length!==10)throw Error(`Expected 10 runs: ${v.id}/${p}`);
 }
-// The Nov 1 append must not rewrite any of the 410 earlier observations or panel identities.
-if(versions.length!==27 || versions.reduce((n,v)=>n+v.rows.length,0)!==510 ||
-  sha(JSON.stringify(versions.filter(v=>!/^A10[a-d]$/.test(v.id))))!==
-    'c200902be4466e43ff357ba79cae95d4a14396c68ee050b5af99c7ea99c0aacf')
-  throw Error('Expected append-only history: 27 panels / 510 observations, prior 23 panels unchanged');
+// Preserve all510 prior observations and27 panel identities byte-for-byte in JSON form.
+if(versions.length!==47 || versions.reduce((n,v)=>n+v.rows.length,0)!==1010 ||
+  sha(JSON.stringify(versions.filter(v=>!/^A1[12345][a-d]$/.test(v.id))))!==
+    '00be70a162cfc7f8e83e7152d96bb2b00980abca30f83ddb5c7ba5e0f6049683')
+  throw Error('Expected append-only history:47 panels/1010 observations, prior27 unchanged');
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'history.json'),JSON.stringify({schemaVersion:1,sources,versions},null,2)+'\n');
 for(const game of ['aurora','guardians'])fs.writeFileSync(path.join(out,`${game}-score-history.svg`),chart(game));
@@ -155,4 +165,8 @@ fs.writeFileSync(path.join(out,'aurora-current-ladder.svg'),chart('aurora',['A6c
 fs.writeFileSync(path.join(out,'aurora-safety-comparison.svg'),chart('aurora',['A6d','A7']));
 fs.writeFileSync(path.join(out,'aurora-expert-veto-comparison.svg'),expertComparison());
 fs.writeFileSync(path.join(out,'aurora-current-build-comparison.svg'),chart('aurora',['A10a','A10b']));
+fs.writeFileSync(path.join(out,'aurora-inertia-comparison.svg'),chart('aurora',['A11a','A11b','A12a','A12b']));
+fs.writeFileSync(path.join(out,'aurora-shared-prediction-comparison.svg'),chart('aurora',['A13a','A13b']));
+fs.writeFileSync(path.join(out,'aurora-capture-budget-comparison.svg'),chart('aurora',['A14a','A14b','A14c','A14d']));
+fs.writeFileSync(path.join(out,'aurora-capture-approach-comparison.svg'),chart('aurora',['A15a','A15b','A15c','A15d']));
 console.log(`Validated ${versions.length} panels, ${versions.reduce((n,v)=>n+v.rows.length,0)} observed runs; generated history.json and SVG charts.`);

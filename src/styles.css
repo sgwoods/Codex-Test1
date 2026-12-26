@@ -80,6 +80,14 @@ body.arcadeFullscreenActive #msg{bottom:10px}
 #hud .playerTwoHudReady .hudLabel{color:#ffd86d}
 #hud .playerTwoHudActive .hudLabel{color:#7ef2ff}
 #hud .playerTwoHudActive .hudValue{color:#ffd86d}
+/* Board-width layout keeps both scores and the pilot readable on small boards. */
+#hud[data-compact="true"]{box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;min-height:22px;font-size:11px;line-height:12px;letter-spacing:0;text-shadow:none}
+#hud[data-compact="true"]::before{height:22px;background:rgba(0,0,0,.82)}
+#hud[data-compact="true"][data-guardians="true"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#hud[data-compact="true"]>div{grid-column:auto;text-align:center;white-space:normal;overflow:visible}
+#hud[data-compact="true"] #right{display:block}
+#hud[data-compact="true"] .hudLabel,#hud[data-compact="true"] .hudValue{display:block;white-space:nowrap}
+#hud[data-compact="true"] .hudLabel{font-size:9px;line-height:10px}
 #msg{position:fixed;left:50%;top:84%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;white-space:pre-line;text-shadow:0 0 8px #000;font-size:clamp(20px,1.8vw,30px)}
 #msg.boardMessage{top:50%;width:min(82vw,620px);font-size:clamp(22px,2vw,34px);line-height:1.06}
 #msg .boardTitle{display:block;color:#ff3a36;font-size:1.18em;letter-spacing:.12em;text-transform:uppercase}

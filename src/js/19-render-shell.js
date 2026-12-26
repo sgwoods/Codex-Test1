@@ -202,11 +202,16 @@ function syncCabinetShellLayout({
  if(document.body)document.body.classList.toggle('arcadeFullscreenActive',!!arcadeFullscreenActive);
  if(hud){
   const hudLeft=ox+DISPLAY_SHELL.hudInsetX;
-  const hudTop=oy+DISPLAY_SHELL.hudInsetTop;
   const hudWidth=Math.max(DISPLAY_SHELL.hudMinWidth,viewW-DISPLAY_SHELL.hudInsetX*2);
+  const compactHud=hudWidth<500;
+  const hudTop=oy+(compactHud?0:DISPLAY_SHELL.hudInsetTop);
   hud.style.left=`${hudLeft}px`;
   hud.style.top=`${hudTop}px`;
   hud.style.width=`${hudWidth}px`;
+  hud.dataset.compact=String(compactHud);
+  hud.dataset.guardians=String(currentGameBoardRenderer()?.gameKey==='galaxy-guardians-preview');
+  const stageHud=document.getElementById('hudStage');
+  if(stageHud)stageHud.hidden=!(compactHud&&hud.dataset.guardians==='true');
   hud.style.setProperty('--hud-band-height',`${Math.max(28,Math.floor(scale*24))}px`);
   hud.style.setProperty('--hud-band-fade',`${Math.max(18,Math.floor(scale*30))}px`);
  }

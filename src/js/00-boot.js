@@ -1166,6 +1166,7 @@ const sfx={
   // A stop during shared fetch/decode cancels this playback, not the cached buffer.
   const request={__cue:String(opts?.cueEntry?.cue||'').trim(),__clip:clip,
    __clipStart:clipStart,__clipDuration:clipDuration,cancelled:false};
+  const recordingOwner=typeof VIDEO_REC!=='undefined'&&VIDEO_REC.active?VIDEO_REC.rec:null;
   this.referencePending.add(request);
   this.loadReferenceBuffer(clip).then(buffer=>{
    this.referencePending.delete(request);
@@ -1191,6 +1192,11 @@ const sfx={
       if(clipDuration>0)source.start(startAt,Math.min(clipStart,Math.max(0,buffer.duration-.01)),Math.min(clipDuration,Math.max(.01,buffer.duration-clipStart)));
       else if(clipStart>0)source.start(startAt,Math.min(clipStart,Math.max(0,buffer.duration-.01)));
       else source.start(startAt);
+      if(typeof retainRunRecordingForReferenceSource==='function'){
+       const available=buffer.duration-Math.min(clipStart,Math.max(0,buffer.duration-.01));
+       const duration=clipDuration>0?Math.min(clipDuration,Math.max(.01,buffer.duration-clipStart)):available;
+       retainRunRecordingForReferenceSource(source,recordingOwner,duration,delay);
+      }
       this.referenceActive.push(source);
       window.__platinumAudioDebug.reference.lastStarted=clip;
       window.__platinumAudioDebug.reference.activeCount=this.referenceActive.length;

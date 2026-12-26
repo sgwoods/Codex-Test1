@@ -1,5 +1,9 @@
 # Work History Index
 
+- [Player quality and persona follow-through, November 1-2](PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md):
+  Bounded recording tail, compact HUD, Watch keyboard activation and private
+  inertia experiments. Failed distributions remain explicit; no publication.
+
 - [Player contracts follow-through, November 1](PLAYER_CONTRACTS_2026-11-01.md):
   PR265 merge, human movement extraction, bot-inertia diagnostic, narrow controls
   and measured ending-audio follow-through. Current-cycle acceptance is explicit.

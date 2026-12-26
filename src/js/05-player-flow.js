@@ -1042,6 +1042,11 @@ function playerTwoHudHtml(){
 function handlePlayerTwoWaitKey(e){
  if(started||gameOverState?.editing)return false;
  if(gameOverState)return false;
+ if((e.code==='Enter'||e.code==='Space')&&e.target?.closest?.('[data-watch-mode]')){
+  e.preventDefault();
+  if(!e.repeat)armWatchMode(selectedWatchPersona(),{source:'keyboard',scope:selectedWatchScope()});
+  return true;
+ }
  if(e.code==='BracketLeft'||e.code==='BracketRight'){
   e.preventDefault();
   const next=cycleWatchPersona(e.code==='BracketLeft'?-1:1,{source:'keyboard'});

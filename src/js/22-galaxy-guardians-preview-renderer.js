@@ -550,7 +550,12 @@ function drawGalaxyGuardiansPreviewHud(summary,state){
  ctx.shadowBlur=4;
  ctx.fillStyle='#7bd6ff';
  ctx.shadowColor='rgba(123,214,255,.34)';
- ctx.fillText(`STAGE ${(summary.stage||1).toString().padStart(2,'0')}`,224,12);
+ if(hud?.dataset.compact==='true'){
+  let stageHud=document.getElementById('hudStage');
+  if(!stageHud){stageHud=document.createElement('div');stageHud.id='hudStage';hud.appendChild(stageHud);}
+  stageHud.hidden=false;
+  stageHud.innerHTML=`<span class="hudLabel">STAGE</span> <span class="hudValue">${(summary.stage||1).toString().padStart(2,'0')}</span>`;
+ }else ctx.fillText(`STAGE ${(summary.stage||1).toString().padStart(2,'0')}`,224,12);
  if(state.reviewConfig){
   ctx.fillStyle='rgba(1,8,18,.82)';
   ctx.fillRect(69,20,142,10);

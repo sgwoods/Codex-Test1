@@ -99,7 +99,7 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | G3.1 Characterize automated versus human control | Initial probe and November1 forced-axis actual-source audit complete; shadow trajectories remain next | Expert reverses6.16 units immediately at1/60s while human still drifts3.437 units opposite requested direction in the measured fixture; not human-feasibility proof |
 | G3.2 Qualify the narrow Expert safety candidate | November1 frozen build1257 panel passes; exact helper/dispatch merged in PR265 | Matched median102,020, reserved97,780; preserve regressing93007 and three censored Expert runs;115 source/collider tests and combined-build seed pass |
 | G3.3 Full-persona and real-mode nonregression | Refreshed100 careers pass; natural1800-second Watch/Rival matrix passes12 cases/14 comparisons | Quiet/repeat/held equality within arm/mode; natural handoff and manual-owner updates observed. P1 idle, not human-feasibility or cross-mode trajectory equality |
-| G3.4 Decide input migration and skill-ladder scope | Human-only calculation extraction qualified locally; do not enable bot inertia with the frozen predictor | 17,010 exact oracle cases, mixed traces and retained Expert career equality; six false-safe inertial endpoints require predictor alignment before migration/lifecycle/career qualification; Wizard remains unranked and deferred |
+| G3.4 Decide input migration and skill-ladder scope | Five private100-career experiments measured; migration remains blocked | Human oracle preserved. A8 eliminates measured Expert/Professional capture terminals but trades away scoring and adds collisions; lower-tier and Professional gates fail. Retain baseline, define prospective survival/lower-tail evaluation before fresh seeds. Wizard stays deferred |
 
 ### G4: Reproducible Failures And Diagnostics
 
@@ -115,7 +115,7 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | --- | --- | --- |
 | G5.1 Explicit task boundaries and refusal rules | PR263/264 integrated including conservative minimum-spacing follow-through | Formation allowlist, atomic unsupported-field rejection and refusal matrix in October30 phase review |
 | G5.2 Validate one existing configuration slice | Bounded proof complete for22/20/32; integrated in PR264 | Real consumers plus four desktop/mobile stage4/5 visual/input cases;32/40 exploratory visual passes,8 retained failures; not all configurations certified |
-| G5.3 Prove the contracts with Guardians' core loop | Queued: define the bounded stage/lifecycle slice with the human before expanding features | Start/handoff/loss/restart, controls/audio, per-game scores and replay isolation; personas use Guardians' own score scale; preview status retained until accepted |
+| G5.3 Prove the contracts with Guardians' core loop | Bounded12-case offline lifecycle/keyboard matrix and16-check semantic prefix pass locally | Watch Enter/Space repaired; session-import identity and native firing assertions reviewed with34tests. Empty native captures block video acceptance;140 redraws do not resolve stalled audio. Natural careers, physical devices and full replay remain open; preview status retained |
 
 Named player variants remain a later option, not a current marketplace goal.
 Any rule-changing variant needs distinct identity and scoring eligibility first.
@@ -125,7 +125,7 @@ Any rule-changing variant needs distinct identity and scoring eligibility first.
 | Minor goal | Status and next action | Acceptance evidence |
 | --- | --- | --- |
 | G6.1 Cross-project reference crosswalk | Complete for three source-level claims in October30 phase review | Preserved revision/hash; cadence and no-fire agreement; non-perfect settlement discrepancy recorded without changing scoring |
-| G6.2 Measurement-led fidelity and defect work | Cancellation repair merged in PR265;20 controlled playback/recording observations retained | Current ending fits7s recorder window; Enter name-entry audio continues2.008-2.026s beyond recording. Bounded tail repair proposed; full-phrase/wrong-asset claim still unproven |
+| G6.2 Measurement-led fidelity and defect work | Cancellation merged; bounded recording-tail repair locally tested and independently reviewed |40new+10cancellation tests and20candidate browser cases pass;150ms end drain with15s cap. Fresh baseline capture failures retained; prior accepted baseline rehashed. No crop/asset change or full-phrase fidelity claim |
 | G6.3 Recoverable private evidence | Bounded scope complete November1: user-downloaded iCloud archive restored,156 files verified,138 JSON parsed | Archive SHA-256 and restored content verified; full lost-machine/password-manager recovery and broader archive coverage remain open |
 
 ## Current Recommended Order

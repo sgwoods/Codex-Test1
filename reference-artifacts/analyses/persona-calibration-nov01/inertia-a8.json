@@ -1,0 +1,2938 @@
+{
+  "schemaVersion": 1,
+  "label": "A8 visible capture approach (private, rejected)",
+  "sourceCommit": "0b37614f53da5911c86bce69a4722e1e0a8bcd1e",
+  "build": {
+    "product": "Aurora Galactica",
+    "version": "1.4.2-beta.5",
+    "versionLine": "1.4.2.1",
+    "versionScheme": "hosted-dev-increment",
+    "label": "1.4.2.1+build.1266.sha.0b37614f.dirty",
+    "buildNumber": "1266",
+    "commit": "0b37614f53da5911c86bce69a4722e1e0a8bcd1e",
+    "shortCommit": "0b37614f",
+    "branch": "",
+    "state": "@0b37614f dirty",
+    "releaseChannel": "development",
+    "publicArtifactBoundaryEnabled": true,
+    "dirty": true,
+    "dirtyFiles": [
+      "M src/js/01-runtime-shell.js",
+      "M src/js/05-player-flow.js",
+      "M src/js/07-capture-rescue.js",
+      "M src/js/08-score-awards.js",
+      "M tools/harness/check-persona-mode-parity.js",
+      "?? node_modules",
+      "?? src/assets/reference-audio/galaga-last-ship-destroyed-ambience.m4a",
+      "?? src/assets/reference-audio/galaga-level-flag-v1.m4a",
+      "?? src/assets/reference-audio/galaga-opening-theme.m4a",
+      "?? src/assets/reference-audio/galaga2-challenging-stage-perfect.m4a",
+      "?? src/assets/reference-audio/galaga2-challenging-stage-results.m4a",
+      "?? src/assets/reference-audio/galaga2-challenging-stage.m4a",
+      "?? src/assets/reference-audio/galaga2-fighter-rescued-double-ship.m4a",
+      "?? src/assets/reference-audio/galaga2-game-start.m4a",
+      "?? src/assets/reference-audio/galaga3-ambience-convoy.m4a",
+      "?? src/assets/reference-audio/galaga3-attack-charger.m4a",
+      "?? src/assets/reference-audio/galaga3-boss-damage-flagship-fighter-shot.m4a",
+      "?? src/assets/reference-audio/galaga3-boss-death-sasori.m4a",
+      "?? src/assets/reference-audio/galaga3-captured-fighter-destroyed.m4a",
+      "?? src/assets/reference-audio/galaga3-capturing.m4a",
+      "?? src/assets/reference-audio/galaga3-challenging-stage.m4a",
+      "?? src/assets/reference-audio/galaga3-death.m4a",
+      "?? src/assets/reference-audio/galaga3-extra-fighter.m4a",
+      "?? src/assets/reference-audio/galaga3-fighter-captured.m4a",
+      "?? src/assets/reference-audio/galaga3-level-underscore.m4a",
+      "?? src/assets/reference-audio/galaga3-name-entry-1st.m4a",
+      "?? src/assets/reference-audio/galaga3-name-entry-2nd-5th.m4a",
+      "?? src/assets/reference-audio/galaga3-start.m4a",
+      "?? src/assets/reference-audio/galaga3-tractor-beam.m4a",
+      "?? src/assets/reference-audio/galaga3-zako.m4a",
+      "?? tools/testing/capture-approach-corridor.test.js",
+      "?? tools/testing/expert-capture-latch.test.js",
+      "?? tools/testing/harness-inertia.test.js"
+    ],
+    "builtAtUtc": "2026-11-02T01:07:54.521Z",
+    "builtAtEt": "Nov 01 2026, 8:07 PM EST",
+    "platform": {
+      "key": "platinum",
+      "name": "Platinum",
+      "version": "1.4.1",
+      "releaseTrack": "production-family",
+      "compatibility": "platinum-1.4",
+      "notes": "Platform-owned shell, release lanes, docs, replay, services, and host contract.",
+      "media": {
+        "arcadeMusicPlaylistId": "PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH"
+      },
+      "auth": {
+        "nonProductionTestPilotEmails": [
+          "sgwoods@gmail.com",
+          "waskesiuhobiecat@gmail.com"
+        ],
+        "nonProductionTestPilotUserIds": []
+      }
+    },
+    "applications": [
+      {
+        "gameKey": "aurora-galactica",
+        "title": "Aurora Galactica",
+        "version": "1.4.1",
+        "versionLine": "1.4.1",
+        "releaseTrack": "production-family",
+        "runtimeStatus": "playable",
+        "platformCompatibility": "platinum-1.4",
+        "launchPolicy": "production-capable"
+      },
+      {
+        "gameKey": "galaxy-guardians-preview",
+        "title": "Galaxy Guardians",
+        "version": "0.1.0-preview",
+        "versionLine": "0.1.0 preview",
+        "releaseTrack": "playable-preview",
+        "runtimeStatus": "production-playable-preview",
+        "platformCompatibility": "platinum-1.4",
+        "launchPolicy": "production-preview-playable"
+      }
+    ],
+    "development": {
+      "baseVersion": "1.4.2",
+      "iteration": 1,
+      "versionLine": "1.4.2.1",
+      "releaseTrack": "hosted-dev-increment",
+      "notes": "Hosted /dev uses a fourth visible segment to count accumulated production-quality follow-through increments while package.json remains SemVer."
+    },
+    "supabaseConfigured": true,
+    "latestReleaseNote": {
+      "version": "1.4.2.1-dev",
+      "date": "2026-10-28",
+      "title": "Exact build details inside the game",
+      "summary": "The BUILD row in Platform Messages now opens the release summary packaged with the running game, with release-note date, build time, lane, full version, build number and source revision. Keyboard navigation and offline access preserve the current game. Development-only accumulation after production 1.4.2; no new beta candidate.",
+      "sourceDoc": "RELEASE_NOTE_1.4.2.1_DEV.md"
+    }
+  },
+  "verifiedRows": 100,
+  "naturalRepeatObservations": 0,
+  "controlIndexSha256": "fc89ed7c3b38878dffe72028a904431af327dc517046c1f7b65862a8bf7a41a5",
+  "candidateIndexSha256": "56412cb3549a170fab030c000d9dd43ca5fcc784906d5d08677b9d03bfcd3602",
+  "provenanceSha256": "ab6e763c99011d1fbb9b91b3029528a9009082e1537035e58c919f512edee7cb",
+  "resultsSha256": "771b48eb4a0aa37fae5b548638367d97ca4bf15580d2a52981a4031a81e3c715",
+  "methodSha256": "57624a821b2248c3f6f398de528d6085222e88934234be997dc2741c9a0c36e8",
+  "firstSeedGate": true,
+  "passed": false,
+  "panels": {
+    "expert/matched": {
+      "control": {
+        "n": 10,
+        "median": 102020,
+        "min": 54130,
+        "max": 326150,
+        "reached75k": 7,
+        "timeLimits": 2,
+        "destroyedShips": 29
+      },
+      "candidate": {
+        "n": 10,
+        "median": 169655,
+        "min": 110740,
+        "max": 313090,
+        "reached75k": 10,
+        "timeLimits": 9,
+        "destroyedShips": 14
+      },
+      "noNewEarly": true,
+      "pass": true
+    },
+    "expert/reserved": {
+      "control": {
+        "n": 10,
+        "median": 97780,
+        "min": 53040,
+        "max": 324410,
+        "reached75k": 8,
+        "timeLimits": 1,
+        "destroyedShips": 29
+      },
+      "candidate": {
+        "n": 10,
+        "median": 186075,
+        "min": 161770,
+        "max": 333350,
+        "reached75k": 10,
+        "timeLimits": 10,
+        "destroyedShips": 14
+      },
+      "noNewEarly": true,
+      "pass": true
+    },
+    "novice/matched": {
+      "control": {
+        "n": 10,
+        "median": 7235,
+        "min": 5770,
+        "max": 37650,
+        "reached75k": 0,
+        "timeLimits": 0,
+        "destroyedShips": 31
+      },
+      "candidate": {
+        "n": 10,
+        "median": 19295,
+        "min": 5140,
+        "max": 52990,
+        "reached75k": 0,
+        "timeLimits": 0,
+        "destroyedShips": 35
+      },
+      "noNewEarly": false,
+      "pass": false
+    },
+    "advanced/matched": {
+      "control": {
+        "n": 10,
+        "median": 21995,
+        "min": 2560,
+        "max": 43220,
+        "reached75k": 0,
+        "timeLimits": 0,
+        "destroyedShips": 34
+      },
+      "candidate": {
+        "n": 10,
+        "median": 53495,
+        "min": 35210,
+        "max": 151120,
+        "reached75k": 3,
+        "timeLimits": 0,
+        "destroyedShips": 36
+      },
+      "noNewEarly": true,
+      "pass": false
+    },
+    "professional/matched": {
+      "control": {
+        "n": 10,
+        "median": 240785,
+        "min": 197300,
+        "max": 356660,
+        "reached75k": 10,
+        "timeLimits": 10,
+        "destroyedShips": 8
+      },
+      "candidate": {
+        "n": 10,
+        "median": 241545,
+        "min": 160730,
+        "max": 322600,
+        "reached75k": 10,
+        "timeLimits": 10,
+        "destroyedShips": 10
+      },
+      "noNewEarly": true,
+      "pass": false
+    }
+  },
+  "rows": [
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 131920,
+      "stage": 24,
+      "simT": 618.833,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 4,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 403.917
+      },
+      "sessionSha256": "9993f4e28a448ab0c6e64fb4675d75dcda83b5f738c9ec210cd11b094b1cec2e",
+      "receiptSha256": "ba23337c1994d98435229f4d5b4fa8b42d6d71f540213bc4b516d9b5fb279fbc",
+      "stdoutSha256": "c087626d7c58ee53eb9e9644561c38d789e5f785d01de3c1114af7d998c89464"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 168720,
+      "stage": 31,
+      "simT": 899.617,
+      "activeLosses": 0,
+      "capturedDestroyed": 1,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.617
+      },
+      "sessionSha256": "001e293a157f47dd68ff11fbf9d6b5408ee90b2cb4d04ade2ce260c060f3215a",
+      "receiptSha256": "f57d8322fd52bd5eb68aa4247a23f99421c38e14a26513b85e7540ae78bdd73e",
+      "stdoutSha256": "b5a19520db6e13f09d83faa466daf9851a0ab650a68ad24687c183c61665b8ca"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 137450,
+      "stage": 22,
+      "simT": 584.5,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 239.333
+      },
+      "sessionSha256": "2e84bda48530b52e4d2e6359f4c452874cb37fa1f069bf14b10647524e9f79bf",
+      "receiptSha256": "1ca9b69da6ffbcd725f2580e423a62c9608f5567fd1701f0483e4743114d48de",
+      "stdoutSha256": "60bb185c5e1f22969f8e6f1c6903de89d43d4473f72a102ca42b67eade1d7c90"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 164940,
+      "stage": 29,
+      "simT": 899.65,
+      "activeLosses": 0,
+      "capturedDestroyed": 1,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.65
+      },
+      "sessionSha256": "a56c0bb4e82e17085335d4a71c4095fafb914014f30c08797a20ea86d9c1be64",
+      "receiptSha256": "e2b51706f53f9cdbe467291cc9aedd5945c9043b4e423809cc998eae94d1d70f",
+      "stdoutSha256": "506ec43e5cc6249d67f976ce79f91f7223631144042a7074c68c46756dbf5bc1"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 79530,
+      "stage": 13,
+      "simT": 360.417,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 137.867
+      },
+      "sessionSha256": "fc60e635c656ec41abb29777f2340a0e381183b4d341906236a72da7b7a82312",
+      "receiptSha256": "923006e82e936cc89e95d9710a1f11ff021655d651f187686577e5a048924248",
+      "stdoutSha256": "a5755edc761e815b5740a513ee2a109f45192d63d9a8d3f59b63d1df509b5509"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 159530,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 373.217
+      },
+      "sessionSha256": "aef1bbae75cb18fca7fe06285dc2d227ee28a3d0325d1ad2cebeba6e61b07551",
+      "receiptSha256": "a593aae3585215ebfb696ad0588b31fac93c2b5cc71de809ffb9933993e44b86",
+      "stdoutSha256": "ce6d497e21a923bcb99eb8821c4fed19ccd973bc5b4a10f90e7440b03e3c5008"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 54130,
+      "stage": 9,
+      "simT": 226.817,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 154.367
+      },
+      "sessionSha256": "0a00d32304289ad29836f11803bdd76b16f31a8099825d53d682756776cfba1f",
+      "receiptSha256": "c3d8e7bdb881115e3a65cd145e313bc23c065f9fbcce99d04f4164801b4f65b4",
+      "stdoutSha256": "49868179022f7524dd8aed9129ce3a2d7c489a3a7858537d14663ea01ffaaebf"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 110740,
+      "stage": 20,
+      "simT": 577.25,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 316.533
+      },
+      "sessionSha256": "da8799f9f4882d1afba18ba69dc6cb831b467f19203d60f791e5926af1670202",
+      "receiptSha256": "1b8d1533f069ffc46e272a084e614c3403e6db09e8a9e6e089d6754a1f747a81",
+      "stdoutSha256": "f14b352f8774b033e3f9403ccaf6aae0e3684da9819df2cb293691ad6c45e5bd"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 326150,
+      "stage": 42,
+      "simT": 899.483,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 4,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 687.867
+      },
+      "sessionSha256": "f45938ebca709b837f95c5b7642452da62f239f3a7f39ce134056951ba0e8c00",
+      "receiptSha256": "4e0d630a734d197e5e581a0e13e9f405e563d4c6b4622ddd82278a43932bc79d",
+      "stdoutSha256": "57e73f82f4027ba43e0f056c222bdb6d96e1f9c1f3c4e0784a3a1cda38ce9dd6"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 179310,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 0,
+      "capturedDestroyed": 1,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.633
+      },
+      "sessionSha256": "3360d98f22a32eeb8cc7d58ee2c19a4b54eda17f735952d4cf54990fb02e522e",
+      "receiptSha256": "e7df0306fd485d9c641e9714534240f6938b4bc5a4bbaab174ce821ebea12503",
+      "stdoutSha256": "0be4d3b61c3a494c156b4dd5f9a4438e256b509bbae60f65d6ffaa60fdafb5bd"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 62600,
+      "stage": 10,
+      "simT": 253.067,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 134.967
+      },
+      "sessionSha256": "002cea2737c71a83bf10cb07e6f301a312addfa3a4f94d6ed9f04172880c99c2",
+      "receiptSha256": "78cbf1fb254c93acb7aa33f0e5031410f5f9fec9ea6632ae3f7faa8ed5dea71e",
+      "stdoutSha256": "020ba15a6a7f4a0a1d8403f37985af0908dc755080e5d5d9843de6f3dd4d1921"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 313090,
+      "stage": 49,
+      "simT": 899.4,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.4
+      },
+      "sessionSha256": "3d5baf934807dd6b7216ba72269c82d7fbb7897b660af5733c50d28ca1a62a5a",
+      "receiptSha256": "f43eb82e1bac9b26906d68fe85c18ae8d0cba8eff1dc7c346f0ab8c52b3ffdfc",
+      "stdoutSha256": "e545bc95b81452cdd08cc736e8792b134465ad82dd88364647c6dc06b6df9501"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 69670,
+      "stage": 12,
+      "simT": 322.35,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 240.117
+      },
+      "sessionSha256": "d67c126bd9280fac027910713c8b9e9445b6e97a742f110395c13036fd6a9c8f",
+      "receiptSha256": "e8b4188382ffaccec68c6628a1e2bcf6951158487bdcd79b850539acb2ef895d",
+      "stdoutSha256": "496486582fad5d879393aa7f4c6135cd2657a28aefeb031dc3c1999d573006b5"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 275500,
+      "stage": 45,
+      "simT": 899.45,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.45
+      },
+      "sessionSha256": "94b40bc4e420eafeab3ded0881819cceef864205360c830a1d3a616f45fda9cd",
+      "receiptSha256": "331b8d88a8e1978b92fe1eb15a843c488ff5323219fa9d3fc84c2e72e2fa4364",
+      "stdoutSha256": "768cc6cb7e104ed5e726be68ccb11a18a20f39d903cd495699d7c63be121208c"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 83020,
+      "stage": 14,
+      "simT": 359.983,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 123.067
+      },
+      "sessionSha256": "c6a5744d379a3b4f9a6c077052b4379cc9a3f2d26405331cbee9d5cb92f8549c",
+      "receiptSha256": "c6a9bfcc26663f97b59ddae5310e07d7320ed30341505427e66a9cb83f161a69",
+      "stdoutSha256": "51f4ccfbbff326f1edc7f1e707fb520bc0ff4a0dcbbc90337bb91bc392d457d6"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 170590,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 663.767
+      },
+      "sessionSha256": "6fec8506881a80717831412e15686709adbc76a40b54b7e7bbcfb9ae20e2c011",
+      "receiptSha256": "ac1c539fc864bd2033c43c2d16001f007097d23c79a51379596eee8222b92d20",
+      "stdoutSha256": "28d1b8a1aa98869aee92d0d7979486bcd846a1a0502180e3125c4e9498761cab"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 310010,
+      "stage": 46,
+      "simT": 899.433,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 435.617
+      },
+      "sessionSha256": "59cce75e1ce337a69e8efbd19d383e9270b90fa31c764df91a1908ee17fb1b7d",
+      "receiptSha256": "7d01da4497f1fe23e38f349bce3e2e4ca9c02d394b1d20bf472ec60ce358aa30",
+      "stdoutSha256": "7271d63b51422c519b283d415cf11aacdc7774dbf3f1aa1a3fce8cee9af8b920"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 295520,
+      "stage": 47,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "49325c708c6a9299cc40b677c077a5eb7c44cc32cf6dff8165915d81edbd62b0",
+      "receiptSha256": "49fe8d2eb8d7bda3b63087fda8a2f30b49267d3d95c27fb460c465cbf0a3fbfb",
+      "stdoutSha256": "6c6c55b02969f74e5bc55e3f2b1b8fd9ae3fbd0db21da6b780a51f27c5e313fb"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 121020,
+      "stage": 21,
+      "simT": 554.1,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 4,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 311.4
+      },
+      "sessionSha256": "3c03314fd32827ed80895a7dd57b73bc15a66a71f95af533b846a3be22313a0c",
+      "receiptSha256": "41d2674fd12b00e8dee3522bdfc79a3f62736bf21e611587c99c81ee8a5eb5fd",
+      "stdoutSha256": "ea26b345f73a9ad2cfca6ea3366bdfdb574b149615d8301cc668bd70562312a1"
+    },
+    {
+      "persona": "expert",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 168120,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 489.85
+      },
+      "sessionSha256": "6da8c0744f8d726f8bdb3fff762365b4579f0f4ac5020fbff4186981b7e682d7",
+      "receiptSha256": "201ea4db1bd5d7f8f810faa964bdb9dfe23789f9dd96858ce817d698526c4633",
+      "stdoutSha256": "bda78f00393c390bbcd619376d8b31dd70bf395b5add49673ebf33cf8b5d6e85"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93001,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 102100,
+      "stage": 17,
+      "simT": 437.083,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 4,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 253.15
+      },
+      "sessionSha256": "3299bda02e56348a60b16235a0fe72de451c7284a4feeadf45b559e73d211331",
+      "receiptSha256": "b14b424b70f58de6087477bd0749689174ec234b3e05a1347717572e67cf1fbe",
+      "stdoutSha256": "d020f17b4d53a8edf15af2d7d72f42e5e289821f6de26cdb65a4732dec89f5a3"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93001,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 264470,
+      "stage": 42,
+      "simT": 899.483,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.483
+      },
+      "sessionSha256": "a72ea84cfb14b62a07575143a211c6fbda6444a4b7c43e16b28e1c9116a1a21b",
+      "receiptSha256": "a971e8d1287cce4c44fe6182185be914e77cf27f3c57245efeb5d555f9381ba7",
+      "stdoutSha256": "9607c138f6f6008cedd07218ec8227530458bc9e673fa95cd8e936d924d3d609"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93002,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 83510,
+      "stage": 14,
+      "simT": 395.217,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 159.833
+      },
+      "sessionSha256": "d1faa3e8690d0d13ec625666c568e73d16964fb5b305ebf84625708b84c3fbfb",
+      "receiptSha256": "976fa3deac42973490c79ab9f426a43808cf42421b600f11cc418cf359f820c6",
+      "stdoutSha256": "612b48b0a6fcf648446577af45a69b3db39e42e7876483c1ae9a401338323b93"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93002,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 278530,
+      "stage": 43,
+      "simT": 899.467,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.467
+      },
+      "sessionSha256": "9a666c7a81790458bd39701b0eaa38479bc94cf2ba8d650f0c2dc2dff6c45a97",
+      "receiptSha256": "cf5a3562ec8d6af8424aa06bc403ffea74f85518ec172cee9a7cdd00136c50f2",
+      "stdoutSha256": "4611694d8cb1fa60d39035339a80da22c1cc650880bf4fa1572c37487ece4e97"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93003,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 65530,
+      "stage": 10,
+      "simT": 262.65,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 147.85
+      },
+      "sessionSha256": "2add21642a056c76503d3176243799aada3520756389c14ed02b6a9c8939207c",
+      "receiptSha256": "0b30bfd77cd245585abdc1a5722e7a397c8e026172a7f0bb3d7f97d4efc4e9c3",
+      "stdoutSha256": "4fa2ae139ee141dbd0a3d5ababc1c472f57b02ed9391c18eeb300788f2860572"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93003,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 173890,
+      "stage": 31,
+      "simT": 899.617,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 599.483
+      },
+      "sessionSha256": "cb86def1284b6ae255cdf3266a17e2361e0fc00994a224f9f8e04e8c86902965",
+      "receiptSha256": "343bc116cd596f46157fd73797ba23f0db5298795cf1092561f01b0532ea23d9",
+      "stdoutSha256": "0ddb4868a683c68dc2c1faabd0437d7c4d87a5a9f7a0c879b97ea95d046d6f7d"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93004,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 324410,
+      "stage": 47,
+      "simT": 899.417,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 341.9
+      },
+      "sessionSha256": "85c78c8788e539ee2d79ba1e9f42fe12d9e16f9fbf6bd396f04c9590a1d03f10",
+      "receiptSha256": "c2810d04c468b0acd52ca055fc3707dc7ddaf60b21ea21db9d3eb6e4e3aa78a4",
+      "stdoutSha256": "2f1da291887a977f97b13ed29bcf125918e00aa641b76b767b9ce0712017b51f"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93004,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 186070,
+      "stage": 31,
+      "simT": 899.617,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 189.217
+      },
+      "sessionSha256": "c174be4e15d764f4db894c3e3954a646e6a1e0a081de05e6f8915aaf36d27a4f",
+      "receiptSha256": "4a8f1370007e35e9400f655e4ed1892dd7b09c6e1e16768442aee7e151a5c2ba",
+      "stdoutSha256": "b7d819fdcfba91eebd7f8a3951819fc765f5106c00e02e48891dd81ffc576000"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93005,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 93460,
+      "stage": 16,
+      "simT": 420.167,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 128.083
+      },
+      "sessionSha256": "493389950b5895d0ed6bd5fe5f9e9940aeb9e464673bc1bf37c82b325c18d6cc",
+      "receiptSha256": "d9c1f0e9cbfdc0289c1734bf9e118baa632b4de3a87b4f3b5da87b644f166c59",
+      "stdoutSha256": "e227e6e8e4f9c652e699fe3142e2abcbebfcf17680530c18a9086ac720bc3f1b"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93005,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 175080,
+      "stage": 31,
+      "simT": 899.617,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 353.317
+      },
+      "sessionSha256": "05af3aaa618c85cea8171c0852f37510ea8eef2ed693fa4442b0ae6aeda4683c",
+      "receiptSha256": "1ca3a8b4ba26fe310f2c89d619890c203d3cccf70299bf59617732d0d807ba9e",
+      "stdoutSha256": "ed7e98be3710bd70a75c2ffeaf0437f101fb3d1c5a0bb3a54acd20d96490f6e7"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93006,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 91000,
+      "stage": 16,
+      "simT": 399.983,
+      "activeLosses": 4,
+      "capturedDestroyed": 1,
+      "destroyedShips": 5,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 43.567
+      },
+      "sessionSha256": "a113a0a62599f60480bb03cafd2b52e79fe18134229b5ab0ad68ce9fd8e8bde3",
+      "receiptSha256": "33a410e15c7acbac99ca2cf37914ee2012a02b959e3b46bee90b7c90d2ea7506",
+      "stdoutSha256": "89a7daeb0a2dc5da9ce93154d7ec47556c17182cffb02f4e9e13fa2a1bceeae7"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93006,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 161770,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 517.383
+      },
+      "sessionSha256": "2a1173d9ce706dea1a0c3a196085a9fbd17b7fb8c20191118804715648b07724",
+      "receiptSha256": "a484ab368efd14165d81c964a4bf6cec5b56bb040f53af501992a9e7c5ed4784",
+      "stdoutSha256": "699003c5310be120ea74bd6d2ff25f52fdbe8b10f835fdf024acab7642ac78b7"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93007,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 117210,
+      "stage": 20,
+      "simT": 536.4,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 346.2
+      },
+      "sessionSha256": "bdc1f759049a795c7066c1bd260294057f57da5a32e12deec79d188b5e8b8f00",
+      "receiptSha256": "2c6b85d9d72d9c36e8dae160c536a02f6c03458be652f6f8da7a1e1ada31ae51",
+      "stdoutSha256": "5d3468772eecad80261fdb3ab3a54d9f42e5359c5e50264038cd466a8fe6dc2f"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93007,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 173290,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.633
+      },
+      "sessionSha256": "856fa3be55671a2dee6dcbea77e6454b02a6270054a2f6cd1d72fee841ea5d6c",
+      "receiptSha256": "2ba7783848ca233b1ee5938adbd71604b3b6dfbaf6ed6be2f578037ded5a866e",
+      "stdoutSha256": "4afa21e881bc86295ea78e44ad277ead7b5827a0e94c9d9ba3bb79c399b2ee45"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93008,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 53040,
+      "stage": 8,
+      "simT": 196.717,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 3,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 50
+      },
+      "sessionSha256": "fcce6f1304ba50ec7bf6560cde4879bd56f78b4ea2313a59a99806efa125b98e",
+      "receiptSha256": "174698fafebc6bac3878bd8ac9104ba3eb488fc72d45c706940a774edc8ae270",
+      "stdoutSha256": "8ac7f4fabb470833735d41788d1466d6d5802c436f7670de592743d59f504805"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93008,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 193540,
+      "stage": 32,
+      "simT": 899.617,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 663.233
+      },
+      "sessionSha256": "6176261531c0b569a0e13eea475dfa0968ebb0b86ff926ad2c853ae5096b6e05",
+      "receiptSha256": "eb96012a1446dd987f058176e8199ca0c6bc5ab893d8cb88ffa283cef51d56f7",
+      "stdoutSha256": "61c1e697e15875f864c630a8a8889fc9056e32b737f3a9678baaa45ac586f917"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93009,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 116880,
+      "stage": 18,
+      "simT": 479.967,
+      "activeLosses": 2,
+      "capturedDestroyed": 2,
+      "destroyedShips": 4,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 278.683
+      },
+      "sessionSha256": "e06927978950d61aa011cce3edb23d4d05f40367206d13aa5c676ab9bc4917b4",
+      "receiptSha256": "a656fc670de547930bb9940022ad2e70efb27bcb3451475b81e9d3e44b1457f4",
+      "stdoutSha256": "64ee2562438c82d2dabddf4a8ba397eb2fe27c4fa437cab27f09534ee5614422"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93009,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 186080,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.633
+      },
+      "sessionSha256": "32c652c8cdfb91c602e6442f12f88bd2cd46eda98194f0de8d5145bf803cbe10",
+      "receiptSha256": "a36b1c588e47b271d8d3145b8cfc5daa79636d6215458ce6601b2438b8216b82",
+      "stdoutSha256": "939fd7320f6a1e68bae709e1d6c4b76c2cec678e732b2afa79dfea68a567452b"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93010,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 110330,
+      "stage": 17,
+      "simT": 442.25,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 253.067
+      },
+      "sessionSha256": "1a758d54763b1226f27bd3b060ba0ad5cbeb62b06f78093545957349960378ff",
+      "receiptSha256": "6cc60518b0e09f932ffbe2ebd4614719dfd65c2df5dda9ec9c17d29a63f2c42a",
+      "stdoutSha256": "eb8c4101ca43161b17329881c7006d68a94a806a0978c80d5401cbddee787ef6"
+    },
+    {
+      "persona": "expert",
+      "panel": "reserved",
+      "seed": 93010,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 333350,
+      "stage": 50,
+      "simT": 899.383,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.383
+      },
+      "sessionSha256": "a0bae69d3ef8f6ee614004ed08e040af89d17135581f3abf5df0d656bdbbcbac",
+      "receiptSha256": "9f6957f54f32fef5ab0ae92c2b5cdeda7b9c060f5322bd2d0112a680bad4f963",
+      "stdoutSha256": "17170bbca45ca3aa7d02957b97aa4a81fd50cc764b4a706034fb8b8940a73f44"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 6610,
+      "stage": 2,
+      "simT": 59.133,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 50.567
+      },
+      "sessionSha256": "f26fb272cc852ca0488867e692807281dd1300548ac6838a2df10beaa6dcddbd",
+      "receiptSha256": "6729e4ac1aac984168c0de28692252ffba934c02546fa0a8e06d663cb9d74e0a",
+      "stdoutSha256": "5faf213d13de335b77e6308493c75e98b544a3692fa4bffd26d2d45ed9894d65"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 45510,
+      "stage": 8,
+      "simT": 230.717,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 18.817
+      },
+      "sessionSha256": "9dc6bf0b949fdc9906f3d6e2de0753c3b284bc32deb9d9fcf366c74691a5fa0d",
+      "receiptSha256": "2c0fbf26f5fcd110719461d4fca703b5485eb715bf0dadb2bea97c216a6c6a5f",
+      "stdoutSha256": "a600b14dcc162cd0411a6442ba75351624d38ac7b7ae135bc8727238811a76dd"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 6630,
+      "stage": 2,
+      "simT": 61.683,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 15.617
+      },
+      "sessionSha256": "785cf0138f5a96ca7115f780b5ad587b0d43dae927112c11ef39bda95cbcd8c7",
+      "receiptSha256": "19a7e4765d50e0426d0eb3012924e0f62640c84055c4091fffe4639c79babd3b",
+      "stdoutSha256": "e9a4a975c62fe48764587ccf48ee76f18a87f7dfa90e8c60c5a5d6a160565605"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 6480,
+      "stage": 2,
+      "simT": 64.567,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 48.683
+      },
+      "sessionSha256": "f933da630b691e91c2e741120547873c3f474e190a4c89ef9c6a53f87f04ecc5",
+      "receiptSha256": "b347752f7ba9ee305442e3f668b79daf0cbab26676c248dc2de9a5ae3d08eaf9",
+      "stdoutSha256": "ef074c8d1e66b129d8fdb42e1c1795a58f7e3520cf3299b5881c09865def48e2"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 7180,
+      "stage": 2,
+      "simT": 60.033,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.8
+      },
+      "sessionSha256": "587d72027d2d83210333d24adfccc2fe1782c4684532e86f549a50df1ee77619",
+      "receiptSha256": "55e2abf142ec6fce105ee0b50cd0e450a91c8ffb7dbdb124af31b7f8c7b903bc",
+      "stdoutSha256": "0a3504441c42d86c4958ffa9eca60bc712cb68291c4b35608100c048158d5007"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 5210,
+      "stage": 2,
+      "simT": 54.25,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.8
+      },
+      "sessionSha256": "dc7d449994a53c9980597b42580b49fc5dddc60df1542731c7f8bfcc8e690525",
+      "receiptSha256": "09cf67618cb08d3b78b6979b610d481234c1404be81f9f0a8bdf4e04e853ed33",
+      "stdoutSha256": "3bed61a5057bb2638ea6b8134ee42b828e2f412becfc943531ea9ad5e84378cd"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 5770,
+      "stage": 2,
+      "simT": 51.75,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 42.9
+      },
+      "sessionSha256": "ac0b7f322165bf8f086d42d279bee3369e000ae1957eeca4e874af662b40efb5",
+      "receiptSha256": "06646ed16ff67758455aedfdd8e61a2fa6394e4cc440f64599ea9e2087c00dae",
+      "stdoutSha256": "a9643524cf719018a24be39edb886ce9e94d9c9674701edb21d59ccc81d725db"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 31750,
+      "stage": 5,
+      "simT": 126.833,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 47.667
+      },
+      "sessionSha256": "1027abcf742d61016119e89144b9f5bf1a817a5c511321a86aedd08150e0711e",
+      "receiptSha256": "1778ad37dba2d6eff38a2ec72597e5fa41dec89161cf35a5b823fbdc02529318",
+      "stdoutSha256": "ce2b096f71ef6300d4886a51da867c60426bc07be84b80675e6d73b6004f1dc7"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 6740,
+      "stage": 2,
+      "simT": 43.167,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 15.6
+      },
+      "sessionSha256": "928725f047034508df557a03dd37ed90e04c67e8fe3b5c188e6f7a8eba6115fe",
+      "receiptSha256": "9c76f477792ec8a13f508cf3f8370b91ff80f7b17dc92e890e7bc388337158bf",
+      "stdoutSha256": "bda2df0a418e72f0bcc1e0d5c1cdd85e74d4171267474c2c241903f541e81395"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 5140,
+      "stage": 2,
+      "simT": 45.7,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 9.7
+      },
+      "sessionSha256": "0147617666bea1f017216e1b4f056a2c2bf409b6e6b4f0e56e8ac9bf28b1a88d",
+      "receiptSha256": "335cb14c005fa3f5e7532d461380d4963e397ff7851abb60925e0cd80cb49f4c",
+      "stdoutSha256": "ab20cf3fadb2fce368f23d83ffd3207fde33fc47062a23f01dd5038044ede558"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 7290,
+      "stage": 2,
+      "simT": 54.567,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.817
+      },
+      "sessionSha256": "650c25d863cd7162261194ab42c05b11d996f7c08f2d4a580890710b6ecf7737",
+      "receiptSha256": "9ad406b2a1463cbc3c9b9d9bbb9c063664e6c742f0996b199d485698e404a758",
+      "stdoutSha256": "db35a074997afc2be0f5fbdb887c10e55e2c82cc83ccb1cb8c7374fd59f408e1"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 52990,
+      "stage": 9,
+      "simT": 256.2,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 44.517
+      },
+      "sessionSha256": "93033fb170834a001a01558b3531ee6a22ba084616c3a9759c38edbf97a8919d",
+      "receiptSha256": "e4c5b834f7e06f3aa3ac54db25983f7ea9690bb1e4cbcf7e8767f237aa826239",
+      "stdoutSha256": "392ee8c3b53013bd481e4af6961310d7dddabd0159936181dc37e6f147bfd749"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 7790,
+      "stage": 2,
+      "simT": 53.617,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 42.017
+      },
+      "sessionSha256": "d6789ef9a99fe5722e5db90a4416816efc3c001e3981a4d256f78c6792a053e6",
+      "receiptSha256": "92ea5dcbb8d181ba263934a7ad39b3f07832ae60c8656e25268f55540c8fd8e9",
+      "stdoutSha256": "8fe36f28314b0a37a5f1aaa39e3e7fa8701ee1bc12419c04206eda01d264afa6"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 6290,
+      "stage": 2,
+      "simT": 51.867,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 25.483
+      },
+      "sessionSha256": "498095900eb78b78812260d91e9fc15dfa167a893dac53966a0531a62c44f521",
+      "receiptSha256": "edfafaa45cf6a24eb4150da24fb6408e4bd0633ee61ef80243b4614ff2898676",
+      "stdoutSha256": "440c59cbf1e2fb2656932cb6a4d9ad35e93f6f5d8698207958cc5a743c9dca63"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 31540,
+      "stage": 4,
+      "simT": 102.5,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.817
+      },
+      "sessionSha256": "244f09c2efa1ff02b8add352cba9c8cfab4492e394d46f5b4acc8ab247b15c20",
+      "receiptSha256": "cbf4c6befaf6a45a78c7027451498e49903fd6456ceda77700873ed8ea9a0184",
+      "stdoutSha256": "75781733a5af0aa135ccdb48a2729a085a1fbc05e583d7eb104c4ebddceb0a56"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 46060,
+      "stage": 8,
+      "simT": 223.717,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 47.133
+      },
+      "sessionSha256": "5ce48429f1b3d9cfb69533716517598065e2635b501f246721d965233462475c",
+      "receiptSha256": "5117122e7c33adc4206ac95aa9c73c936733c25aa2e4173c00a158b0eb730a58",
+      "stdoutSha256": "caa7947d3dd771bb3d90ba2537532f9bedb66bac054c4641a6de2b121891a233"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 34300,
+      "stage": 5,
+      "simT": 127.367,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 51.783
+      },
+      "sessionSha256": "245400b85716b9594b59c682e06fe4388bc89036771376a092a08a53ceb8c42a",
+      "receiptSha256": "7bda6fe8eeefb462725980c073e517b0849ea8e2dd7fbded9a4a7fb84e9b3edf",
+      "stdoutSha256": "4827646ff183b7fdc80d9b0103d1de8460e1bf4608902873b352ff4ba1de2976"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 37110,
+      "stage": 5,
+      "simT": 141.467,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 11.283
+      },
+      "sessionSha256": "86c191a4ef4284a95d518a685415fff9904609cbf68c11bff1a0ba634ff43a83",
+      "receiptSha256": "7e499508abad250b169cd599b7f8078d8ec4f12197b16cb949199cec41154ea8",
+      "stdoutSha256": "85846bf4e7c998a8ba96e6d9842c4cad339a8457e001d52ac0c52b6733cba430"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 37650,
+      "stage": 5,
+      "simT": 125.5,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 45.317
+      },
+      "sessionSha256": "5aacbb331e44662ee8f427732eaf4dde7b12fb82f7f41271366a5ac45c50a8d6",
+      "receiptSha256": "6410289a09d5ff1821d7b427ffa18e9087007481821b50eba5d716772f417e45",
+      "stdoutSha256": "5265e80153ae2fc516b7860eb25d6004cf8b8f022598a6aa4541c8f5c635a9a6"
+    },
+    {
+      "persona": "novice",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 6840,
+      "stage": 2,
+      "simT": 50.117,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 18.75
+      },
+      "sessionSha256": "af77a3ee74f8165ef5155954a1d642e59fecb624457d3c93e483de46bd18c34a",
+      "receiptSha256": "0aff55457745b3936d5b9b63a7b4aba5cf6112e9dfe2ea98cedb7f80518ab184",
+      "stdoutSha256": "452d04e73771c57e9d2742de82c7830668ca8d598e4bf49d0b3015653821f7e0"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 8840,
+      "stage": 2,
+      "simT": 53.583,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 18.85
+      },
+      "sessionSha256": "e3fabafa01cd718cbe7d1b8b7debd62fe30ce0d0545ec67c2e3d6ccf4ad26585",
+      "receiptSha256": "e65082f6a7d9f919a05f824c158d7349aafbb4515b60592f92e50391dadefa92",
+      "stdoutSha256": "f09ce5971f1f7c118ec8f15cf7d1f0edc7d64591382754e6508ec84fbdb08690"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 49000,
+      "stage": 8,
+      "simT": 211.167,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 44.467
+      },
+      "sessionSha256": "4886ba086937149f9636ffbd5a992a39b1a7ee63208da6cd9cbfa342dca30a78",
+      "receiptSha256": "e3af11810462af9d2330d313e99a1257d37fd32f48089fe46db507f3d68e094f",
+      "stdoutSha256": "31acc18410c8862fa8cc417ced2c02b5e30262d838caf385a890b286e9dc4a92"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 36040,
+      "stage": 5,
+      "simT": 120.067,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 105.183
+      },
+      "sessionSha256": "fbdd6e91500cc36545409fed5556617de76047e879ea32b40c04e0f3a330816f",
+      "receiptSha256": "654caf72005f10678aac6ec5fe8fd25529b1177d97021c3e02a01d5100f416cd",
+      "stdoutSha256": "38cb54fe6609d74e57175be960d1c9949c13558c9d761fe907abdce52fb3d5b4"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 61510,
+      "stage": 10,
+      "simT": 281.95,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 95.883
+      },
+      "sessionSha256": "9504ef02618026a3de42d7edbf8f64287a03e2f30e06ec6c36b22dabc7667bec",
+      "receiptSha256": "53fee8bd6219f7d8c2712f3259a02a53be831be401cc750b07e16adfa8243ead",
+      "stdoutSha256": "ad39bb832444981bb3143d8530f91ea3605fe2049e7072a93c56dc0d7d9e993e"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 37000,
+      "stage": 5,
+      "simT": 119.7,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 27.45
+      },
+      "sessionSha256": "a7d9fe02d4c7b1316538fda8b74db411c3dd0f463068e9eaa4d0b271390ddd75",
+      "receiptSha256": "6d4c81c22ab5908a518c09726af9d8869143fffa128cc06114dce30df0e80735",
+      "stdoutSha256": "a98c511bfdf112031ccd1ffed363ef85ed8bf2fa8a92e1595b2ce1cf746f7087"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 37690,
+      "stage": 6,
+      "simT": 155.783,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 51.55
+      },
+      "sessionSha256": "2bdd3a1fd7135929f6dbeb157913f0e314f5a7ef4e4e9c3026f6c0f8ac15dee0",
+      "receiptSha256": "23fe926eb9c584f847cd9c690b1840e1c055892bfae7ff4857ef0f23b2e63f8a",
+      "stdoutSha256": "f367ed97d1a808a830e767615b3fafbae6cd9d08b611158fad44b101fd128c2a"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 7700,
+      "stage": 2,
+      "simT": 54.167,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 11.25
+      },
+      "sessionSha256": "07d7b2b5ad7d04c18aa8b914331c474615ca4d8777c9419ceefc7015fb64c131",
+      "receiptSha256": "212be508864e1a6da7c3003025c6c0d41c8dad8644781449d94e7b8fbe712645",
+      "stdoutSha256": "7aecf89ab15f8ff9d28488ec522f0e2fb11ea69a6aea67806331e445559d70f6"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 77590,
+      "stage": 13,
+      "simT": 340.7,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 257.3
+      },
+      "sessionSha256": "b2d09f50e4a7a69e7df309aa04cb6305c388b628372a8178d2462c1456425d8d",
+      "receiptSha256": "6b86956e9e9581c21c6161cfefebbc9275e57556d083a0d5d9b9735553caf4cc",
+      "stdoutSha256": "1c313880b34626f0f4c97f7ea4f91e12fd0107af26fa7a9c35c683e859f747eb"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 2560,
+      "stage": 1,
+      "simT": 27.45,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.8
+      },
+      "sessionSha256": "3c8838fab616226d3cf7cb63ff1d79638c5734e19925224c3626ec4ec7aa7984",
+      "receiptSha256": "a56fa926587ed2881c8ddd207a7586d48a07a369be01d13c987fa78202cce7c8",
+      "stdoutSha256": "92c30645b8848d13ddbf2ec521a580f1663ea5777d31ebf70486cc7c2ac7105f"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 35210,
+      "stage": 5,
+      "simT": 119.367,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 37.417
+      },
+      "sessionSha256": "15a2b13b27ac2fd4a5722ad23a211a05380aa26d0517eb3be6890658091cb05f",
+      "receiptSha256": "31859d6e02332dd7ed2923bf151d4099649f7008ecfeecede4604f1c6a889821",
+      "stdoutSha256": "12eacacb1fc76ff542703e8c530407f0c0c9f649134f4fe898e42cef3125045f"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 35150,
+      "stage": 5,
+      "simT": 111.967,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 37
+      },
+      "sessionSha256": "c6461ea610ca862fa6d50687ad85eb7d401294bc1174ac7ccec3befc47a7af74",
+      "receiptSha256": "2d96c1cfe845fbc559bed73c811baa7e3aaba0c6b9484a31a127b34d80e16650",
+      "stdoutSha256": "7620272eee502b0a44dcfe7ec306f3101072934a3ec28066f29c7f213a3f293f"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 151120,
+      "stage": 24,
+      "simT": 553.217,
+      "activeLosses": 4,
+      "capturedDestroyed": 1,
+      "destroyedShips": 5,
+      "captures": 3,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 400.017
+      },
+      "sessionSha256": "ab11955b472247cec3796437de966c28fc8912b509d98d4284d258e346d80c8c",
+      "receiptSha256": "d6162e7d6d079decc95efc5c5206ed15f58cd55a35459ff3ac759b411a599342",
+      "stdoutSha256": "34d9b51e3953cd65bec96457e7c595c1631061fd03cefc4869c745408904d8c8"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 5000,
+      "stage": 2,
+      "simT": 42.583,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 13.8
+      },
+      "sessionSha256": "0f5548b4ca7ece8b0f868e46992985615f3eb49aa393c3c9544b691927579d2d",
+      "receiptSha256": "308ffa7740766971ec676b6cd6fa0777f83418b1d18bfdc3cde8dbb41ed9c095",
+      "stdoutSha256": "32de597dac3cb5261d8a2176436caf87ee632b00c5a2bbfd48831e8c7a3ce9fb"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 55090,
+      "stage": 9,
+      "simT": 235.583,
+      "activeLosses": 2,
+      "capturedDestroyed": 1,
+      "destroyedShips": 3,
+      "captures": 2,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 46.5
+      },
+      "sessionSha256": "7547901219593e42cdec3507d94f83abdf4411ed54a9820a11b45c5b35c07022",
+      "receiptSha256": "1d18188d4df41ffe1ffdae50b2d5c7f9fb041c86ecbc1deba231ac369e965852",
+      "stdoutSha256": "6d9ea2ee230ddf76a1d8404f53dc4825c0243d26b46d83e9a1a737b39dc7b79a"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 7170,
+      "stage": 2,
+      "simT": 48.917,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 0,
+      "earlyLosses": 3,
+      "firstLoss": {
+        "observed": true,
+        "time": 40.1
+      },
+      "sessionSha256": "e6abdc324673e3f43b5e981b287c9e004faca7e9a849b031602eba17892fa4be",
+      "receiptSha256": "79507b37548eb13f0f40dfb132b897b763a375c51ce896b8e34f288991474f57",
+      "stdoutSha256": "98df612062fa46db10125df39b63f5933e5abe31a5faee4d6746436dd9940c40"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 49670,
+      "stage": 8,
+      "simT": 215.85,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 151.017
+      },
+      "sessionSha256": "1d79806a31a8f2ba39452d7083dbc50d6bd94bc5ccf719d33aef292cd0525d97",
+      "receiptSha256": "6ee0af93ad9ba1cc7ec9dc9ba999ab6217ada2a8f18979963db06ef9a41caca3",
+      "stdoutSha256": "535ccda1f88fbc5169d39e263701eccafda31e0c9c76088fc48a7abba00822e5"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 43220,
+      "stage": 6,
+      "simT": 145.683,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 0,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 27.483
+      },
+      "sessionSha256": "0bc4f33b8b91fabf837e7938a226f9aec4d5a57ad83dd7328a6ce359c3f1c8b8",
+      "receiptSha256": "962862e25f4d8adb7bd480c3a3426a497d6dcf2958f3a8b6f73ae60ad07701a7",
+      "stdoutSha256": "b7df20a1d9b3f9a50527b07b6b353373de74b4de0b89e6a4cac6e75c2ad0d96a"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 51900,
+      "stage": 9,
+      "simT": 222.883,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 49.717
+      },
+      "sessionSha256": "76396232078d8ce363acabd6286976dcd81c510ffe17cc8d9e412b29be2597cb",
+      "receiptSha256": "511c5e100834c2af27f5a2af1ce698590eca5182e1942867480bfeca205ba3d2",
+      "stdoutSha256": "7cb4d6c26b402381d2254ac6faa0865d220369297c17751883e8a38d76d636f5"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "control",
+      "outcome": "game-over",
+      "score": 38900,
+      "stage": 5,
+      "simT": 107.133,
+      "activeLosses": 3,
+      "capturedDestroyed": 0,
+      "destroyedShips": 3,
+      "captures": 1,
+      "earlyLosses": 2,
+      "firstLoss": {
+        "observed": true,
+        "time": 42.1
+      },
+      "sessionSha256": "535ed98b3b69d3de25fe973281784f75d81b31b7c6b5f7ea96b579a67e405134",
+      "receiptSha256": "199dafcd02b4bb9a530b6280d2ed5c6a54ef9561afc6eb0a37df124e59bbae61",
+      "stdoutSha256": "775937a4a3d28bda50f6feda22c3a01fda3e664998ed46f4dde6302736f60c9b"
+    },
+    {
+      "persona": "advanced",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "candidate",
+      "outcome": "game-over",
+      "score": 75420,
+      "stage": 13,
+      "simT": 338.833,
+      "activeLosses": 3,
+      "capturedDestroyed": 1,
+      "destroyedShips": 4,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 200.283
+      },
+      "sessionSha256": "9f512413a5f1bb27e2761fdd997d35341c1eaabaa8d0c38a629eded3542a43fb",
+      "receiptSha256": "65edb1b08ed5b0536fc4f0e1547bd959225a9deefaf108da168a6c334e5dc0ad",
+      "stdoutSha256": "909b6f081f488fa188724648cdd1ac05134246c4c837c251667ba441d0317c1b"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 254780,
+      "stage": 38,
+      "simT": 899.533,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 539.133
+      },
+      "sessionSha256": "dac93a535b20a71a648c1c038a6eb35a61a3df1c0f4573ce5e34a56c1640f406",
+      "receiptSha256": "9e76ec5667e6f19711e0718897a253749e58be084ad0b78ecc6cbfa69cafc9d3",
+      "stdoutSha256": "dcebf7779bb2781e65b6939a8dd276d5c3ca30137c7738033df4850a86453025"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91001,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 185920,
+      "stage": 32,
+      "simT": 899.617,
+      "activeLosses": 2,
+      "capturedDestroyed": 0,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 498.017
+      },
+      "sessionSha256": "a73e0bfc1de7b77b127ab739f5ca72a61dea008b94fe549f05ab5a65c02d684f",
+      "receiptSha256": "d385125eed8c3c576b4cd5f46787f2a54f9816727ff22a68f3bbd8bacf711aed",
+      "stdoutSha256": "f721e0daffe8f35dd50bf140d739136451f4d2ed673ed6f07561864ad17f4c62"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 200830,
+      "stage": 34,
+      "simT": 899.583,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.583
+      },
+      "sessionSha256": "2862944138543e738109c1386bbb25ebd9e9e372019536164fef69d231f38768",
+      "receiptSha256": "c0b93acfdda27559cca90da8bb2bb5782f4507f44771df84f9b27efafd0922dc",
+      "stdoutSha256": "327173f03e4ce62f202b5a19aba44a7794b165f2018672dbe4a9b1f2133a630d"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91002,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 317840,
+      "stage": 48,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "6a6c38cd4cdbe1560d6f9ed28b18b2e328fe36c65b88763c85a97997b403a547",
+      "receiptSha256": "387e5613d873c365c2b693f4442bd11e6d53f1e96918e6931ab18cc51ba921a8",
+      "stdoutSha256": "5b80fa40c6e1e3fd36f258bae1693803f99c24b35d0ca430eae63396f3256232"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 341820,
+      "stage": 47,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "2b38916578a889b1c61d2b3dfbf3f46d674101f8389bd2d74f78480ccae25c0e",
+      "receiptSha256": "3d0be7619b9163bdf6d06dca3be3be49a4daa4d9940b98c487971a6149217122",
+      "stdoutSha256": "6f3a9090a408d13500bd1fd161cf4019f3dc039818633db18f1845a95edbea85"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91003,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 178300,
+      "stage": 32,
+      "simT": 899.617,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 459.2
+      },
+      "sessionSha256": "01858974de355d0c9dc6c7e0a44bcf4714ee857a6a4aa5d85550274fe0f9610b",
+      "receiptSha256": "78dae2e0440969d3faf64b77e47ab0dc94799dafb0ad9118cee9a0417bd77459",
+      "stdoutSha256": "6932f6b46e88326533cb08595fbbee233aec6e8881655c240b28163375e03b70"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 226790,
+      "stage": 38,
+      "simT": 899.533,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 396.4
+      },
+      "sessionSha256": "e8cfac6d5d586b62afc8eccd384023fc3013859f9aa0d8b0ff9f28649138dd62",
+      "receiptSha256": "a391aec2be3b685cdc716bda56bdd793e2a2a6643be9dcd6344997f5b2ed5713",
+      "stdoutSha256": "d4b2bdd605558016fd73d110e048a79e04699dc86c071654ee1ba606ccc6305f"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91004,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 178580,
+      "stage": 32,
+      "simT": 899.617,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.617
+      },
+      "sessionSha256": "d118a742dfbb93e0b957334bcff3a87cc597e51875f3fb417ed2461fc9f8aacf",
+      "receiptSha256": "1b8ab411580b25464728022a571549a132c952312cad0ff8d1fbbbd4e9c237cc",
+      "stdoutSha256": "5539c10c203d7c4a4af7c657a72af3dff6791b86d6a92e9f251072d5e2404723"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 201040,
+      "stage": 32,
+      "simT": 899.617,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 39.533
+      },
+      "sessionSha256": "48a29ab38db9cb370b6a5b286a5500b482952ebbb276fe7befdfdd850cbda51b",
+      "receiptSha256": "e79604d1ef360562ee3a12b58ff7d7ba27b8b631a5be20d51de76c481d763365",
+      "stdoutSha256": "9875f1fa7d8fae3d7277a3a77d4f8c972b3970b374b3d861cd7ec58e6fe09bdf"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91005,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 314710,
+      "stage": 48,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 1,
+      "destroyedShips": 1,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "468d55de71b0c435b7b94ad40a99ba2940e61648c00b0125320a0eed23b25746",
+      "receiptSha256": "42b22ff4a7e7fc23e7229cc639e40699c14427540d889659ce91cf096587edd1",
+      "stdoutSha256": "ae8b80778a2f6510b04d27eb586597552ddb68281540638c91fae652419a7cb9"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 336920,
+      "stage": 44,
+      "simT": 899.467,
+      "activeLosses": 1,
+      "capturedDestroyed": 1,
+      "destroyedShips": 2,
+      "captures": 2,
+      "earlyLosses": 1,
+      "firstLoss": {
+        "observed": true,
+        "time": 51.533
+      },
+      "sessionSha256": "ebda21676e1304921bb58e17a84c476ba15b2a020ff51d825a69213cfaa8fa62",
+      "receiptSha256": "b56eeedd11d1fb29c6a1d6fe3542eeb2f18ada2c4474bafb9a6ee882f513c33d",
+      "stdoutSha256": "4f6e3627163023c91ea36628e6b842cbb6bf5663aea224312bc2fa9401f1d5b9"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91006,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 310170,
+      "stage": 48,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "1029ace20b60c5eb6c576f8e5e1182a9d0d5c459350e389436ab0609e8ca6f2a",
+      "receiptSha256": "29803efbac819a386c7593acb8f11c4015eb696b20a6aab79bf7499443686286",
+      "stdoutSha256": "84d7bbf3099289a777c3cac51039a1626f26f877cea352ddc4a7599edef3afae"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 260800,
+      "stage": 43,
+      "simT": 899.483,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 2,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 475.533
+      },
+      "sessionSha256": "ec0ac9f0ab4e22b4a37e9da0f8c92d19e762cd9c10f57deabfc014b055e06c78",
+      "receiptSha256": "17a611540d168b07e35d47e87fe1cfac16b4b27279b489725539e239286c21ca",
+      "stdoutSha256": "a06e32969d292bf63971338a05ab2fd5ff6189a42baf9f536120466e2a65adb5"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91007,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 166310,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 4,
+      "capturedDestroyed": 0,
+      "destroyedShips": 4,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 332.017
+      },
+      "sessionSha256": "3735e40ab41f7726679bc2651d50f50aa8e0bc7322aa076445e37bdb1f3ce08c",
+      "receiptSha256": "a5d83a18b6d98c0edaad6106dc726fe985511db4a09d376ce3c96f28372388a7",
+      "stdoutSha256": "52d9d4705fad68511d3d337eb36db56b7acb6a2c7939efa597c862072cf0a8d7"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 213800,
+      "stage": 34,
+      "simT": 899.583,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.583
+      },
+      "sessionSha256": "011c387ec52f59cb992837c535d3b44f6d5bb7192ea381a5f46446692a1b3644",
+      "receiptSha256": "c84c3ac595f3f7dabc8abbdaeb95dc0119760670c5a359be36ee3ecdfff14255",
+      "stdoutSha256": "443de0bf49848f47eea67d9303d37eac0bc462ba231e317c8bde592cbd249369"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91008,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 297170,
+      "stage": 47,
+      "simT": 899.417,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.417
+      },
+      "sessionSha256": "ca0e1409045223f5fcada779e741599eef21588478aeafd3ba3e9822dea49fb3",
+      "receiptSha256": "507eb2dbbc2c3b64cdcc8a2c35f098d9fa32a36cd0778e35818577d6dd7b6c38",
+      "stdoutSha256": "819107d9a4a11a3044bec9b514aa389581637592c011e5124ee9b5702b3646d8"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 197300,
+      "stage": 33,
+      "simT": 899.6,
+      "activeLosses": 0,
+      "capturedDestroyed": 1,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.6
+      },
+      "sessionSha256": "a1dde1cad2694be28da4e878808297fcaf98dd51dc789a25d06f4affb35a403e",
+      "receiptSha256": "790eab74f1de1a502dd5c27780356fce55403a17afc6334a544ebda45193c0c0",
+      "stdoutSha256": "bd17bed58cf37340a1865fe11ee60e2c2d9324152ff1bfe06d0ce15ccc85bf19"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91009,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 160730,
+      "stage": 30,
+      "simT": 899.633,
+      "activeLosses": 1,
+      "capturedDestroyed": 0,
+      "destroyedShips": 1,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": true,
+        "time": 869.383
+      },
+      "sessionSha256": "790a5a81ecfe392d68a7473f14b9b250f1f5d7547ee8d925553b448d3ed67d3e",
+      "receiptSha256": "ebb381841ea7c5207a44169683d987aef164b364343bca0da04e7f224173e9ce",
+      "stdoutSha256": "526456059f54e7d926484d461d0d8c6d2a11c194ccd98a871f7631b55e91a564"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "control",
+      "outcome": "time-limit",
+      "score": 356660,
+      "stage": 50,
+      "simT": 899.383,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.383
+      },
+      "sessionSha256": "8e516384e55f3baf3739a3bb79a4cd5285eaf69191e8ec8a727d048aba4a65d5",
+      "receiptSha256": "c0b24c56236470b61e18080ea0744def0dd4da257c3cfa2e0e7fd5aad77cc969",
+      "stdoutSha256": "384b881cbb227751e79c2547b208038f7617887ca76880e20181fef30d77a374"
+    },
+    {
+      "persona": "professional",
+      "panel": "matched",
+      "seed": 91010,
+      "arm": "candidate",
+      "outcome": "time-limit",
+      "score": 322600,
+      "stage": 49,
+      "simT": 899.4,
+      "activeLosses": 0,
+      "capturedDestroyed": 0,
+      "destroyedShips": 0,
+      "captures": 1,
+      "earlyLosses": 0,
+      "firstLoss": {
+        "observed": false,
+        "lowerBound": 899.4
+      },
+      "sessionSha256": "ca83fdb7babaec39a35985eac72e5d4e01bf4f6467dd82cb10235483fa82f844",
+      "receiptSha256": "5edc730c8801c78235791bee1275edf9964cbeb98740b7074d0b369e469dfe53",
+      "stdoutSha256": "f3935cb0446bf47e1a1fe78868a08d919f949ab27eb5dfa9c4b6b27694660969"
+    }
+  ],
+  "captureAudit": [
+    {
+      "key": "expert/matched/control/91001",
+      "turnedHostile": 2,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/matched/candidate/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91002",
+      "turnedHostile": 1,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/matched/candidate/91002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91003",
+      "turnedHostile": 2,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/candidate/91003",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91004",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/matched/candidate/91004",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91005",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/candidate/91005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91006",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/candidate/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91007",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/matched/candidate/91007",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91008",
+      "turnedHostile": 2,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/candidate/91008",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/candidate/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/matched/control/91010",
+      "turnedHostile": 2,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/matched/candidate/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93001",
+      "turnedHostile": 2,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/reserved/candidate/93001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93002",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93003",
+      "turnedHostile": 2,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93003",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93004",
+      "turnedHostile": 2,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93004",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93005",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/reserved/candidate/93005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93007",
+      "turnedHostile": 1,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/reserved/candidate/93007",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93008",
+      "turnedHostile": 2,
+      "terminalCapture": true
+    },
+    {
+      "key": "expert/reserved/candidate/93008",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93009",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93009",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/control/93010",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "expert/reserved/candidate/93010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91003",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91003",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91004",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91004",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91007",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91007",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91008",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91008",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91009",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "novice/matched/candidate/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/control/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "novice/matched/candidate/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91002",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91003",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91003",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "advanced/matched/control/91004",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91004",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91005",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "advanced/matched/control/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91006",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91007",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91007",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "advanced/matched/control/91008",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91008",
+      "turnedHostile": 0,
+      "terminalCapture": true
+    },
+    {
+      "key": "advanced/matched/control/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/control/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "advanced/matched/candidate/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91001",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91001",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91002",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91002",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91003",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91003",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91004",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91004",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91005",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91005",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91006",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91007",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91007",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91008",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91008",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91009",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91009",
+      "turnedHostile": 1,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/control/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    },
+    {
+      "key": "professional/matched/candidate/91010",
+      "turnedHostile": 0,
+      "terminalCapture": false
+    }
+  ],
+  "limitation": "Private Watch experiment, not enabled or released. 900-second censored runs are score lower bounds. Raw receipts retained in private cycle archive. Physical containment and natural mode equivalence are not established."
+}
