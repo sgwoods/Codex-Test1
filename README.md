@@ -328,7 +328,9 @@ explicitly in another terminal and rerun status. Setup reports this next step
 when readiness is incomplete, rather than launching or killing legacy servers.
 
 Shared state is `~/.config/aurora/server.json` (mode 0600); registration is
-`~/.config/local-ports.tsv`, with columns `name`, `ports`, `default`, `repo`.
+`~/.config/local-ports.tsv`, with columns `name`, `first-last`, `default`,
+`repo`; an existing header row (first field `name`) is kept as-is, otherwise
+one is added.
 Other rows/comments are retained and overlapping reservations warn. Status
 probes every registered block for matching `/whoami`, reporting port/version
 or an explicit unverified/non-answering status, without changing registration.

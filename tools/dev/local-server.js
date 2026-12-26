@@ -253,7 +253,7 @@ async function start({config = path.join(os.homedir(),'.config'), root, repo = R
     const finish = () => { server.close(); server.closeAllConnections(); process.exit(0); };
     const shutdown = () => { if(closing) return; closing = true; server.closeIdleConnections(); if(!active) finish(); else setTimeout(finish, 5000); };
     const app = mode === 'viewer' ? require('../log-viewer/server').createApp({repo}) : mode === 'dashboard' ? dashboardApp(repo) : null;
-    const publicFiles = mode === 'dashboard' ? [MODES.dashboard.entry,'conformance-dashboard-data.json'] :  mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
+    const publicFiles = mode === 'dashboard' ? [MODES.dashboard.entry,'conformance-dashboard-data.json'] : mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
     const server = createServer(root,identity,token,shutdown,{entry:MODES[mode].entry,app,publicFiles,closing:()=>closing});
     server.on('request',(_req,res) => { active++; res.once('close',() => { if(!--active && closing) finish(); }); });
     const order = [...new Set([...(verifiedReplacement ? [old.port] : []),DEFAULT,...PORTS])];
