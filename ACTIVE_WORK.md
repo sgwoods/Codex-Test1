@@ -93,15 +93,12 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Inspection And Evidence
 
-Current local quality preview: `http://127.0.0.1:8008/`, serving isolated
-`/private/tmp/aurora-quality-cycle-nov01/dist/dev`, build
-`1.4.2.1+build.1266.sha.0b37614f.dirty`, generated23:45:25UTC November1.
-8004 remains the prior player-contract preview;8000 is older still.
-Production1.4.2, frozen beta.5 and hosted dev are unchanged.
-
-Main private packet: `private-artifacts/five-hour-cycle-nov01/`.
-Quality specialists: `/private/tmp/aurora-tail-nov01/private-artifacts/recording-tail/`
-and `/private/tmp/aurora-hud-quality-nov01/evidence/`.
+The old temporary previews are retired. Verify the current port with npm run local:status.
+Use npm run local:restart after building. See [handoff](PORTABILITY.md).
+Recovery checks at c1a94768 passed 161 focused tests including the live fixture.
+Isolated browser verified title, mute, music and Settings focus. Active-play Pause
+was inaccessible during the probe. Hosted lanes were untouched.
+Private receipts: private-artifacts/portability/{cleanup26,quality26}.json.
 Preserve methods, source/bundle hashes, raw outcomes and failures before cleanup.
 Earlier [iCloud recovery](ICLOUD_RECOVERY_2026-10-31.md) restored156 files from
 9,192,480 bytes. Key location: Apple Passwords, **Codex-test-1 Backup Key**.
@@ -109,7 +106,7 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-1. Finish the outstanding focus-policy decision through the existing review gate.
+1. Review the recovery PR and verify Pause focus during actual gameplay.
 2. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
 3. G2: append final observations, regenerate/read charts and reconcile this packet.
