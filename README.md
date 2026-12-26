@@ -65,15 +65,14 @@ If you are looking for the active issue tracker, use:
 ## Live Lanes
 
 - local `localhost`:
-  - `http://localhost:8000/`
+  - `http://127.0.0.1:8785/` preferred; use the URL printed by `npm run local:restart`
 - hosted `/dev`:
   - `https://sgwoods.github.io/Aurora-Galactica/dev/`
 - hosted `/beta`:
   - `https://sgwoods.github.io/Aurora-Galactica/beta/`
 - hosted `/production`:
   - `https://sgwoods.github.io/Aurora-Galactica/`
-- local log viewer:
-  - `http://localhost:4311/`
+- local log viewer: `npm run log-viewer` selects viewer mode on the shared server
 
 ## First-Class Hosted Documentation
 
@@ -258,22 +257,134 @@ store, point `AURORA_PRIVATE_REFERENCE_AUDIO_ROOT` at the machine-local
 npm run machine:audio:bootstrap
 ```
 
-2. Start the local game and log viewer together:
+2. Start or replace the recorded local game server (foreground):
 
 ```bash
-npm run local:resume
+npm run local:restart
 ```
 
 3. Open:
 
-- `http://localhost:8000/`
-- `http://localhost:4311/`
+- `http://127.0.0.1:8785/` (use the exact URL printed at startup).
 
-To stop the tracked local services cleanly:
+To inspect all registered projects or stop only the verified Aurora server:
 
 ```bash
+npm run local:status
 npm run local:stop
 ```
+
+### Shared Localhost Agreement
+
+Aurora owns ports **8780-8789**, with **8785** preferred, bound only to
+`127.0.0.1`. A verified live-server replacement reuses its recorded port when possible, then tries 8785,
+then the remaining ports in ascending order. When all are busy it reports
+holding processes through `lsof`; unavailable process inspection is explicit.
+It never reclaims foreign listeners. Legacy 800x servers without matching
+`/whoami` identity are not stopped or migrated automatically.
+
+The foreground command serves the existing `dist/dev` build; it does not build,
+start the log viewer/dashboard, or publish. `local:resume` is a compatibility
+alias for this safe restart. Ctrl-C cleans up only its own state. `/whoami`
+reports project, port, PID, start identity, version (served short commit, falling
+back to checkout), separate buildVersion, checkoutSHA and serving root (kept for root/build
+verification).
+Missing buildVersion is unknown. Dead/stale state does not give its port priority.
+Every HTML response gets a favicon, a small project/port/version header and a
+title that keeps the page's own title with ` - aurora :<port>` appended (runtime
+title changes keep the suffix; no observer rewrites titles). Pages also receive
+`window.AURORA_LOCAL_IDENTITY` (project, mode, port): Supabase is bypassed for a
+saved harness seed only when the served mode is `harness`, never by port or seed
+alone. The header hides on overlap with HUD, playfield or controls, in fullscreen,
+or when a visible canvas has no known frame; title/favicon remain available.
+Placement guards have unit coverage, not browser layout qualification. Files on
+disk are unchanged.
+
+`audio:lab`, `youtube:player-demo` and `log-viewer` select `lab`, `demo` and
+`viewer` modes on the same singleton, including direct invocation of their
+server files. They replace the verified current preview, never add a listener.
+`local:restart`/`local:resume` select game mode; `--mode game|lab|demo|viewer`
+is also available on the shared CLI. `/whoami` includes mode. Game metadata uses
+the served build's versionLine (then version) for buildVersion, with buildDirty
+and buildLabel separate from checkoutSHA.
+
+Each mode has a narrow asset root. Viewer exposes only its three public assets
+and contained harness-artifacts, not arbitrary absolute paths/private stores.
+Viewer clip and issue POST actions require a same-origin action header; issue
+creation still happens only on an explicit UI action. Artifact HTML receives
+the same local identity injection. Repository/home/private roots are refused.
+The in-game Open Viewer button explains this: run `npm run log-viewer`, then
+open the URL it prints. Generated dashboards link to the default port 8785
+(use the printed URL if startup fell back); the evidence-cycle dashboard is
+opened under the `local:restart` URL. Tools that drive the preview discover its
+port from the recorded state and verify it with `/whoami`. The demo opens its checked-in responsive embed page. The baseline lacks the
+music lab index.html: lab mode needs restored assets or an explicit narrow
+`--root`, and fails without stopping the current preview when absent. No new lab
+UI or third-party playback certification is claimed.
+Machine status/doctor use the recorded agreement identity;
+another checkout's build is reported as a root mismatch. Machine bootstrap no
+longer starts services automatically: after building, run `local:restart`
+explicitly in another terminal and rerun status. Setup reports this next step
+when readiness is incomplete, rather than launching or killing legacy servers.
+
+Shared state is `~/.config/aurora/server.json` (mode 0600); registration is
+`~/.config/local-ports.tsv`, with columns `name`, `ports`, `default`, `repo`.
+Other rows/comments are retained and overlapping reservations warn. Status
+probes every registered block for matching `/whoami`, reporting port/version
+or an explicit unverified/non-answering status, without changing registration.
+
+Replacement requires the recorded live PID and matching project/port/start
+identity. An authenticated loopback POST requests graceful stop. Bounded
+escalation reverifies identity then sends an authenticated self-stop request;
+the server acknowledges and signals only its own PID. During graceful stop the
+listener keeps answering `/whoami` and the authenticated stop endpoints while
+in-flight responses drain (other requests get 503); it exits once they finish,
+or after 5 seconds, so escalation reaches a stuck copy. SIGINT, SIGTERM and
+SIGHUP use the same bounded shutdown. The parent never sends
+termination signals. Non-answering or foreign processes are never signaled. The stop endpoint rejects
+GET, missing credentials, browser-origin requests and non-loopback Host values.
+Random credentials stay in the private state file, never `/whoami` or HTML.
+A live recorded PID that does not answer with matching identity (for example a
+reused PID after a crash) blocks startup: the error names the PID and port and
+says to check `lsof -nP -p <pid>` and delete the recorded `server.json` if it is
+not Aurora. Nothing is signalled. Project and registry directory locks serialize writers. A crashed lock is not
+automatically stolen: inspect its owner before manually removing it.
+
+For isolated checks, use `--config-dir /absolute/temporary/config` and
+`--root /absolute/built/site` after the npm command's `--`. Do not point tests
+at the real config. `npm run test:local-server` uses temporary config and real
+loopback HTTP/child processes, never browsers. It needs 8780/8785/8789 free for
+specific fixtures; existing listeners elsewhere in the block are left alone.
+Preflight fails before fixtures if those ports are occupied; it never stops
+the current owner. The dedicated Localhost agreement PR workflow runs this
+suite on an isolated CI runner, separate from the general fast suite.
+The all-busy case uses a bind simulation and never touches the known unrelated
+PHP listener on 8787. No real user-config approval is implied by test success.
+Static serving denies traversal, dot paths and symlinks escaping the serving
+root. The build tree is trusted local input, not a concurrently hostile
+filesystem; no OS-level sandbox is claimed. Port status is identity discovery,
+not proof of ownership against a malicious same-user process.
+Non-HTML assets stream with Content-Length; HEAD does not read their bodies.
+HTML is read for local identity injection. HTTP Range seeking remains unsupported.
+Preview commands refuse to replace or stop a live harness-mode owner.
+Browser and bind hosts are fixed to 127.0.0.1 regardless of environment overrides.
+
+Browser harness listeners also use the shared Aurora state and port block.
+They refuse to replace an active human preview: stop it explicitly before a
+socket-backed harness run. Concurrent harnesses wait up to five seconds for the
+exclusive lease, then fail clearly without terminating the owner. Run these jobs
+sequentially; offline tests can still run in parallel. Tools that compare a
+baseline and current build capture them one after another in the same process.
+Closing the harness server
+releases its owned state. A confirmed dead owner's state can be replaced, but a
+non-answering live owner is never stopped or overwritten.
+
+`npm run test:harness-server` exercises the adapter and its callers. Set
+`AURORA_HARNESS_REAL_FIXTURE=1` to include the live fixture when no human preview
+owns the lease. CI runs that fixture and the viewer-origin check sequentially.
+Local HTML identity decoration leaves source files unchanged, but HTTP HTML bytes
+differ from the packaged files. Browser/CSP and media acceptance must be checked
+explicitly; a source hash alone is not proof of equivalent served behavior.
 
 Automated browser harnesses use Playwright-managed Chromium, not the user's
 installed Google Chrome. In Codex Desktop on macOS, run browser-backed harnesses

@@ -2,10 +2,11 @@
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const {createHash} = require('node:crypto');
 const { spawnSync, execFileSync } = require('child_process');
 const { ROOT, DIST_DEV } = require('../build/paths');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 const { OFFLINE_SAMPLE_RATE, renderSpecToWav, specScheduledDurationSeconds } = require('./audio-spec-renderer');
 
 const OUT_DIR = path.join(ROOT, 'reference-artifacts', 'analyses', 'aurora-foreground-audio-balance');
@@ -30,7 +31,7 @@ const CUE_ROLE_EXPECTATIONS = Object.freeze({
 function fail(message, payload){
   console.error(message);
   if(payload) console.error(JSON.stringify(payload, null, 2));
-  process.exit(1);
+  throw new Error(message);
 }
 
 function ensureDir(dir){
@@ -75,9 +76,7 @@ function serve(root){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 function clone(value){
@@ -232,10 +231,27 @@ function balanceRows(scenario, tempDir){
   });
 }
 
+function publicSafeAudioFixture(html){
+  const pattern = /function referenceAudioPubliclyAvailable\(\)\{[\s\S]*?\n\}/g;
+  const matches = html.match(pattern) || [];
+  if(matches.length !== 1) throw Error('Expected exactly one reference-audio availability function for explicit fixture');
+  return html.replace(pattern, 'function referenceAudioPubliclyAvailable(){\n return false;\n}');
+}
+
 async function scenarioRead(browser, port, scenario){
   const context = await browser.newContext({ viewport: { width: 960, height: 960 } });
   const page = await context.newPage();
-  const url = `http://${scenario.host}:${port}/index.html`;
+  const url = localUrl(port, '/index.html');
+  let fixtureHashes;
+  if(scenario.publicSafeFixture){
+    await page.route(url, async route => {
+      const response = await route.fetch();
+      const original = await response.text(), body = publicSafeAudioFixture(original);
+      const hash = value => createHash('sha256').update(value).digest('hex');
+      fixtureHashes = {originalHttpSha256:hash(original), instrumentedHttpSha256:hash(body)};
+      await route.fulfill({response, body});
+    });
+  }
   await page.addInitScript(seed => {
     const cfg = { stage: 1, ships: 3, challenge: false, seed };
     localStorage.setItem('auroraGalacticaAutoVideo', '0');
@@ -264,6 +280,8 @@ async function scenarioRead(browser, port, scenario){
     id: scenario.id,
     label: scenario.label,
     host: scenario.host,
+    fixture: scenario.publicSafeFixture ? 'Instrumented availability=false before boot; not production-host or HTTP-equivalence acceptance' : 'Unmodified reference-availability logic',
+    fixtureHashes,
     url,
     runtime: result.runtime,
     stagePulse: {
@@ -332,18 +350,20 @@ async function main(){
   ensureDir(tempDir);
   const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
   const { server, port } = await serve(DIST_DEV);
-  const browser = await launchHarnessBrowser();
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser();
     const scenarios = [];
     scenarios.push(await scenarioRead(browser, port, {
       id: 'devReference',
-      label: 'localhost dev reference lane',
-      host: 'localhost'
+      label: 'loopback dev reference lane',
+      host: '127.0.0.1'
     }));
     scenarios.push(await scenarioRead(browser, port, {
       id: 'publicSafe',
-      label: 'public-safe production-host simulation',
-      host: 'aurora-public.localhost'
+      label: 'public-safe availability fixture (instrumented)',
+      host: '127.0.0.1',
+      publicSafeFixture: true
     }));
     const devRows = balanceRows(scenarios[0], tempDir);
     const publicRows = balanceRows(scenarios[1], tempDir);
@@ -363,7 +383,7 @@ async function main(){
       scope: {
         gameKey: 'aurora-galactica',
         cues: ['stagePulse', ...CUES],
-        lane: 'localhost-dev-reference-audio-vs-public-safe-simulation'
+        lane: 'loopback-dev-reference-vs-instrumented-public-safe-availability'
       },
       summary: {
         devReferenceAudioAvailable: scenarios[0].runtime.referenceAudioAvailable === true,
@@ -397,10 +417,10 @@ async function main(){
       minForegroundRmsOverPulseDb: report.summary.minForegroundRmsOverPulseDb,
       publicSafePrivateClipLeakPass: report.summary.publicSafePrivateClipLeakPass
     }, null, 2));
-  }finally{
-    await browser.close();
-    server.close();
-    fs.rmSync(tempDir, { recursive: true, force: true });
+  }catch(error){ primaryError = error; throw error; }
+  finally{
+    try { await closeHarness(browser, server, primaryError); }
+    finally { fs.rmSync(tempDir, { recursive: true, force: true }); }
   }
 }
 
@@ -410,7 +430,8 @@ function writeReport(report){
   fs.writeFileSync(LATEST_MD, markdown(report));
 }
 
-main().catch(err => {
+module.exports = {publicSafeAudioFixture};
+if(require.main === module) main().catch(err => {
   console.error(err && err.stack ? err.stack : String(err));
   process.exit(1);
 });

@@ -5,7 +5,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -85,9 +85,7 @@ function serve(root){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 function keyName(code){
@@ -542,8 +540,9 @@ async function main(){
   const plan = readJson(PLAN_PATH);
   const selected = selectedWindowIds(process.argv.slice(2));
   const { server, port } = await serve(APP_ROOT);
-  const browser = await launchHarnessBrowser();
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser();
     const results = [];
     for(const win of plan.windows || []){
       if(selected.size && !selected.has(win.window_id)) continue;
@@ -568,10 +567,8 @@ async function main(){
     };
     writeJson(path.join(ROOT, plan.output_root, 'aurora-evidence-window-cycle-summary.json'), summary);
     console.log(JSON.stringify(summary, null, 2));
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => {

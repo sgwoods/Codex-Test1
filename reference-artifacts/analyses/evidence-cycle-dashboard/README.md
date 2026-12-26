@@ -16,13 +16,13 @@ Run:
 npm run build
 npm run harness:build:evidence-cycle-dashboard
 npm run harness:check:evidence-cycle-dashboard
-python3 -m http.server 8000 --bind 127.0.0.1
+npm run local:restart
 ```
 
-Open:
+Open these paths under the `aurora running at` URL it prints (default http://127.0.0.1:8785/):
 
-- http://127.0.0.1:8000/dist/dev/evidence-dashboard.html
-- http://127.0.0.1:8000/dist/dev/index.html
+- /evidence-dashboard.html
+- /
 
 ## Current Counts
 

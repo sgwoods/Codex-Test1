@@ -1,0 +1,28 @@
+name: Localhost agreement
+on:
+  pull_request:
+    paths:
+      - 'tools/dev/**'
+      - 'tools/log-viewer/**'
+      - 'tools/testing/local-server.test.js'
+      - 'tools/testing/harness-server.test.js'
+      - 'tools/harness/**'
+      - 'package.json'
+      - '.github/workflows/localhost-agreement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  localhost-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run test:local-server
+      - run: npm run test:harness-server
+        env:
+          AURORA_HARNESS_REAL_FIXTURE: '1'
+      - run: npm run harness:check:local-browser-origin

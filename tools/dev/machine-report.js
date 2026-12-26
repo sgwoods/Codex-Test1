@@ -63,7 +63,7 @@ async function gatherMachineSnapshot({ includePublic = false } = {}){
   if(!tools.harness_browser.ok) developmentBlocked.push('playwright-managed chromium');
   if(!remotes.ok) developmentBlocked.push('origin remote');
   if(!services.game.ok) developmentBlocked.push('local game service');
-  if(!services.viewer.ok) developmentBlocked.push('local viewer service');
+  // Viewer replaces the game in the singleton; it is not a simultaneous readiness dependency.
   if(!privateReferenceAudio.ok) developmentBlocked.push('local private reference audio');
 
   const releaseBlocked = [];

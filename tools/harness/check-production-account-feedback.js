@@ -4,7 +4,7 @@ const http = require('http');
 const path = require('path');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_PRODUCTION } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 const { ensureLaneBuildFresh } = require('./browser-check-util');
 
 const APP_ROOT = DIST_PRODUCTION;
@@ -12,7 +12,7 @@ const APP_ROOT = DIST_PRODUCTION;
 function fail(message, payload){
   console.error(message);
   if(payload) console.error(JSON.stringify(payload, null, 2));
-  process.exit(1);
+  throw new Error(message);
 }
 
 function mime(file){
@@ -37,9 +37,7 @@ function serve(root = APP_ROOT){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 async function main(){
@@ -49,9 +47,9 @@ async function main(){
   }
 
   const { server, port } = await serve(APP_ROOT);
-  const browser = await launchHarnessBrowser();
-
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1800 } });
     const page = await context.newPage();
     await page.goto(localUrl(port, '/index.html', { browser: true }), { waitUntil: 'networkidle' });
@@ -91,10 +89,8 @@ async function main(){
 
     console.log(JSON.stringify({ ok: true, ...result }, null, 2));
     await context.close();
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => fail(err && err.stack || String(err)));

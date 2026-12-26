@@ -1,7 +1,8 @@
 # Active Work
 
-Updated November2,2026. Owner: Codex lead in Aurora Project Lead.
+Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
+
 
 ## Read First
 
@@ -13,17 +14,13 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- User authorized quality1h, movement2h, persona evidence1h and Guardians1h,
-  starting November1 at22:16UTC. Independent tasks overlap with two specialists.
-- Baseline `0b37614f53da5911c86bce69a4722e1e0a8bcd1e` on
-  `codex/player-contracts-nov01`; PR265 previously merged at3439042e.
-- Main remains in no-mistakes run `01M6CDSZPKEK1WY4F10SP1VZ5W` custody,
-  waiting for the user's toolbar-focus decision. Do not edit or bypass that gate.
-- Lead integrates quality in `/private/tmp/aurora-quality-cycle-nov01`.
-  Experimental motion stays in `/private/tmp/aurora-inertia-nov01`, unshipped.
-- No new merge, hosted publication, database, account or shared-score writes.
+- A-D approved. Lead integrates recovered controls bebf79ec, localhost ae37109e,
+  cleanup b1b7fd50 and preserved quality patch on codex/aurora-recovery-integration.
+  Prior pipelines stopped on daemon shutdown. Independent validation is pending.
+  Experimental bot motion remains excluded. No hosted release authorized.
 - [Current report](PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md) records this cycle.
   [Prior report](PLAYER_CONTRACTS_2026-11-01.md) retains extraction evidence.
+
 
 ## Major Goal Status
 
@@ -120,6 +117,7 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
    before claiming movie playback acceptance; Rival replay remains unsupported.
 5. G6.2: retain bounded tail repair; full reference phrase/audio fidelity separate.
 6. G1.2/G6.3: containment and broader off-machine recovery remain future blocks.
+
 
 Wizard remains a later explicitly unranked stress-test option. Report goals
 advanced, measured results, limitations and next decisions after every cycle.

@@ -148,10 +148,8 @@ async function main() {
   const eventCount = numberArg('--event-count', 24);
 
   const cfg = { stage, ships, seed, time, persona, eventCount };
-  const [baseline, current] = await Promise.all([
-    capture(baselineRoot, cfg),
-    capture(currentRoot, cfg)
-  ]);
+  const baseline = await capture(baselineRoot, cfg);
+  const current = await capture(currentRoot, cfg);
 
   printSummary('baseline', baseline);
   printSummary('current', current);
