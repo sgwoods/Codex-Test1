@@ -279,6 +279,12 @@ test('supported wrappers replace one preview through game, lab, demo and viewer 
     assert.equal((await api.request(state.port)).mode,mode);assert.equal((await fetchLocal(state.port)).status,200);
     if(mode==='viewer')assert.equal((await fetchLocal(state.port,'/server.js')).status,403);
   }
+  fs.copyFileSync(path.join(f.root,'index.html'),path.join(f.root,'conformance-dashboard.html'));
+  child=launch(f,['--mode','dashboard']);await ready(child);
+  assert.equal((await api.request(8785)).mode,'dashboard');
+  assert.equal((await fetchLocal(8785,'/')).status,200);
+  assert.equal((await fetchLocal(8785,'/server.js')).status,403);
+  child=launch(f);await ready(child);
   // Missing lab assets cannot stop a working game preview.
   const missing=path.join(f.dir,'missing-lab');fs.mkdirSync(missing);
   const failed=await launch({...f,root:missing},[],path.resolve(__dirname,'../dev/arcade-music-lab-server.js')).done;

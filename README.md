@@ -366,6 +366,8 @@ filesystem; no OS-level sandbox is claimed. Port status is identity discovery,
 not proof of ownership against a malicious same-user process.
 Non-HTML assets stream with Content-Length; HEAD does not read their bodies.
 HTML is read for local identity injection. HTTP Range seeking remains unsupported.
+`npm run local:dashboard` serves only the developer conformance dashboard at the printed URL. It replaces the game preview. Use `npm run local:restart` to return to the game.
+
 Preview commands refuse to replace or stop a live harness-mode owner.
 Browser and bind hosts are fixed to 127.0.0.1 regardless of environment overrides.
 

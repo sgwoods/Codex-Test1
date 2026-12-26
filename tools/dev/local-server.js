@@ -15,6 +15,7 @@ const MODES = {
   game: {root:'dist/dev', entry:'index.html'},
   lab: {root:'tools/dev/arcade-music-lab', entry:'index.html'},
   demo: {root:'tools/dev/youtube-player-demo', entry:'share-embed-responsive.html'},
+  dashboard: {root:'local-dev', entry:'conformance-dashboard.html'},
   viewer: {root:'tools/log-viewer', entry:'index.html'}
 };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -245,7 +246,7 @@ async function start({config = path.join(os.homedir(),'.config'), root, repo = R
     const finish = () => { server.close(); server.closeAllConnections(); process.exit(0); };
     const shutdown = () => { if(closing) return; closing = true; server.closeIdleConnections(); if(!active) finish(); else setTimeout(finish, 5000); };
     const app = mode === 'viewer' ? require('../log-viewer/server').createApp({repo}) : null;
-    const publicFiles = mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
+    const publicFiles = mode === 'dashboard' ? [MODES.dashboard.entry] : mode === 'viewer' ? ['index.html','app.js','styles.css'] : null;
     const server = createServer(root,identity,token,shutdown,{entry:MODES[mode].entry,app,publicFiles,closing:()=>closing});
     server.on('request',(_req,res) => { active++; res.once('close',() => { if(!--active && closing) finish(); }); });
     const order = [...new Set([...(verifiedReplacement ? [old.port] : []),DEFAULT,...PORTS])];
@@ -266,7 +267,7 @@ async function main(args = process.argv.slice(2)){
   const options = {};
   for(let i=0;i<args.length;i++){
     if(args[i] === '--mode'){
-      if(!Object.hasOwn(MODES,args[i+1])) throw Error('Expected --mode game|lab|demo|viewer');
+      if(!Object.hasOwn(MODES,args[i+1])) throw Error('Expected --mode game|lab|demo|viewer|dashboard');
       options.mode = args[++i];
     }else if(args[i] === '--config-dir' || args[i] === '--root'){
       const key = args[i] === '--root' ? 'root' : 'config';

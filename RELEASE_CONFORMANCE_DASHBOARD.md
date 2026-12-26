@@ -1,10 +1,10 @@
 # Release Conformance Dashboard
 
-Generated: `2026-10-28T12:01:45.498Z`
+Generated: `2026-12-26T21:04:12.084Z`
 
 This is the primary at-a-glance planning artifact for Aurora conformance work. It answers what we are trying to improve, why it matters, how close it is to a significant user-facing release gate, and what the next investment should be.
 
-Local dashboard: `http://localhost:4312/local-dev/conformance-dashboard.html` after `npm run local:resume`. Release-lane dashboard: `conformance-dashboard.html` is generated into `dist/dev`, copied through beta/production promotion, and published with the lane bundle.
+Local dashboard: run `npm run local:dashboard` and open the printed loopback URL. This replaces the preview. Return with `npm run local:restart`. Release-lane dashboard: `conformance-dashboard.html` is generated into `dist/dev`, copied through beta/production promotion, and published with the lane bundle.
 
 ## Game Scope
 
