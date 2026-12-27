@@ -5,7 +5,7 @@ const http = require('http');
 const path = require('path');
 const { createHash } = require('crypto');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localOrigin } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localOrigin } = require('../dev/harness-server');
 
 async function clickLiveControl(page, selector){
   const target = page.locator(selector);
@@ -172,10 +172,10 @@ async function main(){
       res.end(fs.readFileSync(file));
     }catch{ res.writeHead(404).end(); }
   });
-  let browser;
+  let browser, primaryError;
   const errors = [], missing = [], privateRequests = [], blocked = [], results = [], securityPages = [];
   try{
-    await new Promise(resolve => server.listen(0, LOCAL_BIND_HOST, resolve));
+    await listenHarness(server, {root});
     const origin = localOrigin(server.address().port, { browser: true });
     browser = await launchHarnessBrowser();
     const policyContext = await browser.newContext({ serviceWorkers: 'block' });
@@ -326,9 +326,7 @@ async function main(){
         'Nonblank canvas is a weak rendering check, not identified enemy pixels or visual conformance.',
         'Pair runtime checks with static package-byte exclusion; unused private files are not detected by request monitoring.',
         'Optional flows use browser-clock RAF/timer advancement and ordinary UI; not real-time audio audibility, late-stage or perfect-route acceptance.'] }, null, 2));
-  }finally{
-    try{ if(browser) await browser.close(); }
-    finally{ await new Promise(resolve => server.close(resolve)); }
-  }
+  }catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 main().catch(err => { console.error(err); process.exitCode = 1; });

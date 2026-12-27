@@ -148,10 +148,8 @@ These are not external services.
 
 ### Local Dev Services
 
-- Local game server:
-  - `http://localhost:8000`
-- Local log viewer:
-  - `http://localhost:4311/`
+- Local game server and log viewer (viewer is a mode of the same server):
+  - `http://127.0.0.1:8785/` preferred; see the Shared Localhost Agreement in `README.md`
 - Used for:
   - development
   - artifact review

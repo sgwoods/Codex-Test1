@@ -103,10 +103,9 @@ Deployment posture:
 
 Useful local URLs:
 
-- Game: <http://localhost:8000/>
-- Local viewer/dashboard server: <http://localhost:4311/>
-- Conformance dashboard: <http://localhost:4312/local-dev/conformance-dashboard.html>
-- Public project preview: <http://localhost:4311/local-dev/public-aurora-galactica-preview.html>
+- Game: the URL printed by `npm run local:restart` (<http://127.0.0.1:8785/> preferred)
+- Log viewer: `npm run log-viewer` selects viewer mode on the same server; see
+  the Shared Localhost Agreement in `README.md`
 
 Useful current commands:
 
@@ -179,7 +178,7 @@ That one command will:
   installer locally and rerun it with your terminal attached so admin prompts
   still work even when Aurora itself was launched through `curl ... | bash`
 - run `npm run machine:bootstrap` inside it
-- leave the local game and viewer ready when bootstrap succeeds
+- report `npm run local:restart` as the explicit next step (bootstrap starts no servers)
 
 Preferred rule:
 

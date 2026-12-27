@@ -68,9 +68,3729 @@
     {
       "file": "reference-artifacts/analyses/persona-calibration-nov01/current-build.json",
       "sha256": "ce59937ce3d847b1e96273614040c21009e77e8962f4e95ce9f3c2ea1834b95a"
+    },
+    {
+      "file": "reference-artifacts/analyses/persona-calibration-nov01/inertia-a2.json",
+      "sha256": "f627248ea3a448250c7886ff0632065786231007477c32252bee95ffd9fb3cb8"
+    },
+    {
+      "file": "reference-artifacts/analyses/persona-calibration-nov01/inertia-a3.json",
+      "sha256": "37bf9f8a03b33d77062102d93b62ef9bd5e71cfc055d293aa5a050aa561aca61"
+    },
+    {
+      "file": "reference-artifacts/analyses/persona-calibration-nov01/inertia-a6.json",
+      "sha256": "8f442f1278b3c768e0fe021dbad7b3a7b57c45e0916ffec6edf2734e6293f4e6"
+    },
+    {
+      "file": "reference-artifacts/analyses/persona-calibration-nov01/inertia-a7.json",
+      "sha256": "ed5c86013c119d9afd42ec4b2d2465e6c392592d6fd16cf5891df1b9549b6897"
+    },
+    {
+      "file": "reference-artifacts/analyses/persona-calibration-nov01/inertia-a8.json",
+      "sha256": "f938ade0aa2cb87682480504dec47ac95041058b88540ddd82741bc00ee8e414"
     }
   ],
   "versions": [
+    {
+      "id": "A11a",
+      "game": "aurora",
+      "label": "Nov 1-2 | A2 inertia | matched control (CONTROL)",
+      "identity": "9e3ae7b3301141963783e356e5004410475d28f8507f328a2eb58da172f5d306",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 131920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 137450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 79530,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 54130,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 326150,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 62600,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 69670,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 83020,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 310010,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 121020,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6610,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6630,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 7180,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 5770,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 6740,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 7790,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 31540,
+          "stage": 4,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 34300,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 37650,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 8840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 36040,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37000,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 7700,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 2560,
+          "stage": 1,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 35150,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5000,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 7170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 43220,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 38900,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 254780,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 200830,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 341820,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 226790,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 201040,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 336920,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 260800,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 213800,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 197300,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 356660,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A11b",
+      "game": "aurora",
+      "label": "Nov 1-2 | A2 inertia | matched candidate (REJECTED)",
+      "identity": "3e81d84b16e3e0d85c2d99de313ce6c3c16ce896aea367236b45301a7aff55c4",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 269340,
+          "stage": 40,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 51960,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 84850,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 98940,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 239410,
+          "stage": 37,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 109280,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 104010,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 56800,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 81910,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 110020,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6980,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 5600,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 5560,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 6450,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 5330,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7670,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 4080,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 4920,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 5110,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 5170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 5100,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 7650,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 34410,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 5840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 6240,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 4560,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5920,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 5910,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 5730,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 6420,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 314300,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 69810,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 93030,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 171510,
+          "stage": 30,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 164480,
+          "stage": 29,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 162070,
+          "stage": 30,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 60810,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 158210,
+          "stage": 26,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 325830,
+          "stage": 50,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 67500,
+          "stage": 12,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A11c",
+      "game": "aurora",
+      "label": "Nov 1-2 | A2 inertia | reserved control (CONTROL)",
+      "identity": "9e3ae7b3301141963783e356e5004410475d28f8507f328a2eb58da172f5d306",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 102100,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 83510,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 65530,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 324410,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 93460,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 91000,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 117210,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 53040,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 116880,
+          "stage": 18,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 110330,
+          "stage": 17,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A11d",
+      "game": "aurora",
+      "label": "Nov 1-2 | A2 inertia | reserved candidate (REJECTED)",
+      "identity": "3e81d84b16e3e0d85c2d99de313ce6c3c16ce896aea367236b45301a7aff55c4",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 183870,
+          "stage": 28,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 91150,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 257750,
+          "stage": 37,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 330790,
+          "stage": 50,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 81710,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 58930,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 84640,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 58680,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 94390,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 33250,
+          "stage": 6,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A12a",
+      "game": "aurora",
+      "label": "Nov 1-2 | A3 Expert prediction | matched control (CONTROL)",
+      "identity": "021dfe60149377934557519f351792cbe0e2a749a7855741c2d75541dbba8a42",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 131920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 137450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 79530,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 54130,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 326150,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 62600,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 69670,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 83020,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 310010,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 121020,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6610,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6630,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 7180,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 5770,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 6740,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 7790,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 31540,
+          "stage": 4,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 34300,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 37650,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 8840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 36040,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37000,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 7700,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 2560,
+          "stage": 1,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 35150,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5000,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 7170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 43220,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 38900,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 254780,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 200830,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 341820,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 226790,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 201040,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 336920,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 260800,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 213800,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 197300,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 356660,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A12b",
+      "game": "aurora",
+      "label": "Nov 1-2 | A3 Expert prediction | matched candidate (REJECTED)",
+      "identity": "c815f286da4b04be3e6b479acf92dd7d0fbe67f271743183127442e39c7301a6",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 271650,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 319600,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 317530,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 269700,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 205360,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 116050,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 324480,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 167040,
+          "stage": 29,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 322730,
+          "stage": 49,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 345590,
+          "stage": 50,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6980,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 5600,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 5560,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 6450,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 5330,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7670,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 4080,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 4920,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 5110,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 5170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 5100,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 7650,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 34410,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 5840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 6240,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 4560,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5920,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 5910,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 5730,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 6420,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 314300,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 69810,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 93030,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 171510,
+          "stage": 30,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 164480,
+          "stage": 29,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 162070,
+          "stage": 30,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 60810,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 158210,
+          "stage": 26,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 325830,
+          "stage": 50,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 67500,
+          "stage": 12,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A12c",
+      "game": "aurora",
+      "label": "Nov 1-2 | A3 Expert prediction | reserved control (CONTROL)",
+      "identity": "021dfe60149377934557519f351792cbe0e2a749a7855741c2d75541dbba8a42",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 102100,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 83510,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 65530,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 324410,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 93460,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 91000,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 117210,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 53040,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 116880,
+          "stage": 18,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 110330,
+          "stage": 17,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A12d",
+      "game": "aurora",
+      "label": "Nov 1-2 | A3 Expert prediction | reserved candidate (REJECTED)",
+      "identity": "c815f286da4b04be3e6b479acf92dd7d0fbe67f271743183127442e39c7301a6",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 120260,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 280890,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 314180,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 273350,
+          "stage": 40,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 265610,
+          "stage": 41,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 319060,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 269980,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 362340,
+          "stage": 49,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 132920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 271040,
+          "stage": 42,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A13a",
+      "game": "aurora",
+      "label": "Nov 1-2 | A6 shared prediction | matched control (CONTROL)",
+      "identity": "ec8d0d918ecb2215aaba2d074d7a7e25c19946c34f70ca6f19a45994ddd62ea9",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 131920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 137450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 79530,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 54130,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 326150,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 62600,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 69670,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 83020,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 310010,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 121020,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6610,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6630,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 7180,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 5770,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 6740,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 7790,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 31540,
+          "stage": 4,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 34300,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 37650,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 8840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 36040,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37000,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 7700,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 2560,
+          "stage": 1,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 35150,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5000,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 7170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 43220,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 38900,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 254780,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 200830,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 341820,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 226790,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 201040,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 336920,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 260800,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 213800,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 197300,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 356660,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A13b",
+      "game": "aurora",
+      "label": "Nov 1-2 | A6 shared prediction | matched candidate (REJECTED)",
+      "identity": "2088afe5dfb4321ef2eb65b86ee5af2a3bbfb93aef0088aecb81d7173720bd4c",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 207280,
+          "stage": 35,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 120240,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 63830,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 80580,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 106880,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 313090,
+          "stage": 49,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 275500,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 123880,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 295520,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 325620,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 45510,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6480,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 5210,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 31750,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 5140,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 52990,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 6290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 46060,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 37110,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 6840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 49000,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 61510,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37690,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 77590,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 35210,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 151120,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 55090,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 49670,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 51900,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 75420,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 146430,
+          "stage": 25,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 317840,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 329400,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 256100,
+          "stage": 41,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 314710,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 310170,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 311910,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 297170,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 175570,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 322600,
+          "stage": 49,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A13c",
+      "game": "aurora",
+      "label": "Nov 1-2 | A6 shared prediction | reserved control (CONTROL)",
+      "identity": "ec8d0d918ecb2215aaba2d074d7a7e25c19946c34f70ca6f19a45994ddd62ea9",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 102100,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 83510,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 65530,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 324410,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 93460,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 91000,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 117210,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 53040,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 116880,
+          "stage": 18,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 110330,
+          "stage": 17,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A13d",
+      "game": "aurora",
+      "label": "Nov 1-2 | A6 shared prediction | reserved candidate (REJECTED)",
+      "identity": "2088afe5dfb4321ef2eb65b86ee5af2a3bbfb93aef0088aecb81d7173720bd4c",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 264470,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 278530,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 230500,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 277150,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 234670,
+          "stage": 39,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 116810,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 123960,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 280400,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 190750,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 333350,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A14a",
+      "game": "aurora",
+      "label": "Nov 1-2 | A7 capture budget | matched control (CONTROL)",
+      "identity": "0d290aaab00ce8dc7984faaacc3eab8c8301c85b7a360937a957a462c72b46f7",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 131920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 137450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 79530,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 54130,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 326150,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 62600,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 69670,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 83020,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 310010,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 121020,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6610,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6630,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 7180,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 5770,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 6740,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 7790,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 31540,
+          "stage": 4,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 34300,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 37650,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 8840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 36040,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37000,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 7700,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 2560,
+          "stage": 1,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 35150,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5000,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 7170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 43220,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 38900,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 254780,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 200830,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 341820,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 226790,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 201040,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 336920,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 260800,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 213800,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 197300,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 356660,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A14b",
+      "game": "aurora",
+      "label": "Nov 1-2 | A7 capture budget | matched candidate (REJECTED)",
+      "identity": "70b3dc0d561416baeeeb9366cfd0295f307593e8d5eac5b3e118de10f9623949",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 210060,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 207360,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 298790,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 309460,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 259300,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 313090,
+          "stage": 49,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 275500,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 241240,
+          "stage": 36,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 295520,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 193750,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 45510,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6480,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 5210,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 31750,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 5140,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 52990,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 6290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 46060,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 37110,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 6840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 49000,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 61510,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37690,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 77590,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 35210,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 151120,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 55090,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 49670,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 51900,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 75420,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 146430,
+          "stage": 25,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 317840,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 329400,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 256100,
+          "stage": 41,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 314710,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 310170,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 311910,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 297170,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 175570,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 322600,
+          "stage": 49,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A14c",
+      "game": "aurora",
+      "label": "Nov 1-2 | A7 capture budget | reserved control (CONTROL)",
+      "identity": "0d290aaab00ce8dc7984faaacc3eab8c8301c85b7a360937a957a462c72b46f7",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 102100,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 83510,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 65530,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 324410,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 93460,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 91000,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 117210,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 53040,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 116880,
+          "stage": 18,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 110330,
+          "stage": 17,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A14d",
+      "game": "aurora",
+      "label": "Nov 1-2 | A7 capture budget | reserved candidate (REJECTED)",
+      "identity": "70b3dc0d561416baeeeb9366cfd0295f307593e8d5eac5b3e118de10f9623949",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 264470,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 278530,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 254260,
+          "stage": 40,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 277150,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 139450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 128330,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 128660,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 280400,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 244720,
+          "stage": 40,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 333350,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A15a",
+      "game": "aurora",
+      "label": "Nov 1-2 | A8 capture approach | matched control (CONTROL)",
+      "identity": "fc89ed7c3b38878dffe72028a904431af327dc517046c1f7b65862a8bf7a41a5",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 131920,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 137450,
+          "stage": 22,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 79530,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 54130,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 326150,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 62600,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 69670,
+          "stage": 12,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 83020,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 310010,
+          "stage": 46,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 121020,
+          "stage": 21,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 6610,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6630,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 7180,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 5770,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 6740,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 7290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 7790,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 31540,
+          "stage": 4,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 34300,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 37650,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 8840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 36040,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37000,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 7700,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 2560,
+          "stage": 1,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 35150,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 5000,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 7170,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 43220,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 38900,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 254780,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 200830,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 341820,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 226790,
+          "stage": 38,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 201040,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 336920,
+          "stage": 44,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 260800,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 213800,
+          "stage": 34,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 197300,
+          "stage": 33,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 356660,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A15b",
+      "game": "aurora",
+      "label": "Nov 1-2 | A8 capture approach | matched candidate (REJECTED)",
+      "identity": "56412cb3549a170fab030c000d9dd43ca5fcc784906d5d08677b9d03bfcd3602",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "91001-91010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 91001,
+          "score": 168720,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91002,
+          "score": 164940,
+          "stage": 29,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91003,
+          "score": 159530,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91004,
+          "score": 110740,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 91005,
+          "score": 179310,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91006,
+          "score": 313090,
+          "stage": 49,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91007,
+          "score": 275500,
+          "stage": 45,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91008,
+          "score": 170590,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91009,
+          "score": 295520,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 91010,
+          "score": 168120,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "novice",
+          "seed": 91001,
+          "score": 45510,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91002,
+          "score": 6480,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91003,
+          "score": 5210,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91004,
+          "score": 31750,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91005,
+          "score": 5140,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91006,
+          "score": 52990,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91007,
+          "score": 6290,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91008,
+          "score": 46060,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91009,
+          "score": 37110,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "novice",
+          "seed": 91010,
+          "score": 6840,
+          "stage": 2,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91001,
+          "score": 49000,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91002,
+          "score": 61510,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91003,
+          "score": 37690,
+          "stage": 6,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91004,
+          "score": 77590,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91005,
+          "score": 35210,
+          "stage": 5,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91006,
+          "score": 151120,
+          "stage": 24,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91007,
+          "score": 55090,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91008,
+          "score": 49670,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91009,
+          "score": 51900,
+          "stage": 9,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "advanced",
+          "seed": 91010,
+          "score": 75420,
+          "stage": 13,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "professional",
+          "seed": 91001,
+          "score": 185920,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91002,
+          "score": 317840,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91003,
+          "score": 178300,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91004,
+          "score": 178580,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91005,
+          "score": 314710,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91006,
+          "score": 310170,
+          "stage": 48,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91007,
+          "score": 166310,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91008,
+          "score": 297170,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91009,
+          "score": 160730,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "professional",
+          "seed": 91010,
+          "score": 322600,
+          "stage": 49,
+          "outcome": "time-limit"
+        }
+      ]
+    },
+    {
+      "id": "A15c",
+      "game": "aurora",
+      "label": "Nov 1-2 | A8 capture approach | reserved control (CONTROL)",
+      "identity": "fc89ed7c3b38878dffe72028a904431af327dc517046c1f7b65862a8bf7a41a5",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 102100,
+          "stage": 17,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 83510,
+          "stage": 14,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 65530,
+          "stage": 10,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 324410,
+          "stage": 47,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 93460,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 91000,
+          "stage": 16,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 117210,
+          "stage": 20,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 53040,
+          "stage": 8,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 116880,
+          "stage": 18,
+          "outcome": "game-over"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 110330,
+          "stage": 17,
+          "outcome": "game-over"
+        }
+      ]
+    },
+    {
+      "id": "A15d",
+      "game": "aurora",
+      "label": "Nov 1-2 | A8 capture approach | reserved candidate (REJECTED)",
+      "identity": "56412cb3549a170fab030c000d9dd43ca5fcc784906d5d08677b9d03bfcd3602",
+      "method": "Hash-bound offline browser Watch",
+      "seeds": "93001-93010",
+      "rows": [
+        {
+          "persona": "expert",
+          "seed": 93001,
+          "score": 264470,
+          "stage": 42,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93002,
+          "score": 278530,
+          "stage": 43,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93003,
+          "score": 173890,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93004,
+          "score": 186070,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93005,
+          "score": 175080,
+          "stage": 31,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93006,
+          "score": 161770,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93007,
+          "score": 173290,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93008,
+          "score": 193540,
+          "stage": 32,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93009,
+          "score": 186080,
+          "stage": 30,
+          "outcome": "time-limit"
+        },
+        {
+          "persona": "expert",
+          "seed": 93010,
+          "score": 333350,
+          "stage": 50,
+          "outcome": "time-limit"
+        }
+      ]
+    },
     {
       "id": "A10a",
       "game": "aurora",

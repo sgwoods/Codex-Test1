@@ -60,8 +60,8 @@ function isoNow(){
 function html(data, options = {}){
   const title = options.title || 'Aurora Conformance Dashboard';
   const subtitle = options.subtitle || 'Internal localhost view of the current conformance plan, release gates, measurement debt, and highest-value next investments. This page reads generated artifacts and refreshes without exposing anything publicly.';
-  const gameHref = options.gameHref || localUrl(8000, '/', { browser: true });
-  const releaseHref = options.releaseHref || localUrl(8000, '/release-dashboard.html', { browser: true });
+  const gameHref = options.gameHref || localUrl(8785, '/', { browser: true });
+  const releaseHref = options.releaseHref || 'https://sgwoods.github.io/Aurora-Galactica/release-dashboard.html';
   const markdownHref = options.markdownHref || '/RELEASE_CONFORMANCE_DASHBOARD.md';
   const markdownLabel = options.markdownLabel || 'Markdown';
   const dataHref = options.dataHref || 'conformance-dashboard-data.json';

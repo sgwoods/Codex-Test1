@@ -7,7 +7,7 @@ const { writePortableSummary, portablePath } = require('./summary-path-util');
 const { ensureUsableVideoArtifact } = require('./video-artifact-util');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -51,9 +51,7 @@ function serve(root){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({server, port: server.address().port}));
-  });
+  return listenHarness(server, {root});
 }
 
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
@@ -238,12 +236,54 @@ function pickPrimaryVideoFile(files, session){
 }
 
 function inferConfig(session){
-  const spawn = session.events.find(e => e.type === 'stage_spawn') || {};
+  if(!session || !Array.isArray(session.events) || !Array.isArray(session.snapshots) ||
+    [...session.events, ...session.snapshots].some(value => !value || typeof value !== 'object' || Array.isArray(value))){
+    throw new Error('Invalid session: events and snapshots must be object arrays');
+  }
+  const startIndex = session.events.findIndex(e => e.type === 'game_start');
+  const prefix = startIndex < 0 ? session.events.filter(e => e.t === 0 || e.t === undefined) : session.events.slice(0, startIndex + 1);
+  // Aurora logs its opening spawn immediately after game_start; Guardians before it.
+  // Do not search forward through gameplay for a later stage's identity.
+  const start = session.events[startIndex];
+  const next = startIndex < 0 ? null : session.events[startIndex + 1];
+  const postStartSpawn = next?.type === 'stage_spawn' &&
+    (start.stage === undefined || next.stage === start.stage) ? next : null;
+  const spawn = prefix.find(e => e.type === 'stage_spawn') || postStartSpawn || {};
   const snap = session.snapshots.find(s => s.tag === 'stage_spawn') || session.snapshots[0] || {};
+  // Only opening records describe initial ownership; export snapshots are end-state.
+  const opening = [spawn, ...(startIndex < 0 ? [] : [session.events[startIndex]])];
+  const sources = [session, ...opening];
+  const identity = {};
+  const supported = {
+    gameKey: ['aurora-galactica', 'galaxy-guardians-preview'],
+    persona: [null, '', 'novice', 'advanced', 'expert', 'professional'],
+    watchMode: [false, true],
+    watchScope: ['game', 'challenges']
+  };
+  for(const [key, values] of Object.entries(supported)){
+    for(const source of sources){
+      if(!Object.prototype.hasOwnProperty.call(source, key)) continue;
+      if(!values.includes(source[key])) throw new Error(`Unsupported session ${key}`);
+      const value = key === 'persona' && source[key] === '' ? null : source[key];
+      if(Object.prototype.hasOwnProperty.call(identity, key) && identity[key] !== value){
+        throw new Error(`Conflicting session ${key}`);
+      }
+      identity[key] = value;
+    }
+  }
+  for(const source of [session, ...session.events, ...session.snapshots]){
+    if((source.playerTwo != null && (typeof source.playerTwo !== 'object' || source.playerTwo.enabled !== false)) ||
+      (String(source.type || '').startsWith('player_two_') && source.enabled === true)){
+      throw new Error('Unsupported Rival/playerTwo session: ownership replay is not implemented');
+    }
+  }
+  if(identity.watchMode && !identity.persona) throw new Error('Watch session requires an explicit persona');
   return {
     stage: Math.max(1, spawn.stage || snap.stage || 1),
     ships: Math.max(1, Math.min(9, snap.lives || 3)),
-    challenge: !!spawn.challenge
+    challenge: !!spawn.challenge,
+    gameKey: 'aurora-galactica',
+    ...identity
   };
 }
 
@@ -255,12 +295,13 @@ function hashString(input=''){
 
 function specFromSession(file){
   const raw = JSON.parse(fs.readFileSync(file, 'utf8')).session;
+  const config = inferConfig(raw);
   return {
     name: path.basename(file, '.json'),
     source: file,
     duration: Math.max(8, Math.ceil((raw.duration || 15) + 1)),
-    config: inferConfig(raw),
-    seed: raw.seed || hashString(raw.id || path.basename(file)),
+    config,
+    seed: raw.seed ?? hashString(raw.id || path.basename(file)),
     actions: raw.events
       .filter(e => e.type === 'key_down' || e.type === 'key_up')
       .map(e => ({ t: e.t || 0, action: e.type === 'key_down' ? 'down' : 'up', code: e.code }))
@@ -450,7 +491,7 @@ async function main(){
 
   const scenarioPath = args.scenario && !String(args.scenario).includes(path.sep) ? path.join(SCENARIOS, `${args.scenario}.json`) : args.scenario;
   const spec = args.session ? specFromSession(path.resolve(args.session)) : specFromScenario(path.resolve(scenarioPath));
-  if(args.seed) spec.seed = (+args.seed >>> 0) || spec.seed;
+  if(args.seed !== undefined) spec.seed = +args.seed >>> 0;
   if(args.persona) spec.config.persona = String(args.persona).toLowerCase();
   if(args['auto-video'] !== undefined) spec.autoVideo = !['0','false','no'].includes(String(args['auto-video']).toLowerCase());
   const deterministicReplay = !args.session && ['1','true','yes'].includes(String(args['deterministic-replay'] || '').toLowerCase());
@@ -464,7 +505,7 @@ async function main(){
   const initAutoVideo = spec.autoVideo === false ? '0' : '1';
 
   const { server, port } = await serve(appRoot);
-  let browser;
+  let browser, primaryError;
 
   try{
     browser = await launchHarnessBrowser({ headed: !!args.headed });
@@ -566,10 +607,8 @@ async function main(){
     writePortableSummary(path.join(outDir, 'summary.json'), summary);
     summary.latest = writeLatestRunArtifacts(outBase, outDir, summary);
     console.log(JSON.stringify(summary, null, 2));
-  } finally {
-    try { if(browser) await browser.close(); }
-    finally { server.close(); }
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 main().catch(err => {

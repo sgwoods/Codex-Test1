@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const {listenHarness,closeHarness} = require('../dev/harness-server');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {launchHarnessBrowser}=require('./browser-launch');
 const root=path.resolve(process.argv[2]);
@@ -30,9 +31,9 @@ function fixture(){
   if(!f.startsWith(root+path.sep)){res.writeHead(403).end();return;}
   fs.readFile(f,(e,b)=>{if(e){res.writeHead(404).end();return;}res.setHeader('content-type',path.extname(f)==='.html'?'text/html':path.extname(f)==='.js'?'application/javascript':'application/octet-stream');res.end(b);});
  });
- await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const origin=`http://localhost:${server.address().port}`;
- let browser;
+ await listenHarness(server, {root});
+ const origin=`http://127.0.0.1:${server.address().port}`;
+ let browser,primaryError;
  try{
   browser=await launchHarnessBrowser();
   async function open(){
@@ -127,5 +128,5 @@ function fixture(){
   assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({ok:true,build:info.label,source:info.commit,indexSha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex'),calls,errors,limitations:'Exact compiled public package; fake provider shared across fresh browser contexts. Natural gameplay with accelerated browser clock and normal inputs. No real credentials, scores or live backend requests. Guest blocking separately covered by executable module tests.'},null,2));
   console.log('PASS exact beta: both games natural game-over RPC save and fresh browser-context profile retrieval; no direct inserts or page errors.');
- }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+ }catch(error){primaryError=error;throw error;}finally{await closeHarness(browser,server,primaryError);}
 })().catch(e=>{console.error(e);process.exitCode=1;});

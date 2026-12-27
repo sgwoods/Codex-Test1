@@ -80,6 +80,14 @@ body.arcadeFullscreenActive #msg{bottom:10px}
 #hud .playerTwoHudReady .hudLabel{color:#ffd86d}
 #hud .playerTwoHudActive .hudLabel{color:#7ef2ff}
 #hud .playerTwoHudActive .hudValue{color:#ffd86d}
+/* Board-width layout keeps both scores and the pilot readable on small boards. */
+#hud[data-compact="true"]{box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;min-height:22px;font-size:11px;line-height:12px;letter-spacing:0;text-shadow:none}
+#hud[data-compact="true"]::before{height:22px;background:rgba(0,0,0,.82)}
+#hud[data-compact="true"][data-guardians="true"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#hud[data-compact="true"]>div{grid-column:auto;text-align:center;white-space:normal;overflow:visible}
+#hud[data-compact="true"] #right{display:block}
+#hud[data-compact="true"] .hudLabel,#hud[data-compact="true"] .hudValue{display:block;white-space:nowrap}
+#hud[data-compact="true"] .hudLabel{font-size:9px;line-height:10px}
 #msg{position:fixed;left:50%;top:84%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;white-space:pre-line;text-shadow:0 0 8px #000;font-size:clamp(20px,1.8vw,30px)}
 #msg.boardMessage{top:50%;width:min(82vw,620px);font-size:clamp(22px,2vw,34px);line-height:1.06}
 #msg .boardTitle{display:block;color:#ff3a36;font-size:1.18em;letter-spacing:.12em;text-transform:uppercase}
@@ -749,13 +757,7 @@ box-shadow:inset 0 0 0 1px rgba(255,229,122,.05),inset 0 12px 24px rgba(255,255,
  #dockQuickTools .dockIcon{font-size:25px}
 }
 @media (max-width:620px){
- #cabinetRightFrame,#cabinetLeftFrame{display:none!important}
- #statusDock,#buildStamp{left:14px!important;right:14px!important;top:auto!important;bottom:14px!important;transform:none!important;width:auto!important}
- #statusDock{position:fixed;display:block}
- #dockQuickTools{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,60px));justify-content:start;height:auto}
- #dockQuickTools .dockToolGroup{display:contents}
- #dockQuickTools button{justify-content:center}
- #accountDockBtn{min-height:72px;padding:6px}
+ #buildStamp{left:14px!important;right:14px!important;top:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important}
  #accountDockLabel,#accountDockStatus{display:none}
  #settingsActions{grid-template-columns:1fr}
  .settingsFieldGrid{grid-template-columns:1fr}
@@ -785,6 +787,52 @@ box-shadow:inset 0 0 0 1px rgba(255,229,122,.05),inset 0 12px 24px rgba(255,255,
  #controlsIndex{grid-template-columns:1fr}
  #helpToolbar{flex-direction:column;align-items:flex-start}
  #helpTabs{flex-wrap:wrap}
+}
+/* Keep compact controls outside the unchanged 280x360 gameplay surface. */
+@media (max-width:620px), (max-width:1000px) and (max-height:600px){
+ #msg.startScreen{top:calc(50% + 11px)!important;max-height:320px;overflow:auto;pointer-events:auto;font-size:16px}
+ #msg.startScreen .startTitle{font-size:20px;letter-spacing:0}
+ #msg.startScreen .startSub{font-size:13px}
+ #msg.startScreen .startHelp{font-size:16px}
+ #msg.startScreen .playerModeSelect{grid-template-columns:1fr;font-size:10px}
+ #msg.startScreen .playerModePersona,#msg.startScreen .playerModeWatch,#msg.startScreen .playerModeHint{grid-column:1}
+ #cabinetLeftFrame,#cabinetRightFrame{display:block!important}
+ #pickerDock,#platformDock{left:0;right:0}
+ #pickerDock{top:0}
+ #platformDock{bottom:0}
+ #gamePickerDockBtn,#platformSplashBtn{width:44px;height:44px;min-height:44px;padding:0;gap:0}
+ #gamePickerDockLabel{display:none}
+ #gamePickerDockIcon{font-size:26px}
+ #platformSplashDockIcon{width:32px;height:32px}
+ #statusDock{position:absolute;inset:0;gap:0}
+ #dockQuickTools{display:grid;gap:4px;width:100%;height:100%;align-content:start}
+ #dockQuickTools .dockToolGroup{display:contents}
+ #dockQuickTools button,#dockQuickTools .dockToolGroupPrimary button,#dockQuickTools .dockToolGroupUtility button{height:44px;min-height:44px;padding:0;justify-content:center}
+ #dockQuickTools .dockIcon,#accountDockBtn .dockPilotIcon{font-size:24px}
+ #accountDockLabel,#accountDockStatus{display:none}
+ #pickerDock button:focus-visible,#platformDock button:focus-visible,#dockQuickTools button:focus-visible{outline:2px solid #ffe39a;outline-offset:-2px;transform:none}
+ #dockQuickTools button:hover{transform:none}
+ #dockQuickTools .dockToolGroupPrimary button::after,#dockQuickTools .dockToolGroupUtility button::after{display:none}
+}
+@media (max-width:620px){
+ #cabinetMarquee{display:none}
+ #cabinetLeftFrame{left:max(8px,env(safe-area-inset-left))!important;top:max(8px,env(safe-area-inset-top))!important;width:44px!important;height:92px!important}
+ #cabinetRightFrame{left:max(60px,calc(env(safe-area-inset-left) + 52px))!important;right:max(8px,env(safe-area-inset-right))!important;top:max(8px,env(safe-area-inset-top))!important;width:auto!important;height:92px!important}
+ #dockQuickTools{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:44px 44px}
+ #helpPanel,#feedbackPanel{max-width:calc(100vw - 24px);box-sizing:border-box}
+}
+/* Below 550px tall, preserve board geometry with two compact control rows.
+   The qualified portrait floor is 500px; controls remain at least 32px high. */
+@media (max-width:620px) and (max-height:550px){
+ #cabinetLeftFrame,#cabinetRightFrame{height:68px!important}
+ #dockQuickTools{grid-template-rows:32px 32px}
+ #gamePickerDockBtn,#platformSplashBtn,#dockQuickTools button,#dockQuickTools .dockToolGroupPrimary button,#dockQuickTools .dockToolGroupUtility button{height:32px;min-height:32px}
+}
+@media (min-width:621px) and (max-width:1000px) and (max-height:600px){
+ #cabinetLeftFrame{left:max(12px,env(safe-area-inset-left))!important;top:calc(50% - 46px)!important;width:44px!important;height:92px!important}
+ #cabinetRightFrame{left:auto!important;right:max(12px,env(safe-area-inset-right))!important;top:calc(50% - 118px)!important;width:92px!important;height:236px!important}
+ #dockQuickTools{grid-template-columns:repeat(2,44px);grid-template-rows:repeat(5,44px)}
+ #buildStamp{display:none}
 }
 #accountPanel,#leaderboardPanel,#leaderboardViews,#settingsPanel,#helpPanel,#feedbackPanel,#platformSplashPanel,#gamePreviewPanel{max-height:var(--overlay-max-height);overflow:auto}
 #accountPanelHead,#leaderboardPanelHead{position:sticky;top:0;z-index:1;padding-bottom:8px;background:linear-gradient(180deg,rgba(7,12,24,.98),rgba(7,12,24,.9))}

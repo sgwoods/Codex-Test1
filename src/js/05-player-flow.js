@@ -1042,6 +1042,11 @@ function playerTwoHudHtml(){
 function handlePlayerTwoWaitKey(e){
  if(started||gameOverState?.editing)return false;
  if(gameOverState)return false;
+ if((e.code==='Enter'||e.code==='Space')&&e.target?.closest?.('[data-watch-mode]')){
+  e.preventDefault();
+  if(!e.repeat)armWatchMode(selectedWatchPersona(),{source:'keyboard',scope:selectedWatchScope()});
+  return true;
+ }
  if(e.code==='BracketLeft'||e.code==='BracketRight'){
   e.preventDefault();
   const next=cycleWatchPersona(e.code==='BracketLeft'?-1:1,{source:'keyboard'});
@@ -1425,6 +1430,22 @@ function runAttractPlayer(state,dt,p){
  if(target&&p.cd<=0&&Math.abs(target.x-p.x)<(target.t==='boss'?16:12)&&S.pb.length<bulletsMax(S))shoot(S);
 }
 
+function stepPlayerMovement(p,axis,heldMs,dt,halfWidth){
+ const precisionWindow=p.manualTapWindow*1000;
+ const reverseWindow=p.manualReverseWindow*1000;
+ const reversing=axis&&Math.sign(p.vx)!==0&&Math.sign(p.vx)!==Math.sign(axis);
+ const precisionMove=!!axis&&(heldMs>0&&heldMs<=precisionWindow||reversing&&heldMs<=reverseWindow);
+ const targetSpeed=precisionMove?p.manualTapSpeed:p.s;
+ const targetVx=axis*targetSpeed;
+ const blend=Math.min(1,(axis?p.accel:p.decel)*dt);
+ let vx=p.vx;
+ vx+=(targetVx-vx)*blend;
+ if(!axis&&Math.abs(vx)<8)vx=0;
+ const x=cl(p.x+vx*dt,halfWidth+2,PLAY_W-halfWidth-2);
+ if((x<=halfWidth+2&&vx<0)||(x>=PLAY_W-halfWidth-2&&vx>0))vx=0;
+ return {x,vx};
+}
+
 function updatePlayerControl(state,dt,p){
  if(!isAuroraRuntimeState(state)){p=dt;dt=state;state=currentAuroraRuntimeState();}
  const S=state;
@@ -1447,17 +1468,9 @@ function updatePlayerControl(state,dt,p){
    const leftHeld=keyHeldMs(...leftCodes);
    const rightHeld=keyHeldMs(...rightCodes);
    const heldMs=manualAxis<0?leftHeld:manualAxis>0?rightHeld:0;
-   const precisionWindow=p.manualTapWindow*1000;
-   const reverseWindow=p.manualReverseWindow*1000;
-   const reversing=manualAxis&&Math.sign(p.vx)!==0&&Math.sign(p.vx)!==Math.sign(manualAxis);
-   const precisionMove=!!manualAxis&&(heldMs>0&&heldMs<=precisionWindow||reversing&&heldMs<=reverseWindow);
-   const targetSpeed=precisionMove?p.manualTapSpeed:p.s;
-   const targetVx=manualAxis*targetSpeed;
-   const blend=Math.min(1,(manualAxis?p.accel:p.decel)*dt);
-   p.vx+=(targetVx-p.vx)*blend;
-   if(!manualAxis&&Math.abs(p.vx)<8)p.vx=0;
-   p.x=cl(p.x+p.vx*dt,hw+2,PLAY_W-hw-2);
-   if((p.x<=hw+2&&p.vx<0)||(p.x>=PLAY_W-hw-2&&p.vx>0))p.vx=0;
+   const next=stepPlayerMovement(p,manualAxis,heldMs,dt,hw);
+   p.x=next.x;
+   p.vx=next.vx;
   }
  }
  if(!S.attract&&!harnessPersona&&keys.Space)shoot(S);

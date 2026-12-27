@@ -201,7 +201,47 @@ function freezeRunRecordingMeta(){
  if(!VIDEO_REC.active||!VIDEO_REC.rec)return;
  if(!VIDEO_REC.rec.replayStopMeta)VIDEO_REC.rec.replayStopMeta=currentReplayMeta();
 }
+function cancelRunRecordingAudioTail(){
+ const tail=VIDEO_REC.audioTail;
+ if(!tail)return;
+ VIDEO_REC.audioTail=null;
+ clearTimeout(tail.timer);
+ for(const [source,entry] of tail.sources)source.removeEventListener('ended',entry.ended);
+ tail.sources.clear();
+}
+function scheduleRunRecordingAudioTail(tail){
+ if(VIDEO_REC.audioTail!==tail)return;
+ clearTimeout(tail.timer);
+ const revision=tail.revision=(tail.revision||0)+1;
+ let deadline=tail.baseDeadline;
+ for(const entry of tail.sources.values())deadline=Math.max(deadline,entry.deadline);
+ deadline=Math.min(tail.maxDeadline,Math.max(deadline,tail.drainDeadline));
+ tail.timer=setTimeout(()=>{
+  if(VIDEO_REC.audioTail!==tail||tail.revision!==revision||VIDEO_REC.rec!==tail.rec||!VIDEO_REC.active)return;
+  if(String(VIDEO_REC.sessionId||'')!==tail.sessionId)return;
+  stopRunRecording();
+ },Math.max(0,deadline-performance.now()));
+}
+function retainRunRecordingForReferenceSource(source,owner,duration,delay=0){
+ const tail=VIDEO_REC.audioTail;
+ if(!tail||!VIDEO_REC.active||VIDEO_REC.rec!==owner||tail.rec!==owner)return;
+ if(source.__cue!=='highScoreFirst'&&source.__cue!=='highScoreOther')return;
+ if(source.loop||!Number.isFinite(duration)||duration<=0||delay!==0)return;
+ if(tail.sources.has(source))return;
+ const ended=()=>{
+  source.removeEventListener('ended',ended);
+  if(VIDEO_REC.audioTail!==tail)return;
+  tail.sources.delete(source);
+  tail.drainDeadline=performance.now()+150;
+  scheduleRunRecordingAudioTail(tail);
+ };
+ // The watchdog bounds missing ended callbacks; the absolute cap bounds all cues.
+ tail.sources.set(source,{ended,deadline:performance.now()+duration*1000+500});
+ source.addEventListener('ended',ended,{once:true});
+ scheduleRunRecordingAudioTail(tail);
+}
 function stopRunRecording(){
+ cancelRunRecordingAudioTail();
  if(!VIDEO_REC.active||!VIDEO_REC.rec){flushAfterRecordingStops();return;}
  freezeRunRecordingMeta();
  VIDEO_REC.active=0;
@@ -216,14 +256,22 @@ function stopRunRecording(){
 }
 function stopRunRecordingAfterAudioTail(delayMs=2200,sessionId=''){
  if(!VIDEO_REC.active||!VIDEO_REC.rec){flushAfterRecordingStops();return;}
- freezeRunRecordingMeta();
  const targetSession=String(sessionId||VIDEO_REC.sessionId||'');
+ if(targetSession!==String(VIDEO_REC.sessionId||''))return;
+ freezeRunRecordingMeta();
  const delay=Math.max(0,Number.isFinite(+delayMs)?+delayMs:2200);
- setTimeout(()=>{
-  if(!VIDEO_REC.active||!VIDEO_REC.rec)return;
-  if(targetSession&&String(VIDEO_REC.sessionId||'')!==targetSession)return;
-  stopRunRecording();
- },delay);
+ const now=performance.now();
+ if(VIDEO_REC.audioTail?.rec===VIDEO_REC.rec){
+  const tail=VIDEO_REC.audioTail;
+  tail.baseDeadline=Math.min(tail.baseDeadline,now+delay);
+  scheduleRunRecordingAudioTail(tail);
+  return;
+ }
+ cancelRunRecordingAudioTail();
+ const tail={rec:VIDEO_REC.rec,sessionId:targetSession,baseDeadline:now+delay,
+  maxDeadline:now+15000,drainDeadline:0,sources:new Map(),timer:null};
+ VIDEO_REC.audioTail=tail;
+ scheduleRunRecordingAudioTail(tail);
 }
 if(typeof window!=='undefined')window.stopRunRecordingAfterAudioTail=stopRunRecordingAfterAudioTail;
 function startRunRecording(){

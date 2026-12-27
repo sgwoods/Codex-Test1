@@ -27,11 +27,78 @@ before navigation. Offline account-field enabling is explicitly a DOM fixture,
 not authentication evidence. Inaccessible controls are failed coverage, not passes.
 It writes screenshots and a hash-bound receipt without rebuilding the input.
 
+`node tools/harness/check-narrow-controls.js FROZEN_BUNDLE NEW_OUTPUT BASELINE_SUMMARY`
+checks eight portrait/landscape/desktop sizes, unchanged board geometry, control
+bounds/hit testing/Tab order, Pilot keyboard activation/close, return to movement
+and fire, Help/Settings panel bounds, and mouse-clicked mute/pause/replay rail
+buttons not keeping focus from gameplay Space, game-over Enter or replay Space. The baseline receipt comes from the
+unmodified build; it is a geometry oracle, not an accessibility pass. Physical
+touch, screen readers and real-device safe areas remain separate checks. The
+shortest portrait cases are390/620/621x500; arbitrary smaller screens are not
+qualified by this matrix.
+
 `node tools/harness/check-reference-audio-lifecycle.js INSTRUMENTED_BUNDLE NEW_OUTPUT`
 checks real decoded buffer identity and delayed ending cancellation on restart.
 It requires a private fixture exposing `window.__qualityAudio`, never a public
 runtime export. Unit regressions run without private audio files in `test:sim`.
 Browser audio-node assertions do not establish speaker output or full-phrase fidelity.
+
+`node tools/harness/measure-player-movement-contract.js NEW_OUTPUT_PARENT`
+executes the frozen Expert policy, proposed inertial movement and actual colliders
+for six mirrored/timestep counterexamples. A completed diagnostic is not a
+qualified bot migration. `player-movement.test.js` separately checks the extracted
+human calculation against the frozen3439042e oracle and real ownership adapter.
+
+`node tools/harness/check-small-board-hud.js BUNDLE NEW_OUTPUT [BASELINE_SUMMARY]`
+checks104 display fixtures and four return-to-Aurora paths across four viewports,
+cabinet/simulated-fullscreen, six/seven-digit scores and applicable player modes.
+Score/auth/lane values are injected display fixtures. Opening sprite bounds cover
+one second, excluding glow, not later dives or physical-device safe areas.
+
+`node tools/harness/check-recording-audio-tail.js BUNDLE NEW_OUTPUT [matrix|smoke] [candidate|baseline]`
+checks bounded name-entry retention with actual decoded audio, source end and
+native recording. The20-case matrix includes warm/cold decode, Enter, unattended,
+restart, exit and Rival handoff. Baseline mode retains expected pre-fix behavior;
+empty recordings fail. Controlled collision/rank fixtures are not natural careers,
+speaker-output or full-phrase acceptance. Recording-tail and focused Watch keyboard
+regressions are included in `test:sim` without private audio assets.
+
+`node tools/harness/check-guardians-lifecycle-offline.js BUNDLE NEW_OUTPUT`
+checks pointer/Tab/Enter/Space Watch activation, repeat/release equivalence,
+controlled stage/mission completion, loss/respawn, terminal restart, game-owned
+results and four return-layout fixtures. It blocks external traffic and audits
+post-boot score writes. Forced transitions are not natural careers; Guardians
+Rival, audio fidelity, physical devices and full-state replay are out of scope.
+
+`node --test tools/testing/session-replay-config.test.js` exercises the actual
+session parser and CLI overrides against a sanitized real Guardians export.
+Explicit game/persona/Watch fields must survive; conflicts and unsupported Rival
+ownership fail clearly. Unidentified legacy sessions default to Aurora. These
+checks run in `test:sim`; they do not establish full-state or recorded-video replay.
+
+`node tools/harness/check-guardians-semantic-prefix.js BUNDLE SESSION_JSON RECORD_EXPORT_JSON NEW_OUTPUT`
+replays a real four-second Guardians Watch export using the production harness
+parser. It compares16 quarter-second score/lives/stage checkpoints, game/mode
+ownership and score-store isolation. The original record-export receipt is
+required; matching these fields does not prove all state or full-career replay.
+
+`node tools/harness/check-guardians-replay-offline.js BUNDLE NEW_OUTPUT [baseline|redraw-diagnostic]`
+records a bounded native WebM in a disposable offline browser, audits the audio
+clock, and then checks stored-video metadata, playback and return to controls.
+Capture failure leaves dependent checks unqualified. Wrong metadata is a negative
+fixture demonstrating trusted labels, not video-content verification. Run this
+serially when diagnosing recorder health; do not substitute synthetic video.
+The optional diagnostic supplies30Hz public-hook redraws without modifying the
+audio graph; it is explicitly instrumented, not unmodified runtime acceptance.
+
+`node tools/harness/measure-ending-audio.js BUNDLE NEW_OUTPUT [matrix|enter-tail]`
+copies an existing private harness build and inserts a retained lexical fixture.
+It measures real final-loss handlers, WebAudio start/end/stop, bus PCM and native
+recording in offline disposable contexts. Controlled collisions and mocked score
+rank are not natural-career or authentication evidence. The offline Python
+`analyze-ending-audio.py RUN NEW_OUTPUT` requires NumPy, Pillow and ffmpeg; its
+signal tests run separately from the Node suite. The archived method/asset hashes
+and callback limitations must accompany any result. No runtime retuning is done.
 
 `node tools/harness/check-natural-persona-lifecycle.js --repo REPO --bundle CLEAN_BUILD1257 --policy FROZEN_POLICY --out NEW_OUTPUT`
 qualifies the private Expert experiment from natural Stage1 starts in Watch and

@@ -43,6 +43,16 @@ Start with one lead and at most two specialists. Use subagents for bounded
 independent tasks when available. Use separate worktrees for concurrent writers.
 One shared checkout must not have multiple active editing owners.
 
+## Recovery and introspection
+
+Run `node tools/dev/portability.js startup` at cycle start. Investigate warnings
+without deleting state. Keep long-lived worktrees in a durable development
+directory outside temporary storage. Commit each independently tested change.
+Use [the transfer guide](PORTABILITY.md) for independent restores.
+Every third cycle or monthly, whichever comes first, review peer projects and
+new agent strategies using [the architecture review](ARCHITECTURE_REVIEW.md).
+Record the source revision, decision, benchmark and follow-up in ACTIVE_WORK.md.
+
 ## Cycle
 
 1. Read `ACTIVE_WORK.md`, check source status, and verify relevant evidence.

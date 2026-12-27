@@ -4,7 +4,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { DIST_DEV } = require('../build/paths');
 const { SYSTEM_CHROME, launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = DIST_DEV;
@@ -32,10 +32,7 @@ function serve(root = APP_ROOT){
       res.end(data);
     });
   });
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 function sleep(ms){
@@ -105,7 +102,7 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
     throw new Error(`Built app not found at ${appRoot}. Run "npm run build" first.`);
   }
   const { server, port } = await startServer(appRoot);
-  let browser, context;
+  let browser, context, primaryError;
   try{
     browser = await launch(cfg);
     context = await browser.newContext({
@@ -142,6 +139,7 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
     if(cfg.extendFirst !== undefined) testCfg.extendFirst = Math.max(0, cfg.extendFirst || 0);
     if(cfg.extendRecurring !== undefined) testCfg.extendRecurring = Math.max(0, cfg.extendRecurring || 0);
     await page.addInitScript(local => {
+      if(window !== window.top)return;
       localStorage.setItem('auroraGalacticaAutoVideo', '0');
       localStorage.setItem('auroraGalacticaTestCfg', JSON.stringify(local.testCfg));
       localStorage.setItem('auroraGalacticaHarnessSeed', String(local.seed >>> 0));
@@ -169,18 +167,8 @@ async function withHarnessPage(cfg, fn, { launch = launchHarnessBrowser, startSe
       }, testCfg.extendFirst !== undefined ? { extendFirst: testCfg.extendFirst } : {}, testCfg.extendRecurring !== undefined ? { extendRecurring: testCfg.extendRecurring } : {}));
     }
     return await fn({ page, context, browser, port, root: appRoot });
-  } finally {
-    try {
-      await context?.close();
-    } finally {
-      try {
-        await browser?.close();
-      } finally {
-        server.closeAllConnections();
-        await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
-      }
-    }
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError, context); }
 }
 
 async function waitForHarness(page, predicate, timeoutMs = 4000, intervalMs = 50){

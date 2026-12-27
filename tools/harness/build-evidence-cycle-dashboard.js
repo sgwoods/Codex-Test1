@@ -310,9 +310,9 @@ function buildDashboardModel(){
     status: 'cross-game-evidence-cycle-v1',
     purpose: 'Give Aurora level expansion, Galaxy Guardians preview work, and future Platinum game ingestion one inspectable evidence surface.',
     local_inspection: {
-      serve_from_repo_root: 'python3 -m http.server 8000 --bind 127.0.0.1',
-      dashboard_url: 'http://localhost:8000/dist/dev/evidence-dashboard.html',
-      game_url: 'http://localhost:8000/dist/dev/index.html'
+      serve_dist_dev: 'npm run local:restart',
+      dashboard_path: '/evidence-dashboard.html',
+      game_path: '/'
     },
     aurora_level_expansion: {
       plan_path: repoPath(AURORA_PLAN_PATH),
@@ -534,7 +534,7 @@ function renderDashboardHtml(model){
           <p class="command">npm run build
 npm run harness:build:evidence-cycle-dashboard
 npm run harness:check:evidence-cycle-dashboard
-python3 -m http.server 8000 --bind 127.0.0.1</p>
+npm run local:restart</p>
         </article>
       </div>
     </section>
@@ -562,11 +562,11 @@ function renderReadme(model){
     + `npm run build\n`
     + `npm run harness:build:evidence-cycle-dashboard\n`
     + `npm run harness:check:evidence-cycle-dashboard\n`
-    + `python3 -m http.server 8000 --bind 127.0.0.1\n`
+    + `npm run local:restart\n`
     + `\`\`\`\n\n`
-    + `Open:\n\n`
-    + `- ${model.local_inspection.dashboard_url}\n`
-    + `- ${model.local_inspection.game_url}\n\n`
+    + `Open these paths under the \`aurora running at\` URL it prints (default http://127.0.0.1:8785/):\n\n`
+    + `- ${model.local_inspection.dashboard_path}\n`
+    + `- ${model.local_inspection.game_path}\n\n`
     + `## Current Counts\n\n`
     + `- Aurora planned windows: ${model.aurora_level_expansion.window_count}\n`
     + `- Aurora waveform windows: ${model.aurora_level_expansion.waveform_window_count}\n`

@@ -4,14 +4,14 @@ const http = require('http');
 const path = require('path');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { LOCAL_BIND_HOST, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const APP_ROOT = DIST_DEV;
 
 function fail(message, payload){
   console.error(message);
   if(payload) console.error(JSON.stringify(payload, null, 2));
-  process.exit(1);
+  throw new Error(message);
 }
 
 function mime(file){
@@ -36,9 +36,7 @@ function serve(root = APP_ROOT){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root});
 }
 
 async function open(page, port){
@@ -76,15 +74,15 @@ async function moveWithKey(page, key){
   };
 }
 
-async function main(){
-  if(!fs.existsSync(path.join(APP_ROOT, 'index.html'))){
+async function main({root = APP_ROOT, startServer = serve, launch = launchHarnessBrowser} = {}){
+  if(!fs.existsSync(path.join(root, 'index.html'))){
     throw new Error(`Built dev app not found at ${APP_ROOT}. Run "npm run build" first.`);
   }
 
-  const { server, port } = await serve(APP_ROOT);
-  const browser = await launchHarnessBrowser();
-
+  const { server, port } = await startServer(root);
+  let browser, primaryError;
   try{
+    browser = await launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1600 } });
     const page = await context.newPage();
     await open(page, port);
@@ -152,10 +150,9 @@ async function main(){
     }, null, 2));
 
     await context.close();
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
-main().catch(err => fail(err && err.stack || String(err)));
+module.exports = {main};
+if(require.main === module) main().catch(err => { console.error(err); process.exitCode = 1; });

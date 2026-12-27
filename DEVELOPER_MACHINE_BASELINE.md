@@ -154,18 +154,13 @@ The machine should be able to run:
 
 ```bash
 npm run build
-npm run local:resume
+npm run local:restart
 ```
 
-Then confirm:
-
-- game: `http://localhost:8000/`
-- local beta: `http://localhost:8001/` when serving the accepted beta package
-- viewer: `http://localhost:4311/`
-
-Use localhost for browser links, including online-media review. Keep servers
-bound to 127.0.0.1; this is separate from the browser hostname. Changing browser
-origin does not migrate saved preferences or sign-in state automatically.
+Then confirm the game at the URL it prints (`http://127.0.0.1:8785/` preferred)
+and `npm run local:status`. Port, host and viewer-mode rules are owned by the
+Shared Localhost Agreement in [README.md](README.md). Changing browser origin
+does not migrate saved preferences or sign-in state automatically.
 
 Stop cleanly with:
 

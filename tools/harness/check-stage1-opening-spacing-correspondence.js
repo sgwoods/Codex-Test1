@@ -185,10 +185,8 @@ async function main(){
   const baselineRoot = path.resolve(ROOT, argValue('--baseline-root', profile.candidateRoots.baseline));
   const currentRoot = path.resolve(ROOT, argValue('--current-root', profile.candidateRoots.current));
   const cfg = profile.capture;
-  const [baseline, current] = await Promise.all([
-    capture(baselineRoot, cfg),
-    capture(currentRoot, cfg)
-  ]);
+  const baseline = await capture(baselineRoot, cfg);
+  const current = await capture(currentRoot, cfg);
 
   if(!baseline.layout || !current.layout){
     fail('missing formation layout in opening spacing correspondence run', { baseline: !!baseline.layout, current: !!current.layout });

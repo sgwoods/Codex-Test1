@@ -270,7 +270,12 @@ echo
 echo "Running Aurora bootstrap inside:"
 echo "  $TARGET_DIR"
 echo
-npm run machine:bootstrap
+if ! npm run machine:bootstrap; then
+  echo "Bootstrap reported incomplete readiness. Start the agreed local server explicitly:"
+  echo "  npm run local:restart"
+  echo "Then rerun npm run machine:status. No legacy server should be reclaimed."
+  exit 1
+fi
 
 echo
 echo "Aurora machine setup complete."
@@ -278,8 +283,9 @@ echo "Local repo:"
 echo "  $TARGET_DIR"
 echo
 echo "Local development URLs:"
-echo "  Game:   http://localhost:8000/"
-echo "  Viewer: http://localhost:4311/"
+echo "  Game:   use the URL printed by npm run local:restart (127.0.0.1:8785 preferred)"
+echo "  Status: npm run local:status"
+echo "  Viewer/lab/demo commands select a mode on the same shared server."
 echo
 echo "For future sessions, the one-step refresh command is:"
 echo "  cd \"$TARGET_DIR\""

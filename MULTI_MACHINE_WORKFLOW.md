@@ -83,7 +83,7 @@ The repo bootstrap itself:
 - pulls `origin/main` if the repo is on a clean `main`
 - runs `npm install`
 - runs `npm run build`
-- runs `npm run local:resume`
+- reports `npm run local:restart` as the explicit next step (it does not start servers)
 - writes the local-only `.machine-profile.json`
 - reports live lane state, release authority, and next commands
 

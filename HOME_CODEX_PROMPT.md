@@ -33,7 +33,7 @@ Important rules:
 - Use the generated local dev output in dist/dev for local play.
 - Follow the documented machine workflow: prefer npm run machine:bootstrap or npm run machine:doctor before starting work.
 - Use the documented beta and production publish flow when publishing.
-- Prefer npm run local:resume to bring the machine back into a ready local development state with both the game and the log viewer available.
+- Use npm run local:restart to start the local game server; the log viewer is a separate mode of the same server (npm run log-viewer), not a second listener.
 - If any docs disagree, call that out clearly and propose the smallest fix.
 
 Assume the preferred local repo path is the folder I used with the Aurora setup installer.

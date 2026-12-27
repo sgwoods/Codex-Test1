@@ -61,6 +61,7 @@ const els = {
 };
 
 async function getJson(url, options){
+  if(options?.method === 'POST') options = {...options, headers:{...options.headers, 'x-aurora-action':'1'}};
   const res = await fetch(url, options);
   if(!res.ok) throw new Error((await res.json().catch(()=>({ error: res.statusText }))).error || res.statusText);
   return res.json();

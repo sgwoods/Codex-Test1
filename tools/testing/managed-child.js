@@ -58,6 +58,8 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
       const groups = new Set(child.pid ? [child.pid] : []);
       const termIds = new Set(), termGroups = new Set();
       const failures = new Set();
+      const pendingSignals = new Map();
+      let signalFailureSequence = 0;
       const started = performance.now(), killAt = started + 500, deadline = started + 1500;
       function fail(message) {
         cleanup.status = 'incomplete';
@@ -65,7 +67,18 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
         error = new Error([diagnostic, ...failures].join('; '));
       }
       cleanupFailure = fail;
-      function discover(rows) {
+      function signalFailure(target, name, failure) {
+        const message = `cleanup failed: ${name} target ${target}: ${failure.message}`;
+        if (failure.code !== 'EPERM') { fail(message); return; }
+        // A group can disappear while signalling its members (macOS can return
+        // EPERM). Only a later successful snapshot can establish termination.
+        const entry = { target, signal: name, message, sequence: ++signalFailureSequence, resolvedBySnapshot: false };
+        (cleanup.signalErrors ||= []).push(entry);
+        const pending = pendingSignals.get(target) || [];
+        pending.push(entry);
+        pendingSignals.set(target, pending);
+      }
+      function discover(rows, inspectedSequence) {
         const ownGroup = rows.find(row => row.pid === process.pid)?.group;
         if (!ownGroup) throw new Error('Supervisor process group not found');
         let changed;
@@ -80,21 +93,31 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
             }
           }
         } while (changed);
-        return rows.filter(row => ids.has(row.pid) && !row.state.startsWith('Z'));
+        const live = rows.filter(row => !row.state.startsWith('Z'));
+        for (const [target, entries] of pendingSignals) {
+          if (!live.some(row => target < 0 ? row.group === -target : row.pid === target)) {
+            for (const entry of entries) if (entry.sequence <= inspectedSequence) entry.resolvedBySnapshot = true;
+            const unresolved = entries.filter(entry => !entry.resolvedBySnapshot);
+            if (unresolved.length) pendingSignals.set(target, unresolved);
+            else pendingSignals.delete(target);
+          }
+        }
+        return live.filter(row => ids.has(row.pid));
       }
       function send(name) {
         for (const group of groups) {
           if (name === 'SIGTERM' && termGroups.has(group)) continue;
-          try { (backend.signal || signal)(-group, name); } catch (failure) { fail(`cleanup failed: ${failure.message}`); }
+          try { (backend.signal || signal)(-group, name); } catch (failure) { signalFailure(-group, name, failure); }
           termGroups.add(group);
         }
         for (const pid of [...ids].reverse()) {
           if (name === 'SIGTERM' && termIds.has(pid)) continue;
-          try { (backend.signal || signal)(pid, name); } catch (failure) { fail(`cleanup failed: ${failure.message}`); }
+          try { (backend.signal || signal)(pid, name); } catch (failure) { signalFailure(pid, name, failure); }
           termIds.add(pid);
         }
       }
       async function inspect() {
+        const inspectedSequence = signalFailureSequence;
         const budget = Math.max(1, Math.min(200, Math.floor(deadline - performance.now())));
         let inspectionTimer;
         try {
@@ -104,7 +127,7 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
               inspectionTimer = setTimeout(() => reject(new Error('inspection deadline exceeded')), budget);
             }),
           ]);
-          return discover(rows);
+          return discover(rows, inspectedSequence);
         }
         catch (failure) { fail(`process-tree inspection failed: ${failure.message}`); return null; }
         finally { clearTimeout(inspectionTimer); }
@@ -116,7 +139,7 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
         while (performance.now() < deadline) {
           if (performance.now() >= killAt) send('SIGKILL');
           const alive = await inspect();
-          if (alive && !alive.length) {
+          if (alive && !alive.length && !pendingSignals.size) {
             if (!failures.size) cleanup.status = 'verified';
             return;
           }
@@ -130,6 +153,7 @@ function managedNode(args, options, readProcesses = processTableAsync, backend =
         send('SIGKILL');
       }).finally(async () => {
         clearTimeout(killTimer);
+        for (const entries of pendingSignals.values()) for (const entry of entries) fail(entry.message);
         while (!closed && performance.now() < deadline) {
           await new Promise(done => setTimeout(done, Math.max(1, Math.min(20, deadline - performance.now()))));
         }

@@ -45,9 +45,11 @@ async function main(){
           assert(!(await page.evaluate(() => window.__galagaHarness__.inputState())).started, 'Typing launched game');
           // Leave the editable field without activating any authentication command.
           await page.locator('#accountPanelClose').focus();
+          await page.keyboard.press('Enter');
+          await page.locator('#accountPanel').waitFor({state:'hidden'});
+          await page.locator('#c').focus();
         }
         await page.keyboard.press('Enter');
-        if(mode === 'account-focus') await page.keyboard.press('Enter');
         await page.waitForFunction(() => { const s=window.__galagaHarness__.inputState(); return s.started && s.spawn <= 0; });
         if(mode === 'settings'){
           await page.keyboard.press('KeyT');

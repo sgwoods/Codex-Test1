@@ -1,9 +1,49 @@
 # Persona Score History And Process Review
 
-Updated November 1, 2026. Includes retained policies and unshipped experiments.
+Updated November 2, 2026. Includes retained policies and unshipped experiments.
 No release was published by this cycle. All scores below are measured, not estimated.
 
-## Current Result
+## Current Inertia Experiments
+
+The November1-2 cycle starts with two100-career private experiments on baseline
+`0b37614f`: A2 actuator alignment and A3 Expert observed-motion prediction.
+Neither is enabled or released. All five aggregate gates fail in each experiment.
+A3 Expert medians rise to294,590 matched and272,195 reserved, with10/10 reaching
+75k in each, but both panels introduce early deaths. Other tiers regress under
+the new actuator. Better medians do not override safety or lower-tail failures.
+
+![Private inertia experiments, rejected](aurora-inertia-comparison.png)
+
+The history now contains47 panels/1010 observations. A11a-d through A15a-d append
+500 observations; all prior27 panels/510 observations remain exactly unchanged.
+These history IDs are distinct from the local experiment names A2 and A3.
+Raw exports bind each row to its source bundle, scenario, runner and session,
+then recompute outcomes and the unchanged gates before publication as evidence.
+The later A6 common predictor raises all four matched medians, but Beginner and
+Intermediate fail the unchanged gates. Expert's two panels and Professional pass
+their aggregate gates; one Professional capture-terminal regression remains.
+A7 adds an Expert unrescued-capture budget: matched median267,400 with10/10
+alive at budget; reserved median259,365 with7/10 alive. Both Expert aggregate
+gates pass, but lower-tier failures persist and the whole candidate is rejected.
+Three reserved careers still terminate; anticipation of beam onset remains open.
+All100 rows are complete, not selected successful runs. See the
+[cycle report](../../../PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md).
+
+![Common predictor, not qualified](aurora-shared-prediction-comparison.png)
+
+![Capture budget, whole candidate still rejected](aurora-capture-budget-comparison.png)
+
+A8 anticipates the visible capture approach. Expert matched/reserved medians
+are169,655/186,075, with9/10 and10/10 alive at900s. Professional median241,545
+has10/10 alive, all reaching150k and five reaching200k. No Expert/Professional
+terminal captures remain, but Professional destructions10>8 fail its frozen gate;
+lower-tier failures persist. Expert matched survival and both medians regress
+versus A7. This is a rejected tradeoff, not a replacement runtime. All100 rows,
+including failures, are included; conditional beam models are not full careers.
+
+![Visible approach, whole candidate rejected](aurora-capture-approach-comparison.png)
+
+## Retained Policy Result
 
 The Expert body-veto experiment passes matched and reserved historical,
 build1256 / `16baa705`, and build1257 / `cb70121e` snapshot nonregression gates.
@@ -24,7 +64,8 @@ This is not a hosted release, human-actuator equivalence or a general ladder pas
 
 ![Expert candidate, matched and reserved panels](aurora-expert-veto-comparison.png)
 
-The history contains27 panels and510 observations. A10a/A10b test all four
+Before the inertia experiments, the history contained27 panels and510 observations.
+A10a/A10b test all four
 personas on matched build1257 / `cb70121e` snapshot arms; A10c/A10d add reserved Expert arms.
 All prior410 observations, including A9 build1256 panels, remain unchanged.
 Natural lifecycle repeats are excluded. The30 other-persona pairs preserve
@@ -158,7 +199,7 @@ below explain the earlier failed trials and remain useful process lessons.
 rebuilds history.json, and renders the SVG charts without private sessions or network.
 The [Nov1 exporter](../persona-calibration-nov01/EXPORT.md) first verifies the
 completed100-run private panel and writes allowlisted public data. The append
-guard requires27 panels/510 observations and an exact hash of all23 prior panels.
+guard requires47 panels/1010 observations and an exact hash of all27 prior panels.
 PNG files are presentation copies; SVGs are the canonical documentation graphics.
 To regenerate PNGs use a local Sharp installation, for each game:
 `sharp(inputSvg).png().toFile(outputPng)`. The current PNGs were visually checked.
@@ -175,7 +216,7 @@ For every accepted persona-policy version and release candidate:
 - Preserve raw evidence provenance. Rebuild this graphic and inspect it in the
   same work packet; link it from ACTIVE_WORK.md and the release assessment.
 
-history.json contains510 observations across27 panels and hashes of its input
+history.json contains1010 observations across47 panels and hashes of its input
 files. hazard-outcomes.json restores older terminal status from preserved raw packets,
 checked against their recorded SHA256 and seed/score identity. Historical gaps
 are disclosed; this backfill is not a claim of full coverage for every old build.

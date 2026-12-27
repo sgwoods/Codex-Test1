@@ -5,11 +5,11 @@ const path = require('path');
 const { withHarnessPage } = require('./browser-check-util');
 const { ROOT } = require('./browser-check-util');
 const { launchHarnessBrowser } = require('./browser-launch');
-const { LOCAL_BIND_HOST, localOrigin, localUrl } = require('../dev/local-host-config');
+const { listenHarness, closeHarness, localOrigin, localUrl } = require('../dev/harness-server');
 
 function fail(message, details = {}){
   console.error(JSON.stringify({ ok: false, message, details }, null, 2));
-  process.exit(1);
+  throw new Error(message);
 }
 
 function checkGeneratedDashboardPage(){
@@ -31,8 +31,8 @@ function checkGeneratedDashboardPage(){
     'Selected Game',
     'data-tab="cost"',
     'Cost / Value',
-    `href="${localUrl(8000, '/', { browser: true })}"`,
-    `href="${localUrl(8000, '/release-dashboard.html', { browser: true })}"`,
+    `href="${localUrl(8785, '/', { browser: true })}"`,
+    'href="https://sgwoods.github.io/Aurora-Galactica/release-dashboard.html"',
     'href="/RELEASE_CONFORMANCE_DASHBOARD.md"',
     'class="metricDetails"',
     'Grounding best case',
@@ -102,15 +102,14 @@ function serveLocalDev(){
       res.end(data);
     });
   });
-  return new Promise(resolve => {
-    server.listen(0, LOCAL_BIND_HOST, () => resolve({ server, port: server.address().port }));
-  });
+  return listenHarness(server, {root, index:'conformance-dashboard.html'});
 }
 
 async function checkDashboardViewportFit(){
   const { server, port } = await serveLocalDev();
-  const browser = await launchHarnessBrowser({});
+  let browser, primaryError;
   try{
+    browser = await launchHarnessBrowser({});
     for(const viewport of [{ width: 1280, height: 820 }, { width: 1024, height: 760 }, { width: 390, height: 820 }]){
       const context = await browser.newContext({ viewport });
       const page = await context.newPage();
@@ -168,10 +167,8 @@ async function checkDashboardViewportFit(){
       }
       await context.close();
     }
-  } finally {
-    await browser.close();
-    server.close();
-  }
+  } catch(error){ primaryError = error; throw error; }
+  finally { await closeHarness(browser, server, primaryError); }
 }
 
 (async () => {
