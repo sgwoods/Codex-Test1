@@ -14,13 +14,22 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- PR266 merged at f4f64ac7. This offline research branch uses that baseline.
-  The recovery pilot has separate review and delivery. No runtime changes.
+- Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
+  [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
+  PR267 (d42e2cb4). See [portability](PORTABILITY.md).
 - Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md) predicts
   first-tick endpoints correctly across 3,528 cases. Six lethal fixtures remain.
 - Step 5 G4.2 [replay characterization](tools/replay-probe/README.md) detects
   three deliberate errors. First historical mismatch sampled at 1.512 seconds.
 - See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
+- Step 6 (G5.3) Guardians qualification remains pending. Retain this numbering.
+
+- G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
+  BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
+  test independent questions before changing retrieval defaults.
+
+- [Offline worker pilot](tools/pilot-efficiency/README.md) measured 1.73x
+  for 96 tests with equivalent outcomes. Keep socket jobs sequential.
   Experimental bot motion remains excluded. No hosted release authorized.
 - [Current report](PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md) records this cycle.
   [Prior report](PLAYER_CONTRACTS_2026-11-01.md) retains extraction evidence.
@@ -110,7 +119,11 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
+<<<<<<< HEAD
 1. Test earlier braking with moving hazards and same-build replay checkpoints.
+=======
+1. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
+>>>>>>> origin/main
 2. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
 3. G2: append final observations, regenerate/read charts and reconcile this packet.
