@@ -1,4 +1,54 @@
-# G4.2 | Aurora offline divergence probe
+# G4.2 | Offline divergence probes
+
+## Same-build Guardians ticks
+
+Baseline 8a0df621619baa95c93051833705734f90b22fcd, Node v26.15.1, from root:
+
+    node --test tools/replay-probe/ticks.test.js
+    node tools/replay-probe/ticks.test.js --report
+
+The test compares two independent captures and checks ticks-evidence.json.
+The report command only prints measurements. The full tape is regenerated
+in memory; the receipt retains its SHA-256, source and probe hashes, final
+counters and first differences. This is separate from the historical Aurora
+experiment below, not a fix for its mismatches.
+
+Capture loads the complete Guardians pack, adapter and runtime in a Node VM.
+Seed 1979, Advanced Watch, stage 1. Call updateGalaxyGuardiansDevPreview
+720 times at 1/60 s. Observe actual dt, resolved input and personaMemory at
+stepGalaxyGuardiansRuntime entry, then all enumerable simulation data and
+RNG draw count on return. The RNG function itself is replaced on restore
+by the runtime generator advanced from rngSeed by that count.
+
+Fresh VMs consume the JSON tape from launch and after tick 360. Recorded
+mode supplies pre-step persona memory because the adapter mutates it before
+stepping. Regenerated mode instead runs the persona function, verifies its
+decision against the tape, then steps with that verified input. Neither mode
+injects expected post-step state during playback. Both matched every tested
+tick through player loss and wave reset: 270 points, 2 lives, 8 shots, 7 hits,
+37 events and 20 RNG draws. Null means no difference.
+
+First unequal post-step field (one-based tick, object traversal order):
+
+| Independent change | Tick | Field |
+| --- | ---: | --- |
+| Omit persona memory writes | 1 | state.personaMemory |
+| Suppress first fire | 9 | state.stats.shots |
+| Double tick 100 duration | 100 | state.t |
+| Restore without first 8 RNG draws | 361 | draws |
+| Same RNG fault, compare world only | 387 | state.nextDiveAt |
+
+The checkpoint itself is not compared; tick 361 is the first resumed step.
+Ignoring the RNG cursor hides the error until a dive is scheduled at 8.5482
+instead of 8.1716 seconds. This supports retaining the cursor explicitly.
+
+Scope: fixed-step offline adapter capture, not a browser session export.
+Release metadata uses defaults; shell sync, event mirroring and audio are
+disabled. No rendering, wall-clock scheduling, manual controls, pause,
+stage transition or cross-build equivalence tested. Next test variable
+frame durations and a natural stage boundary with shell state included.
+
+## Historical Aurora slice
 
 From checkout root, Node v26.15.1, no dependencies or writes:
 
