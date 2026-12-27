@@ -1,0 +1,62 @@
+{
+  "sources": {
+    "13-galaxy-guardians-game-pack.js": "8c5f1d3c36daf94723da8f08bdb04423cbb1122824da853de2938fdbbffad3e7",
+    "13-galaxy-guardians-gameplay-adapter.js": "9136f68eb98dc5b26c5cf543627f016a23463cfd28f0f01b27f48f1e75e82275",
+    "13-galaxy-guardians-runtime.js": "e98e9e5db3b11cefc80aeead23eb1ec6a34eb29fddbd4078ccf67017c35e3376"
+  },
+  "method": "19c40fe20dab4e28491481143e2be3bcc6c095b9ee2899b3f536046f07364693",
+  "tapeSha256": "f0b03de0d7a8f9e14d9dfc0c04a69b6c19dfb2fcbe529004e2d26796c29db5bd",
+  "ticks": 720,
+  "from": 360,
+  "midDraws": 8,
+  "final": {
+    "draws": 20,
+    "score": 270,
+    "lives": 2,
+    "events": 37,
+    "shots": 8,
+    "hits": 7
+  },
+  "firstDifference": {
+    "recorded": null,
+    "regenerated": null,
+    "resumed": null,
+    "resumedRegenerated": null,
+    "lostMemory": {
+      "tick": 1,
+      "field": "state.personaMemory",
+      "expected": {
+        "persona": "advanced",
+        "stage": 1,
+        "stageStartT": 0,
+        "nextShotAt": 0,
+        "lastTargetId": ""
+      },
+      "actual": null
+    },
+    "droppedFire": {
+      "tick": 9,
+      "field": "state.stats.shots",
+      "expected": 1,
+      "actual": 0
+    },
+    "changedDt": {
+      "tick": 100,
+      "field": "state.t",
+      "expected": 1.6666666666666656,
+      "actual": 1.6833333333333325
+    },
+    "resetRng": {
+      "tick": 361,
+      "field": "draws",
+      "expected": 8,
+      "actual": 0
+    },
+    "resetRngWorldOnly": {
+      "tick": 387,
+      "field": "state.nextDiveAt",
+      "expected": 8.171551047866215,
+      "actual": 8.548175443229248
+    }
+  }
+}
