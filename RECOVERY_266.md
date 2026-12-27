@@ -18,6 +18,7 @@ partial output. Discard that output before retrying.
     tar -xf restored/snapshot.tar -C restored
     git clone restored/main266.bundle aurora
     git -C aurora rev-parse HEAD
+    git -C aurora switch -c codex/restored-266
     mkdir -p aurora/private-artifacts/portability
     cp restored/quality26.json restored/cleanup26.json aurora/private-artifacts/portability/
     cd aurora

@@ -14,6 +14,10 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
+- Recovery sequence step 1 merged PR266. Step 2 (G6.3) uses [restore instructions](RECOVERY_266.md).
+  Step 3 (G1.3/G2.3) measured worker throughput and local retrieval. Next is
+  step 4 (G3.4), then step 5 (G4.2) and step 6 (G5.3). Retain this numbering.
+
 - G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
   BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
   test independent questions before changing retrieval defaults.
