@@ -14,9 +14,18 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- A-D approved. Lead integrates recovered controls bebf79ec, localhost ae37109e,
-  cleanup b1b7fd50 and preserved quality patch on codex/aurora-recovery-integration.
-  Prior pipelines stopped on daemon shutdown. Independent validation is pending.
+- Recovery sequence step 1 merged PR266. Step 2 (G6.3) uses [restore instructions](RECOVERY_266.md).
+  Step 3 (G1.3/G2.3) measured worker throughput and local retrieval. Next is
+  step 4 (G3.4), then step 5 (G4.2) and step 6 (G5.3). Retain this numbering.
+
+- G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
+  BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
+  test independent questions before changing retrieval defaults.
+
+- PR266 merged at f4f64ac7 after both CI checks passed. The recovery pilot
+  continues on codex/recovery-pilot. See [portability](PORTABILITY.md).
+- [Offline worker pilot](tools/pilot-efficiency/README.md) measured 1.73x
+  for 96 tests with equivalent outcomes. Keep socket jobs sequential.
   Experimental bot motion remains excluded. No hosted release authorized.
 - [Current report](PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md) records this cycle.
   [Prior report](PLAYER_CONTRACTS_2026-11-01.md) retains extraction evidence.
@@ -106,7 +115,7 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-1. Review the recovery PR and verify Pause focus during actual gameplay.
+1. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
 2. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
 3. G2: append final observations, regenerate/read charts and reconcile this packet.

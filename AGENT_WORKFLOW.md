@@ -55,6 +55,11 @@ Record the source revision, decision, benchmark and follow-up in ACTIVE_WORK.md.
 
 ## Cycle
 
+At every stage checkpoint, commit scoped work and report the numbered phase,
+the G1-G6 plan table with the original goal names, measured evidence, current
+commit, remote availability, recovery gaps and next decision. Distinguish
+local commits from pushed work, merged changes and hosted releases.
+
 1. Read `ACTIVE_WORK.md`, check source status, and verify relevant evidence.
 2. Choose one bounded minor goal from the plan of record and record acceptance
    criteria, its major-goal contribution and intended player or engineering value.
