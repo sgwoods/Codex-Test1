@@ -14,6 +14,10 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
+- G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
+  BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
+  test independent questions before changing retrieval defaults.
+
 - A-D approved. Lead integrates recovered controls bebf79ec, localhost ae37109e,
   cleanup b1b7fd50 and preserved quality patch on codex/aurora-recovery-integration.
   Prior pipelines stopped on daemon shutdown. Independent validation is pending.
