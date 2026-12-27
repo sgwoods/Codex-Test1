@@ -113,3 +113,12 @@ clock offsets plus exact subsequent dt/edge ordering. Restore in a fresh full
 adapter and compare per-step against uninterrupted play across pause, restart
 and transitions. This isolated slice does not qualify full G4.2 or G4.3,
 Watch/Rival, movie playback, visual or audio fidelity.
+### Aurora input transport
+
+Run `node --test tools/replay-probe/aurora.test.js`. At 30, 60 and 120 Hz
+the isolated player simulation captured timestamped edges and state digests,
+replayed after JSON transport and resumed with a key held. Removing the
+first edge diverged on its consumption tick. Mismatched source maps were
+rejected. This is a same-source round trip, not historical fidelity or
+browser capture; it omits enemies, scheduling and stage transitions.
+

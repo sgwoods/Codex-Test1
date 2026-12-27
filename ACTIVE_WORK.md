@@ -17,10 +17,14 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 - Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
   [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
   PR267 (d42e2cb4). See [portability](PORTABILITY.md).
-- Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md) predicts
-  first-tick endpoints correctly across 3,528 cases. Six lethal fixtures remain.
+- Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md):
+  1,764 synthetic pairs, hits 352 to 86 but 28 new Professional hits.
+  Reject migration. Compare padded clearance against earlier reversal next.
 - Step 5 G4.2 [replay characterization](tools/replay-probe/README.md) detects
   three deliberate errors. First historical mismatch sampled at 1.512 seconds.
+  Guardians adapter matched 720 ticks including a tick-360 restore. Aurora
+  isolated input transport passed at 30/60/120 Hz; full world not tested.
+  Next capture variable-step world state through a stage transition.
 - See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
 - Step 6 (G5.3) Guardians qualification remains pending. Retain this numbering.
 
