@@ -14,9 +14,13 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- A-D approved. Lead integrates recovered controls bebf79ec, localhost ae37109e,
-  cleanup b1b7fd50 and preserved quality patch on codex/aurora-recovery-integration.
-  Prior pipelines stopped on daemon shutdown. Independent validation is pending.
+- PR266 merged at f4f64ac7. This offline research branch uses that baseline.
+  The recovery pilot has separate review and delivery. No runtime changes.
+- Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md) predicts
+  first-tick endpoints correctly across 3,528 cases. Six lethal fixtures remain.
+- Step 5 G4.2 [replay characterization](tools/replay-probe/README.md) detects
+  three deliberate errors. First historical mismatch sampled at 1.512 seconds.
+- See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
   Experimental bot motion remains excluded. No hosted release authorized.
 - [Current report](PLAYER_QUALITY_AND_PERSONAS_2026-11-02.md) records this cycle.
   [Prior report](PLAYER_CONTRACTS_2026-11-01.md) retains extraction evidence.
@@ -106,7 +110,7 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-1. Review the recovery PR and verify Pause focus during actual gameplay.
+1. Test earlier braking with moving hazards and same-build replay checkpoints.
 2. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
 3. G2: append final observations, regenerate/read charts and reconcile this packet.
