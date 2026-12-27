@@ -1,5 +1,49 @@
 # G3.4 offline movement shadow
 
+## Moving threats: predictive braking
+
+Baseline aa332e90972ff449820e654f0a4116e5fe6d8a2f, codex/dec-movement.
+Run `node --test tools/movement-shadow/moving.test.js` for four regression
+checks or `node tools/movement-shadow/moving.js` to print moving-evidence.json.
+The original endpoint experiment below is separate and still checked by
+`node tools/movement-shadow/measure.js --check`.
+
+Each policy gets the current dt only. Frozen uses the original resolver;
+shadow uses the earlier inertial resolver repeating current dt. Both retain
+Professional observation memory across ticks. All three execute with the
+same runtime inertial kernel, **not** the production bot actuator.
+Braking projects constant axes for ceil(120 ms / current dt) ticks using
+observed body displacement or visible bullet velocity. If the preferred
+path intersects, try neutral then reversal; otherwise maximize worst clearance
+when none is safe. Reconsider every tick. No future frame lengths or turns
+are passed to the planner.
+
+Stage 6, x=140, vx=+/-369.6, preferred axis along initial motion. Cross two
+directions with 49 offsets (0..96 by 2) and three phases of repeating
+1/120, 1/60, 1/30 s. One threat starts 40 px above, moving down 300 px/s
+and against the preferred axis at 120 px/s. Turn bodies reverse horizontal
+velocity after four ticks. Score first runtime collision within 12 ticks
+(233 ms). Each row has 294 paired synthetic trials, not independent careers.
+
+| Tier / threat | Frozen hits | Shadow hits | Brake hits | Saved / new vs frozen | Saved / new vs shadow |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expert body | 110 | 110 | 10 | 100 / 0 | 100 / 0 |
+| Expert turn | 74 | 84 | 30 | 44 / 0 | 54 / 0 |
+| Expert bullet | 74 | 74 | 0 | 74 / 0 | 74 / 0 |
+| Professional body | 42 | 38 | 14 | 40 / 12 | 34 / 10 |
+| Professional turn | 26 | 28 | 30 | 22 / 26 | 14 / 16 |
+| Professional bullet | 22 | 18 | 2 | 22 / 2 | 18 / 2 |
+
+**Reject for migration.** Professional turns worsen even in aggregate.
+For a straight body, Professional sign -1, phase 1, offset 38, braking
+keeps moving left and hits on tick five; shadow reverses on tick two and
+survives. Both this failure and an Expert save have action traces in the
+receipt. Next isolate delayed braking versus Professional's padded clearance.
+This replaces hazard selection, not just horizon length. It does not test
+natural enemy AI, simultaneous hazards, capture, aiming or lifecycle safety.
+
+## Original endpoint experiment
+
 Baseline f4f64ac7a816484a13bd85067a39f5b91a8fc564. From repo root run
 `node tools/movement-shadow/measure.js --check` to assert behavior and compare
 the complete deterministic output to evidence.json. Without --check the same
