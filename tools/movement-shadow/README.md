@@ -1,5 +1,52 @@
 # G3.4 offline movement shadow
 
+## Simultaneous threat diagnosis
+
+Baseline 5a49f14c0cb2c2aacbbc12840870ca047ee4e428, codex/dec-movement.
+Candidate and fresh generator committed at 8026493e before fresh evaluation.
+Run `node tools/movement-shadow/joint.js` to reproduce joint-evidence.json;
+`node --test tools/movement-shadow/*.test.js` verifies all moving panels.
+
+All 22 previously held-out padded losses against shadow first diverged on
+tick two, reversing while shadow continued or held neutral. At first contact, replay the
+runtime collision check separately on each threat at the same endpoint.
+Then rerun from spawn without the secondary bullet. Six single and six
+paired straight-body hits persist alone. The other ten paired losses are
+secondary bullet hits during body turns; all survive without that bullet.
+These are mirrored trials, not 22 independent trajectories. Divergence
+identifies a decision to inspect, not proof that changing it alone suffices.
+
+On these consumed failures, simply vetoing projected direct contact (falling
+back to padded if unavoidable) repaired none. The joint alternative keeps
+padded behavior whenever any constant axis clears the unpadded reversal
+envelope. Otherwise it maximizes the worst physical clearance across all
+threats using observed linear velocities, still repeating only current dt.
+It repairs all 12 straight-body cases and two of ten secondary hits. No
+fixture identifiers, future inputs or tuned thresholds enter the controller.
+
+Fresh: deterministic LCG seed 0x5a49f14c, 300 trajectories per primary type,
+each replayed alone and with a bullet. Shuffle three copies of 1..4 ticks
+of 1/120 s (250 ms total). Randomize direction, offset 0..96, initial speed
+180..385, lateral speed 80..200, fall 280..380, turn tick 2..6, bullet
+spacing 18..64, speed 50..180 and y 280..300. No retuning after evaluation.
+
+Control columns: **hits / saved by joint / new joint hits**.
+
+| Panel | Trials | Joint hits | Padded | Shadow |
+| --- | ---: | ---: | --- | --- |
+| Development single | 882 | 22 | 20/14/16 | 84/68/6 |
+| Development pair | 882 | 22 | 28/14/8 | 134/118/6 |
+| Consumed single | 1152 | 62 | 70/22/14 | 132/74/4 |
+| Consumed pair | 1152 | 78 | 94/26/10 | 203/137/12 |
+| Fresh single | 900 | 42 | 54/18/6 | 106/67/3 |
+| Fresh pair | 900 | 60 | 78/27/9 | 148/100/12 |
+
+**Reject for migration.** The nine fresh pair regressions against padded
+split four straight and five turning bodies; none were two-bullet trials.
+Next investigate multi-step steering for secondary bullet conflicts on a
+new split. Synthetic Professional-only encounters do not establish natural
+career, capture, or aiming safety. This fresh panel is now consumed.
+
 ## Professional padded braking
 
 Baseline 6682ee8c94f42748c16656398beaf5815e53559e on codex/dec-movement.
