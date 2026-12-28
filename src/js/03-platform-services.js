@@ -169,10 +169,11 @@ function openMailFallback(subject,lines){
   override(subject,lines);
   return;
  }
- window.location.href=`mailto:${MODEM_FEATURE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+ window.location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
 }
 async function sendFeedbackDirect(fields){
  const response=await fetch(WEB3FORMS_ENDPOINT,{
+  referrerPolicy:'no-referrer',
   method:'POST',
   headers:{Accept:'application/json'},
   body:fields
@@ -180,12 +181,10 @@ async function sendFeedbackDirect(fields){
  const contentType=String(response.headers?.get?.('content-type')||'').toLowerCase();
  if(contentType.includes('application/json')){
   const data=await response.json().catch(()=>null);
-  if(!response.ok||data?.success===false)throw new Error(data?.message||`HTTP ${response.status}`);
+  if(!response.ok||data?.success!==true)throw new Error('Feedback not confirmed');
   return {ok:1,status:response.status,data};
  }
- const text=(await response.text().catch(()=>'' )).trim();
- if(!response.ok)throw new Error(text||`HTTP ${response.status}`);
- return {ok:1,status:response.status,data:null,text};
+ throw new Error('Feedback not confirmed');
 }
 function authRedirectUrl(){
  return `${location.origin}${location.pathname}`;

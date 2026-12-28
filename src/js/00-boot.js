@@ -681,7 +681,7 @@ function applyPendingBugSuggestion(){
  if(!pendingBugSuggestion)return;
  if(fbType)fbType.value='bug_report';
  if(fbSummary&&!String(fbSummary.value||'').trim())fbSummary.value=pendingBugSuggestion.summary||'Unexpected game issue';
- if(fbDescription&&!String(fbDescription.value||'').trim())fbDescription.value=pendingBugSuggestion.description||'Please describe what happened. Recent diagnostics will be attached automatically.';
+ if(fbDescription&&!String(fbDescription.value||'').trim())fbDescription.value=pendingBugSuggestion.description||'';
  pendingBugSuggestion=null;
 }
 function formatDiagnosticsLines(label,rows){
@@ -749,7 +749,7 @@ function recordSystemIssue(action,message,data={},opts={}){
   message:String(message||'').trim()||'Unexpected issue',
   build:BUILD,
   channel:String(BUILD_INFO?.releaseChannel||'development'),
-  url:location.href,
+  url:location.origin+location.pathname,
   stage:S.stage,
   score:S.score,
   lives:Math.max(0,S.lives+1),
@@ -764,9 +764,9 @@ function recordSystemIssue(action,message,data={},opts={}){
  if(opts.suggestBugReport){
   queueBugSuggestion(
    opts.summary||'Unexpected game issue',
-   opts.description||`${entry.message}\n\nPlease describe what you were doing when this happened.`
+   ''
   );
-  const prompt=opts.prompt||'Please submit a bug report. Recent diagnostics will be attached automatically.';
+  const prompt=opts.prompt||'Please submit a bug report.';
   if(feedbackOpen)setFeedbackStatus(prompt,1);
   showToast(prompt);
  }
@@ -849,7 +849,7 @@ function clearBuildRefreshHintUrl(){
  }catch{}
 }
 const FEEDBACK_RATE_MS=30000;
-const MODEM_FEATURE_EMAIL='default-dimiglyd88@inbox.modem.dev';
+const FEEDBACK_EMAIL='{{FEEDBACK_EMAIL}}';
 const WEB3FORMS_ENDPOINT='https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY='{{WEB3FORMS_ACCESS_KEY}}';
 let feedbackOpen=0,feedbackBusy=0,feedbackPrevPaused=0,feedbackLastSubmit=0,toastTimer=0,platformTrackToastTimer=0;
@@ -3114,7 +3114,12 @@ function openFeedback(){
   feedbackDockBtn.classList.add('open');
   feedbackDockBtn.setAttribute('aria-expanded','true');
  }
- if(feedbackSubtitle)feedbackSubtitle.textContent='Report a bug or send a feature idea without leaving the game board. Recent diagnostics are attached automatically.';
+ if(feedbackSubtitle)feedbackSubtitle.textContent='Keep passwords, email addresses and reset links out of your report.';
+ const context=document.getElementById('fbContext');
+ context.checked=false;
+ context.value='Build: '+BUILD+' | Stage: '+Number(S.stage);
+ document.getElementById('fbPreview').textContent=context.value;
+ document.getElementById('fbDelivery').textContent=WEB3FORMS_ACCESS_KEY?'Submit':FEEDBACK_EMAIL?'Draft email':'Copy report';
  applyPendingBugSuggestion();
  setFeedbackStatus('');
  syncPauseUi();
@@ -3145,76 +3150,41 @@ async function submitFeedback(ev){
  if(description.length<10){setFeedbackStatus('Description must be at least 10 characters.',1);return;}
  feedbackBusy=1;
  setFeedbackStatus('Sending feedback...');
- const payload={
-  type,title,description,
-  timestamp:new Date(now).toISOString(),
-  game:{name:PRODUCT_NAME,version:BUILD,url:location.href,user_agent:navigator.userAgent,language:navigator.language},
-  game_state:{stage:S.stage,score:S.score,lives:Math.max(0,S.lives+1),started:!!started,paused:!!paused,challenge:!!S.challenge,attract:!!ATTRACT.active}
- };
- const diagnostics=getSystemDiagnosticsReport(20);
- const systemStatus=getSystemStatusReport(40);
  const kind=type==='feature_request'?'Feature Request':'Bug Report';
  const subject=`[${kind}] ${title}`;
- const lines=[
-  description,'',
-  '---',
-  `Type: ${kind}`,
-  `Build: ${BUILD}`,
-  `Timestamp: ${payload.timestamp}`,
-  `URL: ${location.href}`,
-  `Stage: ${S.stage}`,
-  `Score: ${S.score}`,
-  `Lives: ${Math.max(0,S.lives+1)}`,
-  `Started: ${started?1:0}`,
-  `Paused: ${paused?1:0}`,
-  `Challenge: ${S.challenge?1:0}`,
-  `User-Agent: ${navigator.userAgent}`,
-  '',
-  'System status:',
-  JSON.stringify(systemStatus,null,2),
-  '',
-  ...formatDiagnosticsLines('Recent system log',diagnostics.systemLog),
-  '',
-  ...formatDiagnosticsLines('Recent session events',diagnostics.sessionEvents)
- ];
+ const lines=[description];
+ const context=document.getElementById('fbContext');
+ if(context.checked)lines.push('',context.value);
+ const message=lines.join('\n');
  try{
-  const fields=new FormData();
-  fields.set('access_key',WEB3FORMS_ACCESS_KEY);
-  fields.set('subject',subject);
-  fields.set('from_name',PRODUCT_NAME);
-  fields.set('botcheck','');
-  fields.set('product',PRODUCT_NAME);
-  fields.set('type',kind);
-  fields.set('title',title);
-  fields.set('description',description);
-  fields.set('build',BUILD);
-  fields.set('timestamp',payload.timestamp);
-  fields.set('url',location.href);
-  fields.set('stage',String(S.stage));
-  fields.set('score',String(S.score));
-  fields.set('lives',String(Math.max(0,S.lives+1)));
-  fields.set('started',started?'1':'0');
-  fields.set('paused',paused?'1':'0');
-  fields.set('challenge',S.challenge?'1':'0');
-  fields.set('user_agent',navigator.userAgent);
-  fields.set('system_log',JSON.stringify(diagnostics.systemLog));
-  fields.set('recent_session_events',JSON.stringify(diagnostics.sessionEvents));
-  fields.set('system_status_report',JSON.stringify(systemStatus));
-  fields.set('message',lines.join('\n'));
-  await sendFeedbackDirect(fields);
-  feedbackLastSubmit=now;
-  fbType.value='bug_report';fbSummary.value='';fbDescription.value='';
-  setFeedbackStatus('Sent to Modem inbox.');
-  showToast('Feedback sent');
-  setTimeout(()=>closeFeedback(),1200);
+  if(WEB3FORMS_ACCESS_KEY){
+   const fields=new FormData();
+   for(const [key,value] of Object.entries({access_key:WEB3FORMS_ACCESS_KEY,subject,from_name:PRODUCT_NAME,botcheck:'',type:kind,title,message}))fields.set(key,value);
+   await sendFeedbackDirect(fields);
+   feedbackLastSubmit=now;
+   fbType.value='bug_report';fbSummary.value='';fbDescription.value='';
+   setFeedbackStatus('Feedback sent.');
+   showToast('Feedback sent');
+   setTimeout(()=>closeFeedback(),1200);
+   return;
+  }
  }catch(err){
-  recordSystemIssue('feedback_submit_failed',String(err?.message||err||'Feedback submission failed'),{type,title},{level:'warn'});
-  openMailFallback(subject,lines);
-  setFeedbackStatus('Direct send could not complete. Opened mail draft fallback.',1);
-  showToast('Mail fallback opened');
+  recordSystemIssue('feedback_submit_failed','Feedback delivery unavailable',{}, {level:'warn'});
+ }finally{
+  feedbackBusy=0;
  }
- feedbackBusy=0;
- return;
+ const prefix=WEB3FORMS_ACCESS_KEY?'Direct send could not complete. ':'';
+ try{
+  if(FEEDBACK_EMAIL){
+   openMailFallback(subject,lines);
+   setFeedbackStatus(prefix+'Check your email draft and send it to finish.');
+  }else{
+   await navigator.clipboard.writeText(subject+'\n\n'+message);
+   setFeedbackStatus(prefix+'Report copied. Not sent.');
+  }
+ }catch{
+  setFeedbackStatus(prefix+'Not sent. Copy your report manually.',1);
+ }
 }
 
 function rs(){
