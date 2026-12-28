@@ -154,3 +154,44 @@ seeded separately (17). No rendering, starfield updates, storage, audio,
 commentary or browser event loop. Equality checks values, not alias identity.
 One challenge-to-regular transition only; test a normal clear, capture links,
 pause/resume and native frame timing before generalizing.
+
+## Aurora capture, rescue and pause
+
+Baseline a0188c6e4a3920e2e77200fa6aa41593b11b0cbd, Node v26.15.1.
+Run from the checkout root:
+
+    node --test tools/replay-probe/aurora.test.js tools/replay-probe/rescue.test.js
+    node tools/replay-probe/measure.js --check
+    node tools/replay-probe/rescue.test.js --report
+
+Nine tests and the historical check passed. rescue-evidence.json records
+source, fixture, method and trace hashes using the world probe format.
+The earlier stage 3 trace is unchanged; only its method hash was refreshed.
+
+Controlled stage 1 fixture, seed 1979: use resized playfield settings,
+retain one formed column-6 boss with 1 HP, start the script at index 10
+and 29.59 s, and postpone formation shots (99 s). No gameplay state edits
+after setup in the control. Run 950 variable steps using the preceding
+schedule. Call the shell toggleGameplayPause before steps 81, 111, 781
+and 801. Send Space down/up on 736/737. Actual script dives, beam contact,
+projectile collision, carrier release and automatic docking resolve in
+stepAuroraRuntime. No direct capture or award calls.
+
+Capture began at 48, completed at 122. The single shot released the fighter
+at 758. Auto-dock awarded dual mode before stage clear on 848 (1400 points).
+Both pauses froze the world and external state except pause flag and wall
+clock for 50 total steps (17.1633 s wall vs 16.26 s simulation). Launch
+and restores after 90 (paused beam), 400 (carried) and 790 (paused dock)
+matched to the end. The comparator now checks the index of p.capBoss by
+object identity in the enemy array, in addition to recursive field values.
+
+| Checkpoint fault | First tick | Expected / observed |
+| --- | ---: | --- |
+| Detached equal-valued boss after 90 | 91 | enemy index 0 / -1 |
+| Lost pause after 90 | 91 | boss x 137.43247 / 137.40844 |
+| Expired dock timer after 800 | 801 | stage 1 / 2 |
+
+This is a staged encounter, not a natural career or browser recording.
+Structured clones preserve shared references; the JSON trace digest alone
+does not. Other aliases, native pause UI/audio, focus changes, held keys
+across pause and other capture outcomes are not qualified.
