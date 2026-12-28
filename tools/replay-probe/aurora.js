@@ -24,7 +24,8 @@ const script = new vm.Script([
   part(boot,'const isChallengeStage=', 'const snapshot='),
   part(boot,'const enemyRef=', 'function loadScoreboard('),
   part(boot,'function usesReferenceTimingModel(', 'function usesRuntimeGalagaReferenceAudio('),
-  part(boot,'function holdReferenceGameplayCadence(', 'function clearReferenceTransitionCueWindow('),
+  part(boot,'const REFERENCE_BOSS_MOMENT_CUES=', 'function resolvedAudioAtmosphere('),
+  part(read('01-runtime-shell'),'function toggleGameplayPause(', 'function setAudioMuted('),
   part(read('01-runtime-shell'),'function movementLeftCodes(', 'function controlMoveHelpHtml('),
   part(read('02-replay-telemetry'),'function fireEnemyBullet(', 'function exportSession('),
   part(read('21-render-board'),'function enemyDims(', 'const AURORA_SHIP_GLYPH_BOUNDS'),
@@ -35,7 +36,7 @@ const script = new vm.Script([
     '09-stage-flow','10-gameplay'].map(read)
 ].join('\n'));
 
-function machine(saved) {
+function machine(saved,scenario) {
   const noop = () => {};
   const events = [];
   const ctx = vm.createContext({
@@ -44,25 +45,31 @@ function machine(saved) {
     readPref:()=>0, scoreBestKey:()=>'', writePref:noop,
     logEvent:(type,data)=>events.push({type,...data}), logSnapshot:noop, logCarryDebugState:noop,
     usesRuntimeGalagaReferenceAudio:()=>false,
-    clearReferenceTransitionCueWindow:noop, sfx:new Proxy({},{get:()=>noop}),
+    REFERENCE_TRANSITION_SENSITIVE_CUES:[], settingsOpen:false, syncPauseUi:noop,
+    sfx:new Proxy({},{get:()=>noop}),
     BUILD_INFO:{}, started:1, paused:0, harnessClockControlled:1, recShotT:0,
     RNG_SEED:1979, RNG_STATE:1979, keys:{}, keyState:{}, now:0, aux:17
   });
   ctx.performance = {now:()=>ctx.now};
   vm.runInContext('Math.random=()=>((aux=(Math.imul(aux,1664525)+1013904223)>>>0)/4294967296)',ctx);
   script.runInContext(ctx);
+  if (scenario?.resize) vm.runInContext(part(boot,'VIS.gx=17;', '\n'),ctx);
   const world = saved ? structuredClone(saved.world) :
-    ctx.createAuroraRuntimeState({stage:3,p:{x:140,y:340}});
+    ctx.createAuroraRuntimeState(scenario?.initial ?? {stage:3,p:{x:140,y:340}});
   ctx.setActiveAuroraRuntimeState(world);
   if (saved) Object.assign(ctx,structuredClone(saved.external));
-  else ctx.spawnStage(world);
+  else {
+    ctx.spawnStage(world);
+    scenario?.setup(world);
+  }
 
   function snapshot() {
     const {RNG_STATE,keys,keyState,now,aux,recShotT,started,paused} = ctx;
     return structuredClone({world,external:{RNG_STATE,keys,keyState,now,aux,recShotT,started,paused}});
   }
-  function step({dt,edges}) {
+  function step({dt,edges,toggle}) {
     ctx.now += dt*1000;
+    if (toggle) ctx.toggleGameplayPause();
     for (const {t,code,type} of edges) {
       const down = type==='key_down';
       if (down && !ctx.keys[code]) ctx.keyState[code] = {downAt:t*1000};
@@ -89,9 +96,9 @@ function inputs() {
 }
 
 // Retain complete structured graphs, not the rounded telemetry projections.
-function capture() {
-  const live = machine();
-  const frames = inputs().map(input=>{
+function capture(schedule=inputs(),scenario) {
+  const live = machine(null,scenario);
+  const frames = schedule.map(input=>{
     live.events.length=0;
     live.step(input);
     return {input,after:live.snapshot(),events:structuredClone(live.events)};
@@ -113,16 +120,24 @@ function first(a,b,field='') {
   return field;
 }
 
-function replay(frames,from=0,change=()=>{}) {
+// Value comparison alone misses detached copies while the simulation is paused.
+function bossIndex(world) {
+  return world.p.capBoss ? world.e.indexOf(world.p.capBoss) : null;
+}
+
+function replay(frames,from=0,change=()=>{},scenario) {
   assert(Number.isInteger(from) && from>=0 && from<frames.length);
   const saved = from ? structuredClone(frames[from-1].after) : null;
   change(saved);
-  const run = machine(saved);
+  const run = machine(saved,scenario);
   for (let i=from;i<frames.length;i++) {
     const {input,after,events}=frames[i];
     run.events.length=0;
     run.step(input);
     const actual = run.snapshot();
+    if (bossIndex(after.world)!==bossIndex(actual.world)) {
+      return {tick:i+1,field:'world.p.capBossIndex',expected:bossIndex(after.world),actual:bossIndex(actual.world)};
+    }
     const field = first(after,actual) || first(events,run.events,'events');
     if (field) {
       const get = obj=>field.split('.').reduce((v,k)=>v?.[k],obj);
