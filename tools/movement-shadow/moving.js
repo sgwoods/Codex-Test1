@@ -8,7 +8,7 @@ assert.equal(runtime.hash,initial.runtimeSha256);
 function replay({name,kind,sign,offset,phase,pair=false,heldOut=false,
   cadence=heldOut?[3,1,4,2]:[1,2,4],speed=heldOut?165:120,fall=heldOut?345:300,
   initialSpeed=369.6,turnTick=heldOut?3:4,spacing=42,secondSpeed=95,secondY=285},policy,diagnostic){
-  assert.ok(['frozen','shadow','brake','padded','joint'].includes(policy));
+  assert.ok(['frozen','shadow','brake','padded','joint','guard'].includes(policy));
   const p={x:140,y:335,vx:sign*initialSpeed,s:440,accel:12,decel:18,
     manualTapSpeed:248,manualTapWindow:.072,manualReverseWindow:.11,
     spawn:0,captured:false,returning:false};
@@ -22,8 +22,9 @@ function replay({name,kind,sign,offset,phase,pair=false,heldOut=false,
   const actions=[];
   for(let tick=0;tick<12;tick++){
     const dt=cadence[(tick+phase)%cadence.length]/120;
-    const axis=policy==='brake'||policy==='padded'||policy==='joint'?
-      brake(runtime,state,previous,name,sign,dt,policy!=='brake',policy==='joint'):
+    const axis=['brake','padded','joint','guard'].includes(policy)?
+      brake(runtime,state,previous,name,sign,dt,policy!=='brake',
+        policy==='joint'||policy==='guard',policy==='guard'):
       runtime.decide(state,name,sign,[dt,dt],policy==='shadow',p).axis;
     actions.push(axis);
     previous={stage:state.stage,simT:state.simT,e:structuredClone(state.e)};
