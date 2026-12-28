@@ -15,13 +15,13 @@ const scripts = ['game-pack', 'gameplay-adapter', 'runtime'].map(name => {
 });
 const copy = value => JSON.parse(JSON.stringify(value));
 
-function machine(checkpoint) {
+function machine(checkpoint, seed = 1979, maxPlayableStage) {
   const ctx = vm.createContext({
     window:{}, applicationReleaseRecord:(_, defaults) => defaults, buildPlatformInfo:() => ({}),
     keys:{}, S:{watchMode:true, watchPersona:'advanced'}
   });
   for (const script of scripts) script.runInContext(ctx);
-  const state = checkpoint ? copy(checkpoint.state) : ctx.createGalaxyGuardiansRuntimeState({seed:1979});
+  const state = checkpoint ? copy(checkpoint.state) : ctx.createGalaxyGuardiansRuntimeState({seed,maxPlayableStage});
   // rngSeed is the initial seed. Rebuild the runtime closure at its exact draw offset.
   const next = state.rng || ctx.guardiansRuntimeRng(state.rngSeed);
   let draws = 0;
@@ -88,4 +88,4 @@ function replay(tape, {from=0, checkpoint, regenerate=false, omitMemory=false, w
   return null;
 }
 
-module.exports = {capture,replay,hash};
+module.exports = {capture,replay,hash,machine,sources};
