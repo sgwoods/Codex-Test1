@@ -14,6 +14,14 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
+- PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
+  proposed only. Verify invoices and delivery routing before retiring Modem.
+- G3.4 joint policy repaired 14/22; fresh hits 132 to 102 but 15 new.
+  Keep offline. G4.2 controlled capture/rescue plus two pauses matched 950
+  ticks; next verify actual browser focus. See linked experiment reports below.
+- G5.3 [ten seeds](tools/replay-probe/CAREERS.md): Professional median
+  1810 to 7160 with Expert lanes; investigate capped runs 81006 and 81009.
+
 - Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
   [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
   PR267 (d42e2cb4). See [portability](PORTABILITY.md).
@@ -28,8 +36,7 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
   ticks including stage 3 to 4 and tick-1400 restore. Next test pause and capture.
 - See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
 - Step 6 (G5.3) [Guardians natural careers](tools/replay-probe/CAREERS.md):
-  32/32 restored, Expert 4/4 vs Professional 0/4 three-stage completions.
-  Expand seeds before calibration. Native movie, devices and shell remain open.
+  32/32 restored in initial panel. Native movie, devices and shell remain open.
 
 - G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
   BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
