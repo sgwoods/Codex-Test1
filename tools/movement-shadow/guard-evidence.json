@@ -1,0 +1,1668 @@
+{
+  "baseline": "2679676eb6dbbc2d5d49c7d5924bbfe20458a9e6",
+  "runtimeSha256": "389c2ebcd519fc199faf476b9fe657c0b1eeeb1afd7c2bb9ccaa1ba351768d2d",
+  "consumed": {
+    "rows": [
+      {
+        "pair": false,
+        "n": 900,
+        "hits": 40,
+        "joint": {
+          "hits": 42,
+          "saved": 3,
+          "newHits": 1
+        },
+        "padded": {
+          "hits": 54,
+          "saved": 17,
+          "newHits": 3
+        },
+        "previous": 6,
+        "repaired": 3
+      },
+      {
+        "pair": true,
+        "n": 900,
+        "hits": 62,
+        "joint": {
+          "hits": 60,
+          "saved": 4,
+          "newHits": 6
+        },
+        "padded": {
+          "hits": 78,
+          "saved": 21,
+          "newHits": 5
+        },
+        "previous": 9,
+        "repaired": 4
+      }
+    ],
+    "examples": {
+      "newHits": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": 1,
+          "phase": 0,
+          "offset": 29,
+          "speed": 86,
+          "fall": 308,
+          "turnTick": 6,
+          "spacing": 41,
+          "secondSpeed": 92,
+          "secondY": 296,
+          "initialSpeed": 310,
+          "cadence": [
+            1,
+            4,
+            2,
+            2,
+            4,
+            4,
+            1,
+            3,
+            3,
+            3,
+            2,
+            1
+          ],
+          "pair": true
+        },
+        "base": {
+          "hit": false,
+          "actions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "guard": {
+          "hit": true,
+          "actions": [
+            1,
+            -1,
+            0,
+            -1,
+            -1
+          ]
+        }
+      },
+      "saved": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": 1,
+          "phase": 0,
+          "offset": 35,
+          "speed": 190,
+          "fall": 334,
+          "turnTick": 5,
+          "spacing": 47,
+          "secondSpeed": 51,
+          "secondY": 299,
+          "initialSpeed": 210,
+          "cadence": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            2,
+            4,
+            4,
+            1,
+            1,
+            3,
+            1
+          ],
+          "pair": true
+        },
+        "base": {
+          "hit": true,
+          "actions": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "failures": [
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": -1,
+          "phase": 0,
+          "offset": 36,
+          "speed": 114,
+          "fall": 290,
+          "turnTick": 6,
+          "spacing": 62,
+          "secondSpeed": 147,
+          "secondY": 292,
+          "initialSpeed": 343,
+          "cadence": [
+            2,
+            4,
+            3,
+            3,
+            1,
+            4,
+            4,
+            2,
+            1,
+            1,
+            3,
+            2
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": 1,
+          "phase": 0,
+          "offset": 35,
+          "speed": 190,
+          "fall": 334,
+          "turnTick": 5,
+          "spacing": 47,
+          "secondSpeed": 51,
+          "secondY": 299,
+          "initialSpeed": 210,
+          "cadence": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            2,
+            4,
+            4,
+            1,
+            1,
+            3,
+            1
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": 1,
+          "phase": 0,
+          "offset": 35,
+          "speed": 190,
+          "fall": 334,
+          "turnTick": 5,
+          "spacing": 47,
+          "secondSpeed": 51,
+          "secondY": 299,
+          "initialSpeed": 210,
+          "cadence": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            2,
+            4,
+            4,
+            1,
+            1,
+            3,
+            1
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": 1,
+          "phase": 0,
+          "offset": 32,
+          "speed": 113,
+          "fall": 358,
+          "turnTick": 4,
+          "spacing": 54,
+          "secondSpeed": 146,
+          "secondY": 297,
+          "initialSpeed": 196,
+          "cadence": [
+            2,
+            4,
+            3,
+            3,
+            1,
+            4,
+            2,
+            4,
+            1,
+            2,
+            1,
+            3
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "padded": [
+          1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": -1,
+          "phase": 0,
+          "offset": 28,
+          "speed": 103,
+          "fall": 335,
+          "turnTick": 2,
+          "spacing": 34,
+          "secondSpeed": 119,
+          "secondY": 289,
+          "initialSpeed": 232,
+          "cadence": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            1,
+            2,
+            1,
+            3,
+            1,
+            4,
+            4
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "sign": -1,
+          "phase": 0,
+          "offset": 28,
+          "speed": 103,
+          "fall": 335,
+          "turnTick": 2,
+          "spacing": 34,
+          "secondSpeed": 119,
+          "secondY": 289,
+          "initialSpeed": 232,
+          "cadence": [
+            3,
+            2,
+            4,
+            3,
+            2,
+            1,
+            2,
+            1,
+            3,
+            1,
+            4,
+            4
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": 1,
+          "phase": 0,
+          "offset": 28,
+          "speed": 194,
+          "fall": 357,
+          "turnTick": 3,
+          "spacing": 53,
+          "secondSpeed": 61,
+          "secondY": 297,
+          "initialSpeed": 258,
+          "cadence": [
+            1,
+            3,
+            2,
+            4,
+            3,
+            1,
+            2,
+            4,
+            4,
+            2,
+            1,
+            3
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": 1,
+          "phase": 0,
+          "offset": 28,
+          "speed": 194,
+          "fall": 357,
+          "turnTick": 3,
+          "spacing": 53,
+          "secondSpeed": 61,
+          "secondY": 297,
+          "initialSpeed": 258,
+          "cadence": [
+            1,
+            3,
+            2,
+            4,
+            3,
+            1,
+            2,
+            4,
+            4,
+            2,
+            1,
+            3
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            1,
+            1,
+            1,
+            1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": -1,
+          "phase": 0,
+          "offset": 16,
+          "speed": 107,
+          "fall": 325,
+          "turnTick": 3,
+          "spacing": 48,
+          "secondSpeed": 94,
+          "secondY": 293,
+          "initialSpeed": 192,
+          "cadence": [
+            2,
+            4,
+            2,
+            4,
+            1,
+            4,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": -1,
+          "phase": 0,
+          "offset": 16,
+          "speed": 107,
+          "fall": 325,
+          "turnTick": 3,
+          "spacing": 48,
+          "secondSpeed": 94,
+          "secondY": 293,
+          "initialSpeed": 192,
+          "cadence": [
+            2,
+            4,
+            2,
+            4,
+            1,
+            4,
+            1,
+            1,
+            3,
+            3,
+            3,
+            2
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": -1,
+          "phase": 0,
+          "offset": 30,
+          "speed": 118,
+          "fall": 298,
+          "turnTick": 2,
+          "spacing": 49,
+          "secondSpeed": 147,
+          "secondY": 297,
+          "initialSpeed": 334,
+          "cadence": [
+            3,
+            4,
+            2,
+            3,
+            1,
+            1,
+            2,
+            3,
+            2,
+            4,
+            4,
+            1
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          0,
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": 1,
+          "phase": 0,
+          "offset": 23,
+          "speed": 133,
+          "fall": 379,
+          "turnTick": 3,
+          "spacing": 41,
+          "secondSpeed": 172,
+          "secondY": 291,
+          "initialSpeed": 194,
+          "cadence": [
+            1,
+            2,
+            4,
+            1,
+            4,
+            3,
+            1,
+            2,
+            4,
+            3,
+            3,
+            2
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": 1,
+          "phase": 0,
+          "offset": 23,
+          "speed": 133,
+          "fall": 379,
+          "turnTick": 3,
+          "spacing": 41,
+          "secondSpeed": 172,
+          "secondY": 291,
+          "initialSpeed": 194,
+          "cadence": [
+            1,
+            2,
+            4,
+            1,
+            4,
+            3,
+            1,
+            2,
+            4,
+            3,
+            3,
+            2
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": false,
+          "actions": [
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": -1,
+          "phase": 0,
+          "offset": 31,
+          "speed": 158,
+          "fall": 336,
+          "turnTick": 4,
+          "spacing": 49,
+          "secondSpeed": 104,
+          "secondY": 288,
+          "initialSpeed": 236,
+          "cadence": [
+            3,
+            1,
+            1,
+            4,
+            2,
+            2,
+            4,
+            1,
+            2,
+            3,
+            4,
+            3
+          ],
+          "pair": false
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "padded": [
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "fixture": {
+          "name": "professional",
+          "kind": "turn",
+          "sign": 1,
+          "phase": 0,
+          "offset": 26,
+          "speed": 137,
+          "fall": 339,
+          "turnTick": 6,
+          "spacing": 43,
+          "secondSpeed": 141,
+          "secondY": 295,
+          "initialSpeed": 196,
+          "cadence": [
+            1,
+            3,
+            4,
+            3,
+            1,
+            4,
+            4,
+            3,
+            1,
+            2,
+            2,
+            2
+          ],
+          "pair": true
+        },
+        "contact": {
+          "primary": true,
+          "secondary": false
+        },
+        "joint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padded": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "guard": {
+          "hit": true,
+          "actions": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "independent": [
+    {
+      "seed": 645490542,
+      "rows": [
+        {
+          "pair": false,
+          "n": 450,
+          "hits": 13,
+          "joint": {
+            "hits": 13,
+            "saved": 1,
+            "newHits": 1
+          },
+          "padded": {
+            "hits": 19,
+            "saved": 8,
+            "newHits": 2
+          },
+          "previous": 3,
+          "repaired": 1
+        },
+        {
+          "pair": true,
+          "n": 450,
+          "hits": 18,
+          "joint": {
+            "hits": 19,
+            "saved": 2,
+            "newHits": 1
+          },
+          "padded": {
+            "hits": 25,
+            "saved": 9,
+            "newHits": 2
+          },
+          "previous": 4,
+          "repaired": 2
+        }
+      ],
+      "examples": {
+        "saved": {
+          "fixture": {
+            "name": "professional",
+            "kind": "body",
+            "phase": 0,
+            "sign": -1,
+            "cadence": [
+              2,
+              4,
+              2,
+              2,
+              4,
+              3,
+              2,
+              3,
+              3,
+              3,
+              1,
+              1
+            ],
+            "offset": 35,
+            "initialSpeed": 257,
+            "speed": 123,
+            "fall": 352,
+            "turnTick": 5,
+            "spacing": 46,
+            "secondSpeed": 107,
+            "secondY": 293,
+            "pair": true
+          },
+          "base": {
+            "hit": true,
+            "actions": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          },
+          "guard": {
+            "hit": false,
+            "actions": [
+              -1,
+              0,
+              0,
+              1,
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          }
+        },
+        "newHits": {
+          "fixture": {
+            "name": "professional",
+            "kind": "turn",
+            "phase": 0,
+            "sign": 1,
+            "cadence": [
+              1,
+              2,
+              1,
+              1,
+              4,
+              3,
+              4,
+              3,
+              4,
+              2,
+              2,
+              3
+            ],
+            "offset": 19,
+            "initialSpeed": 217,
+            "speed": 168,
+            "fall": 293,
+            "turnTick": 2,
+            "spacing": 43,
+            "secondSpeed": 160,
+            "secondY": 283,
+            "pair": true
+          },
+          "base": {
+            "hit": false,
+            "actions": [
+              1,
+              1,
+              1,
+              0,
+              -1,
+              1,
+              1,
+              -1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "guard": {
+            "hit": true,
+            "actions": [
+              1,
+              1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              0
+            ]
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "seed": 2654435769,
+      "rows": [
+        {
+          "pair": false,
+          "n": 450,
+          "hits": 18,
+          "joint": {
+            "hits": 18,
+            "saved": 1,
+            "newHits": 1
+          },
+          "padded": {
+            "hits": 21,
+            "saved": 4,
+            "newHits": 1
+          },
+          "previous": 2,
+          "repaired": 1
+        },
+        {
+          "pair": true,
+          "n": 450,
+          "hits": 26,
+          "joint": {
+            "hits": 25,
+            "saved": 1,
+            "newHits": 2
+          },
+          "padded": {
+            "hits": 29,
+            "saved": 4,
+            "newHits": 1
+          },
+          "previous": 2,
+          "repaired": 1
+        }
+      ],
+      "examples": {
+        "newHits": {
+          "fixture": {
+            "name": "professional",
+            "kind": "turn",
+            "phase": 0,
+            "sign": -1,
+            "cadence": [
+              2,
+              3,
+              3,
+              4,
+              2,
+              2,
+              4,
+              1,
+              2,
+              1,
+              4,
+              2
+            ],
+            "offset": 19,
+            "initialSpeed": 180,
+            "speed": 96,
+            "fall": 344,
+            "turnTick": 6,
+            "spacing": 57,
+            "secondSpeed": 79,
+            "secondY": 280,
+            "pair": true
+          },
+          "base": {
+            "hit": false,
+            "actions": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          },
+          "guard": {
+            "hit": true,
+            "actions": [
+              -1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "saved": {
+          "fixture": {
+            "name": "professional",
+            "kind": "turn",
+            "phase": 0,
+            "sign": 1,
+            "cadence": [
+              4,
+              3,
+              3,
+              2,
+              2,
+              1,
+              3,
+              2,
+              1,
+              2,
+              4,
+              3
+            ],
+            "offset": 32,
+            "initialSpeed": 184,
+            "speed": 155,
+            "fall": 286,
+            "turnTick": 3,
+            "spacing": 53,
+            "secondSpeed": 110,
+            "secondY": 298,
+            "pair": true
+          },
+          "base": {
+            "hit": true,
+            "actions": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "guard": {
+            "hit": false,
+            "actions": [
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              -1,
+              -1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "seed": 608135816,
+      "rows": [
+        {
+          "pair": false,
+          "n": 450,
+          "hits": 20,
+          "joint": {
+            "hits": 21,
+            "saved": 3,
+            "newHits": 2
+          },
+          "padded": {
+            "hits": 26,
+            "saved": 8,
+            "newHits": 2
+          },
+          "previous": 5,
+          "repaired": 3
+        },
+        {
+          "pair": true,
+          "n": 450,
+          "hits": 30,
+          "joint": {
+            "hits": 30,
+            "saved": 2,
+            "newHits": 2
+          },
+          "padded": {
+            "hits": 42,
+            "saved": 14,
+            "newHits": 2
+          },
+          "previous": 4,
+          "repaired": 2
+        }
+      ],
+      "examples": {
+        "newHits": {
+          "fixture": {
+            "name": "professional",
+            "kind": "body",
+            "phase": 0,
+            "sign": -1,
+            "cadence": [
+              3,
+              2,
+              1,
+              3,
+              4,
+              2,
+              2,
+              3,
+              4,
+              1,
+              2,
+              3
+            ],
+            "offset": 26,
+            "initialSpeed": 271,
+            "speed": 89,
+            "fall": 371,
+            "turnTick": 5,
+            "spacing": 56,
+            "secondSpeed": 57,
+            "secondY": 299,
+            "pair": true
+          },
+          "base": {
+            "hit": false,
+            "actions": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          },
+          "guard": {
+            "hit": true,
+            "actions": [
+              -1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "saved": {
+          "fixture": {
+            "name": "professional",
+            "kind": "turn",
+            "phase": 0,
+            "sign": 1,
+            "cadence": [
+              2,
+              4,
+              2,
+              1,
+              2,
+              3,
+              2,
+              4,
+              2,
+              4,
+              2,
+              2
+            ],
+            "offset": 32,
+            "initialSpeed": 322,
+            "speed": 166,
+            "fall": 328,
+            "turnTick": 3,
+            "spacing": 38,
+            "secondSpeed": 131,
+            "secondY": 286,
+            "pair": true
+          },
+          "base": {
+            "hit": true,
+            "actions": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "guard": {
+            "hit": false,
+            "actions": [
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "failures": []
+    }
+  ]
+}

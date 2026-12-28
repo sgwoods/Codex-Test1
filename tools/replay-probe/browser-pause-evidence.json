@@ -1,0 +1,219 @@
+{
+  "commit": "2679676eb6dbbc2d5d49c7d5924bbfe20458a9e6",
+  "chromium": "145.0.7632.6",
+  "port": 8780,
+  "index": "f21de015c621d2bdae915e2980f3cd23f3b31699913282844afa4d4d2accfc5f",
+  "method": "cc46c54252cfa4182d1dc1c1617b39d375a95cd3347b298329f452bc1cdb8319",
+  "samples": [
+    {
+      "name": "ready",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 1.5,
+      "stage": 1.5,
+      "x": 140,
+      "vx": 0,
+      "hold": 0,
+      "right": false,
+      "fire": false,
+      "shots": 0,
+      "rng": 3072510232
+    },
+    {
+      "name": "held",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 1.62,
+      "stage": 1.62,
+      "x": 156.53,
+      "vx": 198.07,
+      "hold": 0,
+      "right": true,
+      "fire": true,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "pause",
+      "paused": true,
+      "pressed": "true",
+      "label": "Resume game",
+      "sim": 1.62,
+      "stage": 1.62,
+      "x": 156.53,
+      "vx": 198.07,
+      "hold": 0,
+      "right": true,
+      "fire": true,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "paused advance",
+      "paused": true,
+      "pressed": "true",
+      "label": "Resume game",
+      "sim": 1.62,
+      "stage": 1.62,
+      "x": 156.53,
+      "vx": 198.07,
+      "hold": 0,
+      "right": true,
+      "fire": true,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "blur",
+      "paused": true,
+      "pressed": "true",
+      "label": "Resume game",
+      "sim": 1.62,
+      "stage": 1.62,
+      "x": 156.53,
+      "vx": 0,
+      "hold": 0.24,
+      "right": false,
+      "fire": false,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "refocus",
+      "paused": true,
+      "pressed": "true",
+      "label": "Resume game",
+      "sim": 1.62,
+      "stage": 1.62,
+      "x": 156.53,
+      "vx": 0,
+      "hold": 0.24,
+      "right": false,
+      "fire": false,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "resume",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 2.12,
+      "stage": 2.12,
+      "x": 156.53,
+      "vx": 0,
+      "hold": 0,
+      "right": false,
+      "fire": false,
+      "shots": 1,
+      "rng": 3072510232
+    },
+    {
+      "name": "fresh",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 2.22,
+      "stage": 2.22,
+      "x": 143.93,
+      "vx": -182.99,
+      "hold": 0,
+      "right": false,
+      "fire": true,
+      "shots": 2,
+      "rng": 3072510232
+    },
+    {
+      "name": "pause without blur",
+      "paused": true,
+      "pressed": "true",
+      "label": "Resume game",
+      "sim": 2.22,
+      "stage": 2.22,
+      "x": 143.93,
+      "vx": -182.99,
+      "hold": 0,
+      "right": true,
+      "fire": false,
+      "shots": 2,
+      "rng": 3072510232
+    },
+    {
+      "name": "resume without blur",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 2.37,
+      "stage": 2.37,
+      "x": 156.25,
+      "vx": 190.15,
+      "hold": 0,
+      "right": true,
+      "fire": false,
+      "shots": 2,
+      "rng": 3072510232
+    },
+    {
+      "name": "active blur",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 2.37,
+      "stage": 2.37,
+      "x": 156.25,
+      "vx": 0,
+      "hold": 0.24,
+      "right": false,
+      "fire": false,
+      "shots": 2,
+      "rng": 3072510232
+    },
+    {
+      "name": "active refocus",
+      "paused": false,
+      "pressed": "false",
+      "label": "Pause game",
+      "sim": 2.72,
+      "stage": 2.72,
+      "x": 156.25,
+      "vx": 0,
+      "hold": 0,
+      "right": false,
+      "fire": false,
+      "shots": 2,
+      "rng": 3072510232
+    }
+  ],
+  "focus": [
+    [
+      "blur",
+      true
+    ],
+    [
+      "focus",
+      true
+    ],
+    [
+      "blur",
+      true
+    ],
+    [
+      "focus",
+      true
+    ]
+  ],
+  "resets": [
+    {
+      "reason": "window_blur",
+      "hadKeys": true,
+      "hadMotion": true
+    },
+    {
+      "reason": "window_blur",
+      "hadKeys": true,
+      "hadMotion": true
+    }
+  ]
+}
