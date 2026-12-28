@@ -5,9 +5,7 @@
 - Persist primary reference artifacts and accepted conformance evidence with provenance. Record artifact paths, measured results, limitations, and next steps in the active work packet.
 - Keep localhost available for human inspection during implementation. Verify its build identity and serving checkout before describing it as current.
 - Update the active work packet at meaningful milestones. Publishing requires the existing release gates and the user's authorized lane; a workflow restart does not authorize deployment.
-- When I ask you to "Check Modem for what's next," use the GitHub/Linear tool to find the latest issue tagged 'triage'.
-- Read the 'Context' section of the issue (which contains the Modem summary).
-- Implement the fix in a new branch named `modem/issue-number`.
+- "Check Modem for what's next" remains an alias for checking GitHub Issues for the newest open issue labelled `triage`. Read its sanitized Context and use a new `triage/issue-number` branch. Never publish raw inbox contents.
 - For game polish and fidelity work involving timing, motion, audio, pacing, or transitions, default to measured reference analysis first.
 - Use archived gameplay video, extracted reference clips, waveforms, contact sheets, and generated timing-analysis artifacts before subjective tuning.
 - Prefer preserving full canonical reference phrases and widening game windows to fit them when feasible; only use shortened runtime-safe excerpts when measurement shows a full clip cannot fit, and document the reason.

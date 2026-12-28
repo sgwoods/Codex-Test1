@@ -55,6 +55,12 @@ Record the source revision, decision, benchmark and follow-up in ACTIVE_WORK.md.
 
 ## Cycle
 
+Before starting the next block, commit completed work and publish the
+reviewable branch/PR. Verify the remote SHA. Archive private evidence and
+unmerged experiments separately with restore prerequisites; never publish
+raw private data or credentials. Report blockers instead of silently
+carrying unpublished changes. Publication does not authorize merge or deploy.
+
 At every stage checkpoint, commit scoped work and report the numbered phase,
 the G1-G6 plan table with the original goal names, measured evidence, current
 commit, remote availability, recovery gaps and next decision. Distinguish
