@@ -19,14 +19,17 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
   PR267 (d42e2cb4). See [portability](PORTABILITY.md).
 - Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md):
   1,764 synthetic pairs, hits 352 to 86 but 28 new Professional hits.
-  Reject migration. Compare padded clearance against earlier reversal next.
+  Padded braking repaired those 28 but introduced 22 held-out Professional
+  hits vs shadow (335 to 164 total). Reject migration; isolate simultaneous threats.
 - Step 5 G4.2 [replay characterization](tools/replay-probe/README.md) detects
   three deliberate errors. First historical mismatch sampled at 1.512 seconds.
   Guardians adapter matched 720 ticks including a tick-360 restore. Aurora
-  isolated input transport passed at 30/60/120 Hz; full world not tested.
-  Next capture variable-step world state through a stage transition.
+  input transport passed at 30/60/120 Hz. Aurora VM matched 1,800 variable
+  ticks including stage 3 to 4 and tick-1400 restore. Next test pause and capture.
 - See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
-- Step 6 (G5.3) Guardians qualification remains pending. Retain this numbering.
+- Step 6 (G5.3) [Guardians natural careers](tools/replay-probe/CAREERS.md):
+  32/32 restored, Expert 4/4 vs Professional 0/4 three-stage completions.
+  Expand seeds before calibration. Native movie, devices and shell remain open.
 
 - G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
   BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
