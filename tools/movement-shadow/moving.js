@@ -5,7 +5,10 @@ const initial=require('./evidence.json');
 const assert=require('node:assert/strict');
 assert.equal(runtime.hash,initial.runtimeSha256);
 
-function replay({name,kind,sign,offset,phase},policy){
+function replay({name,kind,sign,offset,phase,pair=false,heldOut=false},policy){
+  assert.ok(['frozen','shadow','brake','padded'].includes(policy));
+  const cadence=heldOut?[3,1,4,2]:[1,2,4];
+  const speed=heldOut?165:120,fall=heldOut?345:300;
   const p={x:140,y:335,vx:sign*369.6,s:440,accel:12,decel:18,
     manualTapSpeed:248,manualTapWindow:.072,manualReverseWindow:.11,
     spawn:0,captured:false,returning:false};
@@ -13,20 +16,22 @@ function replay({name,kind,sign,offset,phase},policy){
   const bullet=kind==='bullet';
   const state={p,stage:6,lives:2,simT:0,pb:[],
     e:bullet?[]:[{...hazard,id:1,t:'bee',hp:1,dive:1}],
-    eb:bullet?[{...hazard,vx:-sign*120,vy:300}]:[]};
+    eb:bullet?[{...hazard,vx:-sign*speed,vy:fall}]:[]};
+  if(pair)state.eb.push({x:140+sign*(offset-42),y:285,vx:sign*95,vy:fall});
   let previous;
   const actions=[];
   for(let tick=0;tick<12;tick++){
-    const dt=[1,2,4][(tick+phase)%3]/120;
-    const axis=policy==='brake'?brake(runtime,state,previous,name,sign,dt):
+    const dt=cadence[(tick+phase)%cadence.length]/120;
+    const axis=policy==='brake'||policy==='padded'?
+      brake(runtime,state,previous,name,sign,dt,policy==='padded'):
       runtime.decide(state,name,sign,[dt,dt],policy==='shadow',p).axis;
     actions.push(axis);
     previous={stage:state.stage,simT:state.simT,e:structuredClone(state.e)};
     Object.assign(p,runtime.advance(p,name,axis,dt));
     // Hidden trajectory belongs to the simulator, never the resolver.
     for(const body of state.e){
-      body.x+=sign*(kind==='turn'&&tick>=4?120:-120)*dt;
-      body.y+=300*dt;
+      body.x+=sign*(kind==='turn'&&tick>=(heldOut?3:4)?speed:-speed)*dt;
+      body.y+=fall*dt;
     }
     if(runtime.collision(state,p.x,dt))return {hit:true,actions};
     // collision() advances bullets on a clone only.

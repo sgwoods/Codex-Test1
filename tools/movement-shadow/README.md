@@ -1,5 +1,48 @@
 # G3.4 offline movement shadow
 
+## Professional padded braking
+
+Baseline 6682ee8c94f42748c16656398beaf5815e53559e on codex/dec-movement.
+Candidate and simulator cbee6115. Run `node tools/movement-shadow/paired.js`
+to print paired-evidence.json; `node --test tools/movement-shadow/*.test.js`
+checks both moving receipts. Original endpoint check below remains separate.
+
+Professional only: apply 12 px body and 8 px bullet margins to both axes.
+Instead of assuming lateral motion continues, expand each body's horizontal
+interval by absolute observed vx times elapsed projection time. Vertical
+motion stays linear; bullets are ballistic. Repeat current dt for the same
+120 ms horizon as below. Keep a padded-clear preference; otherwise maximize
+minimum margin over all three constant axes, ranking unpadded envelope
+contacts last. No future dt, turn flag or split enters the policy.
+
+Development reuses the single-threat grid below. Pairs add a simultaneous
+bullet 42 px behind the primary along the preferred axis, y=285, moving
+95 px/s along preference with the same fall speed. This yields body+bullet,
+turn+bullet and two-bullet trials. Held-out offsets are odd 1..95, all
+four phases of [3,1,4,2]/120 s, primary horizontal speed 165, fall speed
+345 and reversal after three ticks. Still 12 ticks (250 ms held out).
+Code was fixed before viewing holdout results, committed afterward due
+to an index permission retry. Treat this split as consumed.
+
+Each control column is **control hits / saved by candidate / new hits**.
+Repair counts track earlier brake-only losses against shadow, not net gains.
+
+| Panel | Trials | Padded hits | Frozen | Shadow | Brake | Repaired |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| Development single | 882 | 20 | 90/70/0 | 84/66/2 | 46/44/18 | 28/28 |
+| Development pair | 882 | 28 | 129/101/0 | 134/110/4 | 46/36/18 | 16/18 |
+| Held-out single | 1152 | 70 | 141/85/14 | 132/68/6 | 114/68/24 | 48/48 |
+| Held-out pair | 1152 | 94 | 211/135/18 | 203/125/16 | 114/48/28 | 19/25 |
+
+**Reject for migration.** All 28 original regressions were repaired but
+two new single failures appeared on development and 22 new failures
+against shadow across held-out trials. In the retained held-out straight
+body example (sign -1, phase 2, offset 37), padded reverses on tick two
+and hits on tick five while shadow survives. Next investigate unnecessary
+reversals on straight approaches with a fresh split. These scripted
+collisions do not qualify real enemy motion, aiming, capture or careers.
+Expert remains unchanged and is not part of this new panel.
+
 ## Moving threats: predictive braking
 
 Baseline aa332e90972ff449820e654f0a4116e5fe6d8a2f, codex/dec-movement.
