@@ -123,11 +123,8 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-<<<<<<< HEAD
-1. Test earlier braking with moving hazards and same-build replay checkpoints.
-=======
 1. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
->>>>>>> origin/main
+   Continue moving-hazard braking and same-build replay qualification below.
 2. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
 3. G2: append final observations, regenerate/read charts and reconcile this packet.
