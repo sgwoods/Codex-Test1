@@ -3,6 +3,9 @@
 This document is the current source of truth for external services used by
 Aurora Galactica, what they are used for, and what is local-only instead.
 
+See [zero-subscription migration](SERVICE_MIGRATION.md) for the audit,
+decision gates and fallback plan. No subscription changes have been made.
+
 ## Runtime Services
 
 ### Supabase
@@ -18,6 +21,10 @@ Aurora Galactica, what they are used for, and what is local-only instead.
 - Data API tables:
   - `public.scores`
   - `public.profiles`
+  - `public.game_scores` (Guardians); Aurora uses `scores`
+- Public builds rewrite score submission to `submit_platform_score` in
+  `tools/build/build-index.js`. Preserve this function and its grants.
+- Confirmation and recovery also depend on the Auth project's mail settings.
 - Data API access contract:
   - `SUPABASE_DATA_API_ACCESS.md`
   - `supabase/data-api-access-contract.sql`
@@ -40,6 +47,15 @@ Aurora Galactica, what they are used for, and what is local-only instead.
 - Used for:
   - in-game bug reports
   - in-game feature requests
+- Delivery: the destination is controlled outside the repo by the form key.
+  The success message names Modem; verify actual routing in the dashboard.
+  Failure opens a mail draft addressed to Modem. See
+  `src/js/03-platform-services.js` and `src/js/00-boot.js`.
+
+### Modem (proposed retirement)
+
+- Feedback mailbox fallback and issue triage, not score or identity storage.
+- See `AGENTS.md`, GitHub issue #249 and the migration checklist.
 - Main runtime code:
   - `src/js/00-boot.js`
 
@@ -162,6 +178,7 @@ These are not external services.
 
 - Supabase
 - Web3Forms
+- Modem feedback fallback
 - YouTube playlist embed, only when Arcade Music is configured
 
 ### Hosting Dependencies
