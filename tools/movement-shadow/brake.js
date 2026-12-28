@@ -10,7 +10,7 @@ function observe(state,previous){
   });
 }
 
-function brake(runtime,state,previous,name,preferred,dt,padded=false){
+function brake(runtime,state,previous,name,preferred,dt,padded=false,joint=false){
   const pro=padded && name==='professional';
   const hp=runtime.playerBox();
   const threats=observe(state,previous).map(e=>{
@@ -19,8 +19,9 @@ function brake(runtime,state,previous,name,preferred,dt,padded=false){
   });
   for(const b of state.eb)threats.push({...b,w:hp.w,h:hp.h,pad:pro?8:0});
   // Repeat only the current tick length. Re-plan after every observation.
+  let directAxis=preferred,bestDirect=-Infinity,hasClearPath=false;
   function clearance(axis){
-    let p=state.p,nearest=Infinity,physical=Infinity;
+    let p=state.p,nearest=Infinity,physical=Infinity,direct=Infinity;
     for(let i=1;i<=Math.ceil(.12/dt);i++){
       p=runtime.advance(p,name,axis,dt);
       const t=i*dt;
@@ -32,8 +33,11 @@ function brake(runtime,state,previous,name,preferred,dt,padded=false){
         const gap=Math.max(dx,dy);
         nearest=Math.min(nearest,gap-h.pad);
         physical=Math.min(physical,gap);
+        if(joint)direct=Math.min(direct,Math.max(Math.abs(p.x-h.x-h.vx*t)-h.w,dy));
       }
     }
+    if(physical>=0)hasClearPath=true;
+    if(joint && direct>bestDirect+1e-9){directAxis=axis;bestDirect=direct;}
     // A predicted contact must rank below any physically clear path.
     return pro && physical<0?physical-12:nearest;
   }
@@ -44,6 +48,7 @@ function brake(runtime,state,previous,name,preferred,dt,padded=false){
     if(gap>best+1e-9){axis=choice;best=gap;}
     if(!pro && best>=0)break;
   }
-  return axis;
+  // If every axis intersects the envelope, maximize worst nominal clearance.
+  return joint && !hasClearPath?directAxis:axis;
 }
 module.exports={observe,brake};
