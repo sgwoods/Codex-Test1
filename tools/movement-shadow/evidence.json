@@ -1,0 +1,448 @@
+{
+  "baseline": "f4f64ac7a816484a13bd85067a39f5b91a8fc564",
+  "runtimeSha256": "389c2ebcd519fc199faf476b9fe657c0b1eeeb1afd7c2bb9ccaa1ba351768d2d",
+  "expert": {
+    "trace": [
+      [
+        "human",
+        1,
+        2,
+        33.333333333333336,
+        130.69866666666667,
+        320.96000000000004
+      ],
+      [
+        "expert",
+        1,
+        0,
+        8.333333333333334,
+        133.27946666666668,
+        309.696
+      ],
+      [
+        "expert",
+        1,
+        2,
+        41.66666666666667,
+        142.25098666666668,
+        269.1456
+      ],
+      [
+        "expert",
+        1,
+        2,
+        75,
+        152.56189866666668,
+        309.32736
+      ],
+      [
+        "expert",
+        -1,
+        1,
+        16.666666666666668,
+        155.99186346666667,
+        205.797888
+      ],
+      [
+        "expert",
+        -1,
+        0,
+        25,
+        157.36174762666667,
+        164.3860992
+      ],
+      [
+        "expert",
+        0,
+        1,
+        0,
+        159.27958545066667,
+        115.07026944
+      ],
+      [
+        "expert",
+        -1,
+        2,
+        33.333333333333336,
+        158.80339083946666,
+        -14.285838336000012
+      ],
+      [
+        "human",
+        -1,
+        0,
+        8.333333333333334,
+        158.48958038528,
+        -37.65725450240001
+      ],
+      [
+        "expert",
+        -1,
+        1,
+        16.666666666666668,
+        157.29308365858134,
+        -71.78980360192
+      ]
+    ],
+    "controls": [
+      {
+        "dt": 0.008333333333333333,
+        "mirror": false,
+        "frozen": {
+          "axis": 0,
+          "x": 120,
+          "actualX": 122.618,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 122.9456,
+          "actualX": 122.9456,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      },
+      {
+        "dt": 0.016666666666666666,
+        "mirror": false,
+        "frozen": {
+          "axis": 0,
+          "x": 120,
+          "actualX": 124.312,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 125.6224,
+          "actualX": 125.6224,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      },
+      {
+        "dt": 0.03333333333333333,
+        "mirror": false,
+        "frozen": {
+          "axis": 0,
+          "x": 120,
+          "actualX": 124.928,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 130.1696,
+          "actualX": 130.1696,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      },
+      {
+        "dt": 0.008333333333333333,
+        "mirror": true,
+        "frozen": {
+          "axis": 0,
+          "x": 160,
+          "actualX": 157.382,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 157.0544,
+          "actualX": 157.0544,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      },
+      {
+        "dt": 0.016666666666666666,
+        "mirror": true,
+        "frozen": {
+          "axis": 0,
+          "x": 160,
+          "actualX": 155.688,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 154.3776,
+          "actualX": 154.3776,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      },
+      {
+        "dt": 0.03333333333333333,
+        "mirror": true,
+        "frozen": {
+          "axis": 0,
+          "x": 160,
+          "actualX": 155.072,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 149.8304,
+          "actualX": 149.8304,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      }
+    ],
+    "grid": {
+      "body": {
+        "cases": 882,
+        "falseSafe": 204,
+        "shadowFalseSafe": 0,
+        "frozenHits": 372,
+        "shadowHits": 372,
+        "saved": 0,
+        "regressed": 0,
+        "mixedAxisChanges": 0
+      },
+      "bullet": {
+        "cases": 882,
+        "falseSafe": 24,
+        "shadowFalseSafe": 0,
+        "frozenHits": 252,
+        "shadowHits": 252,
+        "saved": 0,
+        "regressed": 0,
+        "mixedAxisChanges": 0
+      }
+    }
+  },
+  "professional": {
+    "trace": [
+      [
+        "human",
+        1,
+        2,
+        33.333333333333336,
+        130.69866666666667,
+        320.96000000000004
+      ],
+      [
+        "professional",
+        1,
+        0,
+        8.333333333333334,
+        133.28773333333334,
+        310.68800000000005
+      ],
+      [
+        "professional",
+        1,
+        2,
+        41.66666666666667,
+        142.41136,
+        273.70880000000005
+      ],
+      [
+        "professional",
+        1,
+        2,
+        75,
+        153.04820266666667,
+        319.10528000000005
+      ],
+      [
+        "professional",
+        -1,
+        1,
+        16.666666666666668,
+        156.57547306666666,
+        211.63622400000003
+      ],
+      [
+        "professional",
+        -1,
+        0,
+        25,
+        157.98087808,
+        168.6486016
+      ],
+      [
+        "professional",
+        0,
+        1,
+        0,
+        159.94844509866667,
+        118.05402112000002
+      ],
+      [
+        "professional",
+        -1,
+        2,
+        33.333333333333336,
+        159.3996588544,
+        -16.46358732799999
+      ],
+      [
+        "human",
+        -1,
+        0,
+        8.333333333333334,
+        159.06951528277332,
+        -39.61722859519999
+      ],
+      [
+        "professional",
+        -1,
+        1,
+        16.666666666666668,
+        157.813818901504,
+        -75.34178287615998
+      ]
+    ],
+    "controls": [
+      {
+        "dt": 0.008333333333333333,
+        "mirror": false,
+        "frozen": {
+          "axis": -1,
+          "x": 116.77333333333334,
+          "actualX": 122.59013333333333,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 122.59013333333333,
+          "actualX": 122.59013333333333,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      },
+      {
+        "dt": 0.016666666666666666,
+        "mirror": false,
+        "frozen": {
+          "axis": -1,
+          "x": 113.54666666666667,
+          "actualX": 124.20053333333334,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 124.20053333333334,
+          "actualX": 124.20053333333334,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      },
+      {
+        "dt": 0.03333333333333333,
+        "mirror": false,
+        "frozen": {
+          "axis": -1,
+          "x": 107.09333333333333,
+          "actualX": 124.48213333333334,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": -1,
+          "x": 124.48213333333334,
+          "actualX": 124.48213333333334,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": -1
+      },
+      {
+        "dt": 0.008333333333333333,
+        "mirror": true,
+        "frozen": {
+          "axis": 1,
+          "x": 163.22666666666666,
+          "actualX": 157.40986666666666,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 157.40986666666666,
+          "actualX": 157.40986666666666,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      },
+      {
+        "dt": 0.016666666666666666,
+        "mirror": true,
+        "frozen": {
+          "axis": 1,
+          "x": 166.45333333333332,
+          "actualX": 155.79946666666666,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 155.79946666666666,
+          "actualX": 155.79946666666666,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      },
+      {
+        "dt": 0.03333333333333333,
+        "mirror": true,
+        "frozen": {
+          "axis": 1,
+          "x": 172.90666666666667,
+          "actualX": 155.51786666666666,
+          "predictedHit": false,
+          "hit": true
+        },
+        "shadow": {
+          "axis": 1,
+          "x": 155.51786666666666,
+          "actualX": 155.51786666666666,
+          "predictedHit": true,
+          "hit": true
+        },
+        "constantAxis": 1
+      }
+    ],
+    "grid": {
+      "body": {
+        "cases": 882,
+        "falseSafe": 198,
+        "shadowFalseSafe": 0,
+        "frozenHits": 366,
+        "shadowHits": 366,
+        "saved": 0,
+        "regressed": 0,
+        "mixedAxisChanges": 24
+      },
+      "bullet": {
+        "cases": 882,
+        "falseSafe": 183,
+        "shadowFalseSafe": 0,
+        "frozenHits": 231,
+        "shadowHits": 210,
+        "saved": 21,
+        "regressed": 0,
+        "mixedAxisChanges": 56
+      }
+    }
+  }
+}

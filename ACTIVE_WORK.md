@@ -14,16 +14,20 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- Recovery sequence step 1 merged PR266. Step 2 (G6.3) uses [restore instructions](RECOVERY_266.md).
-  Step 3 (G1.3/G2.3) measured worker throughput and local retrieval. Next is
-  step 4 (G3.4), then step 5 (G4.2) and step 6 (G5.3). Retain this numbering.
+- Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
+  [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
+  PR267 (d42e2cb4). See [portability](PORTABILITY.md).
+- Step 4 G3.4 [movement experiment](tools/movement-shadow/README.md) predicts
+  first-tick endpoints correctly across 3,528 cases. Six lethal fixtures remain.
+- Step 5 G4.2 [replay characterization](tools/replay-probe/README.md) detects
+  three deliberate errors. First historical mismatch sampled at 1.512 seconds.
+- See [paired regression targets](tools/movement-shadow/PAIRS.md) before tuning.
+- Step 6 (G5.3) Guardians qualification remains pending. Retain this numbering.
 
 - G2 [local retrieval pilot](tools/pilot-retrieval/README.md), f4f64ac7:
   BM25 vs Ollama top-1 11 vs 10 of 12; both top-3 11. Small authored set;
   test independent questions before changing retrieval defaults.
 
-- PR266 merged at f4f64ac7 after both CI checks passed. The recovery pilot
-  continues on codex/recovery-pilot. See [portability](PORTABILITY.md).
 - [Offline worker pilot](tools/pilot-efficiency/README.md) measured 1.73x
   for 96 tests with equivalent outcomes. Keep socket jobs sequential.
   Experimental bot motion remains excluded. No hosted release authorized.
@@ -115,14 +119,15 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-1. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
-2. G3.4: retain rejected A8 evidence and baseline runtime until
+1. Test earlier braking with moving hazards and same-build replay checkpoints.
+2. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
+3. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
-3. G2: append final observations, regenerate/read charts and reconcile this packet.
-4. G4/G5.3: extend the qualified replay prefix and obtain healthy native recording
+4. G2: append final observations, regenerate/read charts and reconcile this packet.
+5. G4/G5.3: extend the qualified replay prefix and obtain healthy native recording
    before claiming movie playback acceptance; Rival replay remains unsupported.
-5. G6.2: retain bounded tail repair; full reference phrase/audio fidelity separate.
-6. G1.2/G6.3: containment and broader off-machine recovery remain future blocks.
+6. G6.2: retain bounded tail repair; full reference phrase/audio fidelity separate.
+7. G1.2/G6.3: containment and broader off-machine recovery remain future blocks.
 
 
 Wizard remains a later explicitly unranked stress-test option. Report goals

@@ -1,0 +1,147 @@
+{
+  "method": {
+    "probe.js": "dca0e381f70c859aa22376f0a456c39ce929a0b4c4eb6e991833f869e5505b83",
+    "measure.js": "003b1481678f26c72fc6caea78566eaa8a8838b9d984160450b5fb5399dc3be4"
+  },
+  "hashes": {
+    "reference-artifacts/preserved-sources/neo-galaga-history-2026-03-to-2026-04/sessions/neo-galaga-session-ngt-1774353057804-3.json": "de7facd8ba8bf00906048a9b0206c8730d00d64f1a8515cedc182c7b025c4408",
+    "tools/harness/run-gameplay.js": "3ab0dfef66fbdfa83100040725f7f5559df30400e60612216490cb81c7b55af2",
+    "src/js/00-boot.js": "3b6423884ba2b701a1e473ac33a45b73dd3a6d3c242f717c667d69e7e2ee6e0d",
+    "src/js/05-player-flow.js": "e7507abfeeb1b7fb31ad9a8c65414cbed9dd606652c58918e56dfd9ffa0c62f1",
+    "src/js/10-gameplay.js": "9aafedc92487daf8c2924d1c891f6a6b109a57f383985e94cc85f22cba091121",
+    "src/js/01-runtime-shell.js": "51aa6457e160e430db95288a2ada804507dcc0ec9ba3d241b1e9cf277cd68a9e",
+    "src/js/21-render-board.js": "0dc985230420bb1281a22992ca9cd78b8516196f81b19a6c1d71e7a761c036cc",
+    "src/js/05-player-combat.js": "c01720fd25b08ef4e439107d2aca1a3a0915149ac675f203f61d245bf94d722f"
+  },
+  "controls": 75,
+  "startT": 0.01,
+  "archiveShots": 17,
+  "results": [
+    {
+      "hz": 30,
+      "ticks": 179,
+      "traceSha256": "2ded9a26f1ac70f8c8bbe062af484fa9232b5752f68ef1e5b207b889b9909cfd",
+      "shots": 13,
+      "repeat": true,
+      "restoredAfterTicks": [
+        32,
+        58
+      ],
+      "delayed": {
+        "tick": 32,
+        "t": 1.0766666666666667,
+        "field": "p.x",
+        "expected": 201.58333333333331,
+        "actual": 204.89
+      },
+      "dropped": {
+        "tick": 58,
+        "t": 1.9433333333333334,
+        "field": "p.cd",
+        "expected": 0.095,
+        "actual": 0
+      },
+      "missingClock": {
+        "tick": 33,
+        "t": 1.11,
+        "field": "p.x",
+        "expected": 196.29266666666663,
+        "actual": 193.73266666666666
+      },
+      "archiveX": {
+        "compared": 12,
+        "mismatches": 9,
+        "first": {
+          "t": 1.512,
+          "tick": 45,
+          "archive": 181.15,
+          "probe": 194.36
+        }
+      }
+    },
+    {
+      "hz": 60,
+      "ticks": 359,
+      "traceSha256": "3a568179bf921435ba9dde64bbcac83b81049a311795dc5f62130f2bf66e401c",
+      "shots": 13,
+      "repeat": true,
+      "restoredAfterTicks": [
+        64,
+        116
+      ],
+      "delayed": {
+        "tick": 64,
+        "t": 1.0766666666666667,
+        "field": "p.x",
+        "expected": 204.06333333333333,
+        "actual": 204.89
+      },
+      "dropped": {
+        "tick": 116,
+        "t": 1.9433333333333334,
+        "field": "p.cd",
+        "expected": 0.095,
+        "actual": 0
+      },
+      "missingClock": {
+        "tick": 65,
+        "t": 1.0933333333333333,
+        "field": "p.x",
+        "expected": 202.57533333333333,
+        "actual": 201.93533333333335
+      },
+      "archiveX": {
+        "compared": 12,
+        "mismatches": 9,
+        "first": {
+          "t": 1.512,
+          "tick": 90,
+          "archive": 181.15,
+          "probe": 187.72
+        }
+      }
+    },
+    {
+      "hz": 120,
+      "ticks": 718,
+      "traceSha256": "6457dd06c433a9b19b447b654faf4fa249d4cb8d611bc1e552703d8005aecc5f",
+      "shots": 13,
+      "repeat": true,
+      "restoredAfterTicks": [
+        128,
+        232
+      ],
+      "delayed": {
+        "tick": 128,
+        "t": 1.0766666666666667,
+        "field": "p.x",
+        "expected": 204.6833333333333,
+        "actual": 204.89
+      },
+      "dropped": {
+        "tick": 232,
+        "t": 1.9433333333333334,
+        "field": "p.cd",
+        "expected": 0.095,
+        "actual": 0
+      },
+      "missingClock": {
+        "tick": 129,
+        "t": 1.085,
+        "field": "p.x",
+        "expected": 204.29066666666665,
+        "actual": 204.13066666666666
+      },
+      "archiveX": {
+        "compared": 12,
+        "mismatches": 9,
+        "first": {
+          "t": 1.512,
+          "tick": 180,
+          "archive": 181.15,
+          "probe": 188.76
+        }
+      }
+    }
+  ]
+}

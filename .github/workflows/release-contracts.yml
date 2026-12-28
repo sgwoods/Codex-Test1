@@ -28,6 +28,11 @@ jobs:
         run: npm test
       - name: Test controller parity with source-backed simulations
         run: npm run test:sim
+      - name: Verify offline movement, paired careers and replay evidence
+        run: |
+          node --test tools/testing/a8-pairs.test.js
+          node tools/movement-shadow/measure.js
+          node tools/replay-probe/measure.js
       - name: Retain development test receipts
         if: always()
         uses: actions/upload-artifact@v4
