@@ -22,3 +22,27 @@ independent samples. This tests the runtime and persona input, not native
 movie playback, browser timing, scoring persistence or physical controls.
 Keep preview status. Compare Expert and Professional hazard response on
 held-out seeds before adjusting policy. Do not infer Aurora skill from these runs.
+
+## G5.3 paired skill ladder
+
+Baseline a3d07bb1 runtime, source fingerprints and individual outcomes in
+ladder.json. Run `node tools/replay-probe/ladder.js --check`. Seeds 81001
+through 81010, 60 Hz, three ships, three-stage harness, ten-minute cap.
+The four native adapter personas see the same seed list. The fifth arm
+copies only effective Expert safeLane* settings into Professional in its own
+VM. Inputs change the subsequent world, so threats need not stay identical.
+
+| Profile | Final stage 1 / 2 / 3 | Clears | Capped | Median observed score |
+| --- | --- | ---: | ---: | ---: |
+| Novice | 3 / 5 / 2 | 0 | 0 | 3645 |
+| Advanced | 5 / 5 / 0 | 0 | 0 | 2795 |
+| Expert | 0 / 1 / 9 | 7 | 0 | 7695 |
+| Professional | 8 / 0 / 2 | 0 | 0 | 1810 |
+| Professional + Expert lanes | 0 / 0 / 10 | 5 | 2 | 7160 |
+
+The lane planner is a strong contributor, not the whole gap. Professional
+improved on all ten paired scores, but did not outrank Expert. Seeds 81006
+and 81009 still had seven and one enemies at cutoff. Scores include partial
+runs, not inferred endings. Next measure time since last kill and suppressed
+fire for those cases, then repeat on unseen seeds and variable timing.
+Advanced lost nine runs to shots; investigate separately. No live tuning.
