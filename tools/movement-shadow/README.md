@@ -91,6 +91,7 @@ Baseline f4f64ac7a816484a13bd85067a39f5b91a8fc564. From repo root run
 `node tools/movement-shadow/measure.js --check` to assert behavior and compare
 the complete deterministic output to evidence.json. Without --check the same
 probe prints a new report without reading the snapshot. No browser or build.
+CI runs it without --check so only the behavioral asserts gate pull requests.
 runtimeSha256 hashes JSON of the six ordered source texts loaded by shadow.js.
 
 ## Experiment

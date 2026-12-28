@@ -126,15 +126,15 @@ Never put the key in project files. Newer evidence is not yet covered by that ar
 
 ## Next Minor Goals
 
-1. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
-   Continue moving-hazard braking and same-build replay qualification below.
-2. G3.4: retain rejected A8 evidence and baseline runtime until
+1. Investigate simultaneous threats and replay pause/capture checkpoints.
+2. Verify Pause focus during actual gameplay and repeat recovery on another Mac.
+3. G3.4: retain rejected A8 evidence and baseline runtime until
    a candidate passes both calculation/lifecycle and career acceptance.
-3. G2: append final observations, regenerate/read charts and reconcile this packet.
-4. G4/G5.3: extend the qualified replay prefix and obtain healthy native recording
+4. G2: append final observations, regenerate/read charts and reconcile this packet.
+5. G4/G5.3: extend the qualified replay prefix and obtain healthy native recording
    before claiming movie playback acceptance; Rival replay remains unsupported.
-5. G6.2: retain bounded tail repair; full reference phrase/audio fidelity separate.
-6. G1.2/G6.3: containment and broader off-machine recovery remain future blocks.
+6. G6.2: retain bounded tail repair; full reference phrase/audio fidelity separate.
+7. G1.2/G6.3: containment and broader off-machine recovery remain future blocks.
 
 
 Wizard remains a later explicitly unranked stress-test option. Report goals

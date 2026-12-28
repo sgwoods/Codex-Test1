@@ -56,7 +56,8 @@ From checkout root, Node v26.15.1, no dependencies or writes:
     node tools/replay-probe/measure.js --check
 
 The second command asserts the entire evidence.json report including method,
-runtime source, archive and trace SHA-256s. Baseline f4f64ac7a816484a13bd85067a39f5b91a8fc564.
+runtime source, archive and trace SHA-256s. CI runs only the first command,
+so behavioral asserts gate pull requests without pinning source hashes. Baseline f4f64ac7a816484a13bd85067a39f5b91a8fc564.
 Trace digest covers JSON of all post-step checkpoints, including cursor and input
 state. The archive path is the first hashes key. No copied session metadata.
 
