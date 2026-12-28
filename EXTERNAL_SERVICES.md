@@ -51,13 +51,13 @@ decision gates and fallback plan. No subscription changes have been made.
   The success message names Modem; verify actual routing in the dashboard.
   Failure opens a mail draft addressed to Modem. See
   `src/js/03-platform-services.js` and `src/js/00-boot.js`.
+- Main runtime code:
+  - `src/js/00-boot.js`
 
 ### Modem (proposed retirement)
 
 - Feedback mailbox fallback and issue triage, not score or identity storage.
 - See `AGENTS.md`, GitHub issue #249 and the migration checklist.
-- Main runtime code:
-  - `src/js/00-boot.js`
 
 ### YouTube Playlist Embed
 
