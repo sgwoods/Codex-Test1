@@ -113,3 +113,44 @@ clock offsets plus exact subsequent dt/edge ordering. Restore in a fresh full
 adapter and compare per-step against uninterrupted play across pause, restart
 and transitions. This isolated slice does not qualify full G4.2 or G4.3,
 Watch/Rival, movie playback, visual or audio fidelity.
+
+## Aurora variable-step world replay
+
+Baseline 5939c0eff66f7f0e15e4cad0a0f5028c44fa5e8a, Node v26.15.1:
+
+    node --test tools/replay-probe/aurora.test.js
+    node tools/replay-probe/aurora.test.js --report
+
+aurora-evidence.json retains source and method SHA-256s and a trace digest
+(SHA-256 of the JSON array of per-frame JSON SHA-256s). Frames regenerate
+in memory. Seed 1979, direct stage 3 spawn, player (140,340), controlled
+clock. Reuse the historical session above as input only: 372 movement/fire
+edges in archive order, applied by step end with recorded press timestamps.
+Cycle 1/120, 1/60, 1/30, .013 and .019 seconds. No forced enemy deaths,
+timer skips or injected stage changes in the control.
+
+The VM calls stepAuroraRuntime with actual pack rules, entity construction,
+enemy updates, collisions, scoring, challenge resolution and stage flow.
+Each frame retains dt, edges, structured clone of the entire runtime state,
+external clocks, keys, RNG cursors and per-step logged events. Compare
+enumerable data recursively without rounding, world first then external
+state then events. A fresh VM replays from spawn or the post-tick 1400
+checkpoint; neither reads expected state to advance subsequent ticks.
+
+Both matched through tick 1800 (32.52 s). Challenge clear 1264, transition
+started 1345, stage 4 spawned 40 live enemies at 1509. Final score 6600,
+70 shots, 37 hits, 38 live enemies and one enemy bullet.
+
+| Independent fault | First tick | First unequal field | Expected / observed |
+| --- | ---: | --- | --- |
+| Add 20 ms to remaining transition after 1508 | 1509 | world.stage | 4 / 3 |
+| Increment gameplay RNG state after 1508 | 1509 | world.e.0.id | 890639815 / 496934768 |
+| Replace spawn dt .013 with 1/60 | 1509 | world.simT | 27.261667 / 27.265333 |
+
+Scope: same-build simulation, not historical agreement or native browser
+capture. Synthetic step schedule and shell key dispatch; release metadata
+and preferences use defaults, reference audio disabled, cosmetic randomness
+seeded separately (17). No rendering, starfield updates, storage, audio,
+commentary or browser event loop. Equality checks values, not alias identity.
+One challenge-to-regular transition only; test a normal clear, capture links,
+pause/resume and native frame timing before generalizing.
