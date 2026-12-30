@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Aurora | Platform insights</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:32px 4%;font:15px/1.5 system-ui;color:#202c35;background:#f6f8f9;font-variant-numeric:tabular-nums}
+header,nav,form,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:30px}
+h2{font-size:18px;margin:22px 0 10px}
+small,label,p{font-size:13px;color:#526272}
+button,select,input{font:inherit;color:inherit;border:1px solid #becbd0;background:white;border-radius:6px;padding:8px 12px;min-height:40px}
+button,select{cursor:pointer}
+button:hover{border-color:#10736b}
+#import{background:#09675e;color:white;border-color:transparent}
+#import:hover{background:#054f48}
+#source{margin:22px 0 0;background:#dcefeb;padding:10px 14px;overflow-wrap:anywhere}
+#source.example{background:#ffedbe;color:#634301}
+#error{color:#ac2819;overflow-wrap:anywhere}
+#empty{text-align:center;padding:12vh 0}
+form{align-items:end;padding:20px 0}
+label{flex:1 1 125px;min-width:0}
+select,input{display:block;width:100%;margin-top:4px;color:#202c35}
+.stats{background:white;border-block:1px solid #dae1e4;padding:18px}
+.stats div{flex:1 1 130px;overflow-wrap:anywhere}
+strong{display:block;font-size:24px}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+article{min-width:0}
+.scroll{overflow:auto;max-height:420px}
+table{border-spacing:0;width:100%;background:white;white-space:nowrap;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid #e2e8eb;padding:10px}
+th{position:sticky;top:0;background:#e8eef0;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.bar{background:linear-gradient(to right,var(--ink) var(--size),transparent var(--size)) bottom left/100% 4px no-repeat}
+#notes{margin-top:16px}
+[hidden]{display:none!important}
+</style>
+<header><div><small>AURORA / OFFLINE</small><h1>Platform insights</h1></div>
+<nav><button id="example">View example</button><button id="import">Import CSV</button>
+<input hidden type="file" id="file" accept=".csv,text/csv"></nav></header>
+<p id="error" role="alert"></p>
+<div id="source" hidden></div>
+<section id="empty"><h2>No metrics loaded</h2><p>Import a daily UTC aggregate CSV or explore fictional data. Files stay on this device.</p></section>
+<main hidden id="panel">
+<form id="filters">
+<label>Game<select id="game"></select></label>
+<label>Lane<select id="lane"></select></label>
+<label>Build<select id="build"></select></label>
+<label>Audience<select id="mode"><option value="">All modes</option><option value="human">Human</option><option value="automated">Automated</option></select></label>
+<label>From (UTC)<input type="date" id="from"></label>
+<label>Through (UTC)<input type="date" id="to"></label>
+<button type="reset">Reset</button>
+</form>
+<p id="status" role="status"></p>
+<section id="results">
+<div class="stats" id="stats"></div>
+<h2>Daily activity</h2><div class="scroll" id="daily"></div>
+<div class="tables">
+<article><h2>Stages reached</h2><div class="scroll" id="stages"></div></article>
+<article><h2>Event totals</h2><div class="scroll" id="events"></div></article>
+</div>
+<p id="notes">Automated includes watch, rival, demo, test and replay. Counts are events, not unique players. Mean time includes completions and abandonments. Bars compare values within each column.</p>
+</section></main>
+<script>
+'use strict';
+const header = 'day,game,mode,event,stage,build,lane,total,seconds';
+const events = 'platform_open game_selected game_started stage_reached game_completed game_abandoned watch_started replay_started runtime_error'.split(' ');
+const modes = 'human watch rival demo test replay'.split(' ');
+const ended = event => event === 'game_completed' || event === 'game_abandoned';
+
+function parse(csv) {
+  const rows = [];
+  let count = 0, secondsSum = 0;
+  const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/);
+  for (const [i,line] of lines.entries()) {
+    if (i && !line) continue;
+    const fail = () => { throw Error('Invalid aggregate CSV at line ' + (i+1)); };
+    const fields = [];
+    const token = /(?:"((?:[^"]|"")*)"|([^",]*))(?:,|$)/y;
+    do {
+      const match = token.exec(line);
+      if (!match || fields.length >= 9) fail();
+      fields.push(match[1] === undefined ? match[2] : match[1].replaceAll('""','"'));
+      if (!match[0].endsWith(',')) break;
+    } while (true);
+    if (fields.length !== 9) fail();
+    if (!i) {
+      if (fields.join(',') !== header) fail();
+      continue;
+    }
+    const [day,game,mode,event,s,build,lane,t,d] = fields;
+    const stage = Number(s), total = Number(t), seconds = Number(d);
+    const date = new Date(day+'T00:00:00Z');
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isFinite(+date) ||
+        date.toISOString().slice(0,10) !== day || !/^[a-z0-9][a-z0-9_-]*$/.test(game) ||
+        !modes.includes(mode) || !events.includes(event) || !build.trim() ||
+        !['dev','beta','production'].includes(lane) ||
+        ![s,t,d].every(v => /^\d+$/.test(v)) || stage > 999 ||
+        seconds > (ended(event) ? total*86400 : 0) ||
+        !Number.isSafeInteger(count += total) || !Number.isSafeInteger(secondsSum += seconds)) fail();
+    rows.push({day,game,mode,event,stage,build,lane,total,seconds});
+  }
+  return rows;
+}
+
+function summarize(rows, filter) {
+  const days = new Map(), stages = new Map(), totals = new Map();
+  const bucket = () => ({human:0, automated:0, completed:0, abandoned:0, seconds:0});
+  const all = bucket();
+  for (const row of rows) {
+    const {day,stage,event,total,seconds,mode} = row;
+    if (['game','lane','build'].some(k => filter[k] && filter[k] !== row[k]) ||
+        (filter.from && day < filter.from) || (filter.to && day > filter.to) ||
+        (filter.mode === 'automated' ? mode === 'human' : filter.mode && mode !== filter.mode)) continue;
+    if (!days.has(day)) days.set(day,bucket());
+    totals.set(event,(totals.get(event)||0)+total);
+    if (event === 'stage_reached') stages.set(stage,(stages.get(stage)||0)+total);
+    for (const b of [all,days.get(day)]) {
+      if (event === 'stage_reached' && total) b.peak = Math.max(b.peak ?? 0,stage);
+      if (event === 'game_started') b[mode === 'human' ? 'human' : 'automated'] += total;
+      if (event === 'game_completed') b.completed += total;
+      if (event === 'game_abandoned') b.abandoned += total;
+      b.seconds += seconds;
+    }
+  }
+  return {days,stages,totals,all};
+}
+
+const mean = b => b.completed+b.abandoned ? b.seconds/(b.completed+b.abandoned) : null;
+const $ = id => document.getElementById(id);
+const keys = ['game','lane','build'];
+let data = [];
+function node(tag,value) {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  return el;
+}
+function table(id, labels, rows) {
+  const table = document.createElement('table');
+  const head = table.createTHead().insertRow();
+  const body = table.createTBody();
+  const max = labels.map((label,i) => rows.reduce((n,r) => Math.max(n,Number(r[i])||0),0));
+  labels.forEach(label => head.append(node('th',label)));
+  for (const row of rows) {
+    const tr = body.insertRow();
+    row.forEach((v,i) => {
+      const td = tr.insertCell();
+      td.textContent = v === null ? 'N/A' : v.toLocaleString('en-US',{maximumFractionDigits:1});
+      if (i && v && max[i]) {
+        td.className = 'bar';
+        td.style.setProperty('--size',100*v/max[i]+'%');
+        td.style.setProperty('--ink',['#cf7322','#12867a','#7763bc'][i%3]);
+      }
+    });
+  }
+  $(id).replaceChildren(rows.length ? table : node('p','No stage events'));
+}
+function render() {
+  const f = Object.fromEntries([...keys,'mode','from','to'].map(k => [k,$(k).value]));
+  const {days,stages,totals,all:b} = summarize(data,f);
+  $('status').textContent = days.size ? '' : f.to && f.from > f.to ? 'Check date order.' : 'No matching records.';
+  $('results').hidden = !days.size;
+  $('stats').replaceChildren(...Object.entries({
+    'Human starts':b.human,'Automated starts':b.automated,Completed:b.completed,
+    Abandoned:b.abandoned,'Mean seconds':mean(b)?.toFixed(1) ?? 'N/A',Errors:totals.get('runtime_error')||0
+  }).map(([label,value]) => {
+    const item = node('div','');
+    item.append(node('small',label),node('strong',value.toLocaleString('en-US')));
+    return item;
+  }));
+  table('daily',['UTC day','Human starts','Auto starts','Completed','Abandoned','Peak stage','Mean seconds'],
+    [...days].sort(([a],[b]) => b.localeCompare(a)).map(([day,d]) =>
+      [day,d.human,d.automated,d.completed,d.abandoned,d.peak ?? null,mean(d)]));
+  table('stages',['Stage','Reach events'],[...stages].sort(([a],[b]) => a-b));
+  table('events',['Event','Count'],events.map(e => [e,totals.get(e)||0]));
+}
+function load(csv,name,example=false) {
+  const rows = parse(csv);
+  data = rows;
+  $('error').textContent = '';
+  $('source').hidden = false;
+  $('source').className = example ? 'example' : '';
+  $('source').textContent = name+' / '+rows.length+' aggregate rows';
+  $('panel').hidden = !rows.length;
+  $('empty').hidden = !!rows.length;
+  for (const key of keys) {
+    const select = $(key);
+    select.replaceChildren(new Option('All '+key+'s',''));
+    for (const value of [...new Set(rows.map(r => r[key]))].sort()) select.add(new Option(value,value));
+  }
+  $('filters').reset();
+  render();
+}
+for (const mode of modes.slice(1)) $('mode').add(new Option(mode,mode));
+$('filters').onchange = render;
+$('filters').onreset = () => queueMicrotask(render);
+$('filters').onsubmit = e => e.preventDefault();
+$('import').onclick = () => $('file').click();
+let revision = 0;
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  if (!file) return;
+  $('file').value = '';
+  const id = ++revision;
+  try {
+    if (file.size > 10*1024*1024) throw Error('File exceeds 10 MiB.');
+    const csv = await file.text();
+    if (revision === id) load(csv,'CSV: '+file.name);
+  } catch (e) {
+    if (revision === id) $('error').textContent = 'Import failed. '+e.message+' Previous view retained.';
+  }
+};
+$('example').onclick = () => {
+  revision++;
+  const lines = [header];
+  for (let i=1;i<=7;i++) {
+    for (const mode of ['human','demo']) {
+      const n = mode === 'human' ? 20+i*3 : 8+i;
+      const add = (event,total,stage=0,time=0) => lines.push(
+        ['2026-05-0'+i,i%2?'orbit':'nova',mode,event,stage,i<4?'v1':'v2',
+          mode==='human'?'production':'dev',total,total*time].join(','));
+      add('game_started',n);
+      add('stage_reached',n,1);
+      add('stage_reached',n-6,2);
+      add('game_completed',n-8,2,90+i*12);
+      add('game_abandoned',6,1,28);
+      add('runtime_error',i%3);
+    }
+  }
+  load(lines.join('\n'),'EXAMPLE / Fictional data',true);
+};
+</script>
+</html>
