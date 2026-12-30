@@ -2341,7 +2341,7 @@ function captureLoopError(phase,error){
    level:'error',
    suggestBugReport:1,
    summary:'Runtime loop crashed',
-   description:'The active run hit an unexpected runtime error and was paused. Export diagnostics with X and attach the session/video if it happens again.',
+   description:'The active run hit an unexpected runtime error and was paused. Please describe what you were doing when this happened.',
    prompt:'Runtime issue detected. Press X to export diagnostics or open feedback.'
   });
  }

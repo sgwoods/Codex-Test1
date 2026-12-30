@@ -8092,7 +8092,10 @@ function build(options = {}){
   };
   const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iddyodcknmxupavnuuwg.supabase.co';
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY || 'sb_publishable_306xKY5fuS0jVwkm2bxaog_OU5uFoy7';
-  const web3FormsAccessKey = process.env.WEB3FORMS_ACCESS_KEY || '';
+  const web3FormsAccessKey = process.env.AURORA_FEEDBACK_FORM_KEY || '';
+  const feedbackEmail = process.env.AURORA_FEEDBACK_EMAIL || 'platinumarcade1981@gmail.com';
+  if (feedbackEmail && (!/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(feedbackEmail) || /(?:@|\.)modem\.dev$/i.test(feedbackEmail))) throw new Error('Invalid feedback alias');
+  if (web3FormsAccessKey && !/^[\w-]+$/.test(web3FormsAccessKey)) throw new Error('Invalid feedback form key');
   const arcadeMusicPlaylistId = buildReleaseManifest.platform?.media?.arcadeMusicPlaylistId || '';
   const parseListEnv = (value) => String(value || '')
     .split(',')
@@ -8139,6 +8142,7 @@ function build(options = {}){
       && process.env.AURORA_ANALYTICS === '1' ? 'on' : 'off',
     SUPABASE_ANON_KEY: supabaseAnonKey,
     WEB3FORMS_ACCESS_KEY: web3FormsAccessKey,
+    FEEDBACK_EMAIL: feedbackEmail,
     ARCADE_MUSIC_PLAYLIST_ID_JSON: JSON.stringify(arcadeMusicPlaylistId),
     ARCADE_MUSIC_PLAYLIST_LABEL: String(buildReleaseManifest.platform?.media?.arcadeMusicPlaylistLabel || 'Platform default'),
     TEST_ACCOUNT_EMAIL: testAccountEmail,

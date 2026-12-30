@@ -399,9 +399,12 @@ body.arcadeFullscreenActive #msg{bottom:10px}
 #feedbackPanel h2{margin:0;font-size:20px;letter-spacing:.03em}
 #feedbackPanel label{display:block;margin:8px 0 5px;font-size:14px;color:#bfefff}
 #feedbackForm{display:flex;flex-direction:column;min-height:0}
+#feedbackPanel #fbContext{width:auto;vertical-align:middle}
+#feedbackForm{overflow-y:auto}
 #feedbackPanel select,#feedbackPanel input,#feedbackPanel textarea{width:100%;border:1px solid #2f5f81;background:#050a14;color:#f4f7ff;padding:8px;font:15px/1.3 "Courier New",Consolas,monospace;box-sizing:border-box}
 #feedbackPanel textarea{min-height:120px;resize:vertical}
-#feedbackActions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+#fbDestination{overflow-wrap:anywhere;font-size:14px}
+#feedbackActions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:10px}
 #feedbackActions button{border:1px solid #3d85b0;background:#0d1c36;color:#e5f9ff;padding:8px 13px;font:700 14px/1 "Courier New",Consolas,monospace;cursor:pointer}
 #feedbackActions button[type="submit"]{background:#13395f;border-color:#5dc2ff}
 #feedbackStatus{min-height:18px;font-size:13px;color:#8ed5ff;margin-top:8px}
