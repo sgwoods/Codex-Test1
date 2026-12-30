@@ -14,7 +14,7 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Platinum Gmail confirmed dashboard test and PA-1533 from local dev 1357/a9f008c1. Automated live path blocked; packaged failure/retry passed. Next verify hosted dev and beta before production. G4: da808b06 passed local dedup and UTC windows.
+- G1/G2 D1: DEV 1361 PA-1361 arrived in Spam; synthetic review P2, manual #278. Recheck delivery before beta. [Digest parity and private export](SERVICE_MIGRATION.md) before cancellation. G4 #277: 15 local tests passed; rapid exits unqualified.
 
 - PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
   proposed only. Verify invoices and delivery routing before retiring Modem.

@@ -70,6 +70,24 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
    Observe a week including cached builds. Only then revoke integrations,
    cancel Modem and verify invoice. Roll back to sanitized mail/copy on failure.
 
+### D1 cancellation gate: reporting and history
+
+Observed in shared Slack: daily 09:00 Toronto engineering notes and Monday
+weekly recap. Keep destination IDs, private links and exports outside Git.
+
+1. Inventory Modem topics, unresolved reports, issue mappings, decisions,
+   attachments, prompts, schedules, delivery logs and integrations. Export
+   permitted material privately without credentials. Record counts, checksums
+   and gaps; restore a sample and verify a topic without Modem links.
+2. Draft from GitHub PRs, issues and first-parent history between local 09:00
+   boundaries. Separate verified releases (lane, version, play URL) from
+   merged work, research and proposals. Include links, counts, direct pushes,
+   risks and next steps. Weekly: trace feedback to fixes and open requests.
+3. Compare privately for seven days including Monday. Check missing events,
+   duplicates and stale links. Require approval before posting public-safe
+   summaries only. Switch schedules without overlap, verify delivery and
+   retain manual fallback. Require separate cancellation approval.
+
 ## D2. Keep account identity and score history (G6.3, 1-2 days + observation)
 
 Owner direction (deferred): plan a separate Free organization for Aurora.
