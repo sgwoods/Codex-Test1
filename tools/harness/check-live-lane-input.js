@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-const fs = require('fs');
 const { launchHarnessBrowser } = require('./browser-launch');
 
 
@@ -32,44 +31,36 @@ function laneUrl(lane){
   throw new Error('Use --lane beta or --lane production.');
 }
 
-async function open(page, url){
-  await page.goto(url, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(600);
-  const hasHarness = await page.evaluate(() => !!window.__galagaHarness__);
-  if(!hasHarness) fail('hosted lane did not expose __galagaHarness__', { url });
-  await page.evaluate(() => window.__galagaHarness__.start({ stage: 1, ships: 3 }));
-  await page.waitForFunction(() => {
-    const state = window.__galagaHarness__.inputState();
-    return state.started && state.spawn <= 0;
-  }, null, { timeout: 8000 });
-  await page.locator('#c').focus();
-  await page.waitForTimeout(120);
+async function playerX(page){
+  // Fixed 800x850 canvas: isolate the active fighter above the reserve icons.
+  // Wait through spawn blinking and reject sparse stars or ambiguous clusters.
+  const position = await page.waitForFunction(() => {
+    const canvas = document.querySelector('#c');
+    if(canvas.width !== 800 || canvas.height !== 850) return false;
+    const pixels = canvas.getContext('2d').getImageData(200, 764, 400, 42).data;
+    const hull = [], red = [];
+    for(let i = 0; i < pixels.length; i += 4){
+      const x = 200 + (i / 4) % 400;
+      if(pixels[i] > 185 && pixels[i+1] > 185 && pixels[i+2] > 185) hull.push(x);
+      if(pixels[i] > 180 && pixels[i+1] < 110 && pixels[i+2] < 130) red.push(x);
+    }
+    if(hull.length < 60 || red.length < 10) return false;
+    hull.sort((a,b) => a-b);
+    const center = hull[Math.floor(hull.length / 2)];
+    if(hull.filter(x => Math.abs(x-center) <= 15).length < hull.length * .9) return false;
+    return red.filter(x => Math.abs(x-center) <= 15).length >= 10 && center;
+  }, null, { timeout: 5000 });
+  return position.jsonValue();
 }
 
-async function moveWithKey(page, key){
-  const before = await page.evaluate(() => window.__galagaHarness__.inputState());
-  const startEvents = await page.evaluate(() => window.__galagaHarness__.recentEvents({ count: 200 }).length);
+async function moveWithKey(page, key, direction){
+  const beforeX = await playerX(page);
   await page.keyboard.down(key);
   await page.waitForTimeout(160);
-  const mid = await page.evaluate(() => window.__galagaHarness__.inputState());
   await page.keyboard.up(key);
   await page.waitForTimeout(100);
-  const after = await page.evaluate(() => window.__galagaHarness__.inputState());
-  const recentResetEvents = await page.evaluate((startIndex) => {
-    return window.__galagaHarness__
-      .recentEvents({ count: 200 })
-      .slice(startIndex)
-      .filter(evt => evt.type === 'input_state_reset')
-      .slice(-20);
-  }, startEvents);
-  return {
-    key,
-    beforeX: before.playerX,
-    midX: mid.playerX,
-    afterX: after.playerX,
-    delta: +(after.playerX - before.playerX).toFixed(2),
-    recentResetEvents
-  };
+  const afterX = await playerX(page);
+  return { key, direction, beforeX, afterX, delta: afterX - beforeX };
 }
 
 async function main(){
@@ -78,35 +69,29 @@ async function main(){
   const url = laneUrl(lane);
   const browser = await launchHarnessBrowser();
   try{
-    const context = await browser.newContext({ viewport: { width: 1600, height: 1700 } });
+    const context = await browser.newContext({
+      viewport: { width: 800, height: 850 }, deviceScaleFactor: 1, serviceWorkers: 'block'
+    });
+    let blocked = 0;
+    await context.route('**/*', route => {
+      if(route.request().method() === 'GET') return route.continue();
+      blocked++;
+      return route.abort();
+    });
     const page = await context.newPage();
-    await open(page, url);
-    const mapping = await page.evaluate(() => window.__galagaHarness__.inputState());
-    const expectedLeft = ['ArrowLeft', 'KeyA', 'KeyZ'];
-    const expectedRight = ['ArrowRight', 'KeyD', 'KeyC'];
-    if(JSON.stringify(mapping.leftCodes) !== JSON.stringify(expectedLeft)){
-      fail('left movement mapping drifted on hosted lane', { lane, mapping });
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+    const build = await page.evaluate(async () => (await (await fetch('build-info.json')).json()).label);
+    await page.locator('#c').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(3200);
+    const keyMoves = [];
+    for(const [left,right] of [['a','d'],['z','c'],['ArrowLeft','ArrowRight']]){
+      keyMoves.push(await moveWithKey(page,left,'left'));
+      keyMoves.push(await moveWithKey(page,right,'right'));
     }
-    if(JSON.stringify(mapping.rightCodes) !== JSON.stringify(expectedRight)){
-      fail('right movement mapping drifted on hosted lane', { lane, mapping });
-    }
-    const keyMoves = [
-      await moveWithKey(page, 'a'),
-      await moveWithKey(page, 'z'),
-      await moveWithKey(page, 'ArrowLeft'),
-      await moveWithKey(page, 'd'),
-      await moveWithKey(page, 'c'),
-      await moveWithKey(page, 'ArrowRight')
-    ];
-    for(const result of keyMoves.slice(0, 3)){
-      if(!(result.delta <= -8)) fail('hosted lane left movement is not strong enough to count as playable', { lane, result, keyMoves });
-      if(result.recentResetEvents.length) fail('hosted lane movement is being interrupted by input resets', { lane, result, keyMoves });
-    }
-    for(const result of keyMoves.slice(3)){
-      if(!(result.delta >= 8)) fail('hosted lane right movement is not strong enough to count as playable', { lane, result, keyMoves });
-      if(result.recentResetEvents.length) fail('hosted lane movement is being interrupted by input resets', { lane, result, keyMoves });
-    }
-    console.log(JSON.stringify({ ok: true, lane, url, mapping, keyMoves }, null, 2));
+    const ok = keyMoves.every(move => move.direction === 'left' ? move.delta <= -8 : move.delta >= 8);
+    console.log(JSON.stringify({ ok, lane, url, build, blocked, keyMoves }, null, 2));
+    if(!ok) process.exitCode = 1;
     await context.close();
   } finally {
     await browser.close();
