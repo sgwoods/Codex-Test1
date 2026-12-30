@@ -47,7 +47,7 @@ decision gates and fallback plan. No subscription changes have been made.
 - Used for:
   - in-game bug reports
   - in-game feature requests
-- Platinum Arcade Player Feedback delivers to platinumarcade1981@gmail.com.
+- Platinum Arcade Player Feedback delivers to the dedicated Platinum mailbox shown in the feedback panel.
   New releases require the approved public submission ID, with a manual
   email draft and copy option on failure. See
   `src/js/03-platform-services.js` and `src/js/00-boot.js`.
