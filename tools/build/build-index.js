@@ -8092,7 +8092,8 @@ function build(options = {}){
   };
   const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://iddyodcknmxupavnuuwg.supabase.co';
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY || 'sb_publishable_306xKY5fuS0jVwkm2bxaog_OU5uFoy7';
-  const web3FormsAccessKey = process.env.AURORA_FEEDBACK_FORM_KEY || '';
+  // Public client-side submission identifier, not a dashboard credential.
+  const web3FormsAccessKey = process.env.AURORA_FEEDBACK_FORM_KEY ?? '997d4106-ddff-4e34-abad-6051be4d0965';
   const feedbackEmail = process.env.AURORA_FEEDBACK_EMAIL || 'platinumarcade1981@gmail.com';
   if (feedbackEmail && (!/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(feedbackEmail) || /(?:@|\.)modem\.dev$/i.test(feedbackEmail))) throw new Error('Invalid feedback alias');
   if (web3FormsAccessKey && !/^[\w-]+$/.test(web3FormsAccessKey)) throw new Error('Invalid feedback form key');

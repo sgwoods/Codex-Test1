@@ -5,15 +5,23 @@ const {launchHarnessBrowser}=require('./browser-launch');
 const inbox='platinumarcade1981@gmail.com';
 async function check(html){
   assert.ok(html.includes("const FEEDBACK_EMAIL='"+inbox+"';"),'Missing approved feedback mailbox');
-  assert.ok(html.includes("const WEB3FORMS_ACCESS_KEY='';"),'Unverified direct feedback route; qualify delivery before enabling');
+  const approved='997d4106-ddff-4e34-abad-6051be4d0965';
+  assert.ok(html.includes("const WEB3FORMS_ACCESS_KEY='"+approved+"';"),'Missing or unapproved Platinum form');
   const browser=await launchHarnessBrowser();
   try{
     const page=await browser.newPage({serviceWorkers:'block'});
     page.setDefaultTimeout(5000);
     const url='http://127.0.0.1:8785/index.html';
-    let posts=0;
+    const posts=[];
     await page.route('**/*',r=>{
-      if(r.request().method()==='POST')posts++;
+      if(r.request().method()==='POST'){
+        const q=r.request();
+        posts.push(q);
+        if(q.url()==='https://api.web3forms.com/submit'){
+          return r.fulfill({status:200,headers:{'access-control-allow-origin':'*'},
+            json:{success:posts.length===2}});
+        }
+      }
       return r.request().url()===url?r.fulfill({contentType:'text/html',body:html}):r.abort();
     });
     await page.addInitScript(()=>{
@@ -31,6 +39,11 @@ async function check(html){
     assert.ok((await page.innerText('#fbDestination')).includes(inbox));
     await page.evaluate(()=>history.replaceState(null,'','?code=private-test#token=private-test'));
     await page.click('#fbDelivery');
+    await page.waitForFunction(()=>!!window.draft);
+    assert.equal(posts.length,1);
+    assert.equal(posts[0].url(),'https://api.web3forms.com/submit');
+    const body=posts[0].postData();
+    assert.ok(body.includes(approved)&&body.includes('Release probe')&&!body.includes('private-test'));
     assert.match(await page.innerText('#feedbackStatus'),/not sent/i);
     const draft=new URL(await page.evaluate(()=>window.draft));
     assert.equal(draft.protocol,'mailto:');
@@ -42,8 +55,12 @@ async function check(html){
     const copied=await page.evaluate(()=>window.copied);
     assert.match(copied,/Reproduce on stage one/);
     assert.doesNotMatch(copied,/private-test/);
-    assert.equal(posts,0,'Unexpected POST in email-only build');
-    console.log('Packaged feedback: draft, reload, no POST and copy passed');
+    assert.equal(posts.length,1,'Copy must not send a report');
+    await page.click('#fbDelivery');
+    await page.waitForFunction(()=>document.querySelector('#feedbackStatus').textContent==='Feedback sent.');
+    assert.equal(posts.length,2);
+    assert.equal(await page.inputValue('#fbDescription'),'');
+    console.log('Packaged feedback: approved route, reload, rejection, draft, copy and retry passed');
   }finally{await browser.close();}
 }
 if(require.main===module)check(fs.readFileSync(process.argv[2],'utf8')).catch(e=>{
