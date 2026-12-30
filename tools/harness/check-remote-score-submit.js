@@ -79,6 +79,7 @@ async function runFailureCase(page){
       description: fbDescription.value || ''
     };
     window.__auroraFeedbackPayload = null;
+    document.getElementById('fbContext').checked = false;
     window.fetch = async (_url, options) => {
       window.__auroraFeedbackPayload = Object.fromEntries(Array.from(options.body.entries()));
       return {
@@ -134,12 +135,11 @@ async function main(){
       fail('failed remote score submit should prefill the bug-report summary', failure);
     }
     const payload = failure.feedbackPayload || {};
-    const logged = JSON.parse(payload.system_log || '[]');
-    if(!logged.some(entry => entry.action === 'score_submit_failed')){
-      fail('feedback submission should include recent system-log diagnostics', failure);
-    }
-    if(!/Recent system log:/i.test(payload.message || '')){
-      fail('feedback payload should include the formatted recent system log', failure);
+    if(!failure.prefill.description || payload.message !== failure.prefill.description.trim()
+      || payload.title !== failure.prefill.summary.trim()
+      || Object.keys(payload).some(key => !['access_key','subject','from_name','botcheck','type','title','message'].includes(key))
+      || /score_submit_failed|Recent system log:/i.test(JSON.stringify(payload))){
+      fail('score diagnostics must stay local when context is unchecked', failure.prefill);
     }
 
     console.log(JSON.stringify({
