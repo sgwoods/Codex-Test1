@@ -23,6 +23,10 @@ function windowFor(period, now = new Date()) {
 function draft({period,start,end}, {url, pulls, issues, commits, verifiedReleases=[]}) {
   const inside = t => Date.parse(t) >= Date.parse(start) && Date.parse(t) < Date.parse(end);
   const merged = pulls.filter(p => inside(p.merged_at));
+  const opened = pulls.filter(p => inside(p.created_at));
+  const issueEvents = issues.filter(i => !i.pull_request && [i.created_at,i.closed_at].some(inside));
+  const main = commits.filter(c => inside(c.date));
+  const releases = verifiedReleases.filter(r => inside(r.date));
   const landed = new Set(pulls.filter(p => p.merged_at).map(p => p.merge_commit_sha));
   const direct = commits.filter(c => inside(c.date) && !landed.has(c.sha));
   const changed = issues.filter(i => !i.pull_request && [i.created_at,i.closed_at,i.updated_at].some(inside));
@@ -33,13 +37,20 @@ function draft({period,start,end}, {url, pulls, issues, commits, verifiedRelease
   function section(name, rows) {
     lines.push('',name+' ('+rows.length+')', ...rows.map(x => '- '+x));
   }
-  section('Verified releases supplied', verifiedReleases.filter(r => inside(r.date))
+  lines.push('First-parent commits: '+main.length+'; PRs opened: '+opened.length+
+    '; merged: '+merged.length+'; issues opened or closed: '+issueEvents.length);
+  lines.push(main.length || opened.length || merged.length || issueEvents.length || releases.length
+    ? 'Slack: human review required; do not forward this draft.'
+    : 'Slack: skip (quiet window).');
+  section('PRs opened in window', opened.map(item));
+  section('Verified releases supplied', releases
     .map(r => [r.lane,r.version,r.playUrl].join(' ')));
   section('Merged (not release evidence)', merged.map(item));
   section('Possible direct pushes (unmatched first-parent commits)', direct.map(c =>
     clean(c.title)+' '+url+'/commit/'+c.sha));
-  section('Research / proposals (unmerged PR activity)', pulls.filter(p =>
-    !p.merged_at && [p.created_at,p.updated_at,p.closed_at].some(inside)).map(item));
+  section('Research / proposals (not merged by cutoff)', pulls.filter(p =>
+    (!p.merged_at || Date.parse(p.merged_at) >= Date.parse(end)) &&
+    [p.created_at,p.updated_at,p.closed_at].some(inside)).map(item));
   section('Issue activity', changed.map(i => i.state+' '+item(i)));
   lines.push('', 'Open issues now: '+open.length+'. Review active requests above before sharing.');
   if (period === 'weekly') {

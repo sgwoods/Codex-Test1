@@ -1,8 +1,8 @@
 # Challenge Set-Piece Contracts
 
-Generated: 2026-12-30T20:26:45.825Z
-Commit: 458388dc
-Branch: main
+Generated: 2026-12-30T20:52:47.623Z
+Commit: 7fd9b016
+Branch: codex/143-retirement-checks
 
 ## Purpose
 

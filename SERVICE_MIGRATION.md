@@ -72,6 +72,27 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### D1 cancellation gate: reporting and history
 
+Dec 30 closeout: #285 merged; confirmed the production announcement in
+Slack at 15:37 ET. The channel includes an external participant. Never
+forward the private engineering draft verbatim. No daily auto-send enabled.
+
+Local manifest checks passed for all three files; ZIP integrity passed and
+encrypted iCloud Drive files matched the local sealed set. After restoring
+privately run `shasum -a 256 -c sha256` and
+`node /path/to/repo/tools/triage/audit-export.cjs windigo.zip`.
+Local result: 86/86 topics had summaries, matching distinct message counts
+and matching message IDs across 121 groups and 2,028 messages. This is not
+proof of source completeness. No attachment bytes in ZIP: 43 references
+(34 GitHub, 9 Slack) with 16 distinct IDs. Verify access and retain needed
+files privately; do not deduplicate on ID alone. Test independent restore.
+
+Modem run history vs `node tools/digest/review.cjs daily --end YYYY-MM-DD`:
+Dec 29: two PRs opened (#268, #269), one merged (#268), zero issue events.
+Modem counted four commits; the replacement counts one mainline landing.
+Dec 30: zero activity, skip Slack; Modem sent a private quiet-day email.
+Modem used a 14:00:22 UTC boundary vs our 14:00:00. Retrospective agreement
+on events is not seven live days. Keep daily and Monday drafts human-reviewed.
+
 Dec 30 read-only inventory of five enabled jobs (functional summary, not
 an exact prompt backup; keep private destinations outside version control):
 

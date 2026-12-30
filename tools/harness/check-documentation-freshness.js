@@ -41,7 +41,7 @@ function git(args){
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe']
   });
-  return typeof out === 'string' ? out.trim() : '';
+  return args.includes('-z') ? out : out.trim();
 }
 
 function fail(message, extra = {}){
@@ -87,8 +87,9 @@ function relative(file){
 
 function commitMatchesHead(value, acceptedCommits){
   const commit = String(value || '').trim();
-  if(!commit) return false;
-  return (acceptedCommits || []).some((candidate) => candidate === commit || candidate.startsWith(commit) || commit.startsWith(candidate));
+  if(!/^[a-f0-9]{7,40}$/.test(commit)) return false;
+  return (acceptedCommits || []).some(candidate => candidate.startsWith(commit)) ||
+    require('./evidence-only-history.cjs').evidenceOnly(git, commit);
 }
 
 function assertReleaseDocArtifactCurrent(file, label, opts = {}){
