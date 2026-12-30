@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {windowFor,historicalWindow,draft} = require('./review.cjs');
+
+test('explicit Toronto end dates align seven days across DST and reject silent rollover', () => {
+  const week = historicalWindow('weekly','2026-03-09');
+  let cursor = week.start;
+  for (let day=3; day<=9; day++) {
+    const daily = historicalWindow('daily','2026-03-0'+day);
+    assert.equal(daily.start,cursor);
+    cursor = daily.end;
+  }
+  assert.equal(cursor,week.end);
+  assert.equal(cursor,'2026-03-09T13:00:00.000Z');
+  assert.throws(()=>historicalWindow('weekly','2026-03-08'));
+  assert.throws(()=>historicalWindow('daily','2026-02-30'));
+  assert.throws(()=>historicalWindow('daily',undefined));
+});
+
+test('daily uses the last completed Toronto day across DST', () => {
+  const at = t => windowFor('daily',new Date(t));
+  assert.equal(at('2026-03-08T12:59:59Z').end,'2026-03-07T14:00:00.000Z');
+  assert.deepEqual(at('2026-03-08T13:00:00Z'),{
+    period:'daily',start:'2026-03-07T14:00:00.000Z',end:'2026-03-08T13:00:00.000Z'
+  });
+  const fall = at('2026-11-01T14:00:00Z');
+  assert.equal(Date.parse(fall.end)-Date.parse(fall.start),25*3600000);
+});
+
+test('weekly rolls Monday at 09:00, not midnight', () => {
+  const before = windowFor('weekly',new Date('2026-11-02T13:59:59Z'));
+  const after = windowFor('weekly',new Date('2026-11-02T14:00:00Z'));
+  assert.equal(before.end,after.start);
+  assert.equal(after.start,'2026-10-26T13:00:00.000Z');
+  assert.equal(after.end,'2026-11-02T14:00:00.000Z');
+});
+
+test('half-open window, release separation, PR deduplication and feedback links', () => {
+  const range = windowFor('weekly',new Date('2026-11-02T14:00:00Z'));
+  const {start,end} = range;
+  const output = draft(range,{
+    url:'repo', pulls:[{number:5,title:'Fix',body:'private fixes #2 &#39; see #39',html_url:'pr',
+      merged_at:start,merge_commit_sha:'abc'}],
+    issues:[{number:2,title:'Bug',html_url:'issue',updated_at:start,state:'open'},
+      {number:39,title:'unrelated'},{number:5,pull_request:{},updated_at:start}],
+    commits:[{sha:'abc',title:'duplicate',date:start},{sha:'def',title:'direct',date:start},
+      {sha:'ghi',title:'later',date:end}],
+    verifiedReleases:[{date:start,lane:'dev',version:'123',playUrl:'play'}]
+  });
+  assert.match(output,/dev 123 play/);
+  assert.match(output,/Merged \(not release evidence\) \(1\)/);
+  assert.match(output,/direct repo\/commit\/def/);
+  assert.match(output,/#2 Bug issue -> pr/);
+  assert.doesNotMatch(output,/private|duplicate|later|unrelated/);
+});
