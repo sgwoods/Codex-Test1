@@ -4,7 +4,7 @@ Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 
 
-G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271. 12 focused tests passed; tools/analytics/check-db.cjs verified local retention and distinct accounts. Intercepted dev browser: open/start/stage once each. Pending owner sign-in, usage, hosted SQL/Cron and live dev verification. No billing change.
+G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
 The user prioritizes Star Swarm-inspired improvements, not another beta.
@@ -14,7 +14,7 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Packaged check rejected 1218. tools/testing/feedback-acceptance.test.js distinguishes provider acceptance from receipt. Await Platinum form + inbox proof. G4: da808b06 passed local cross-cabinet dedup and UTC windows; hosted pilot sign-in outstanding.
+- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Packaged check rejected 1218. Existing form has a different recipient and visitor IP enabled. No probe sent. Use a separate Platinum form, disable IP inclusion and verify actual receipt before enabling direct delivery. G4: da808b06 passed local dedup and UTC windows.
 
 - PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
   proposed only. Verify invoices and delivery routing before retiring Modem.
