@@ -1,4 +1,15 @@
-# Hosted 1.4.3-beta.1, December 30, 2026
+# Production 1.4.3, December 30, 2026
+
+Release checkout 5d43f129, public f2db9f0, Pages 52834700737.
+Production 1.4.3+build.1384.sha.832a6301 passed publish:production
+including 12 live assets, public sync and hosted smoke. Archived
+[smoke report](../reference-artifacts/analyses/production-143/latest-production.json)
+and adjacent PNG from harness-artifacts/hosted-lane-smoke, 20:37 UTC.
+Production form PA143PROD1384 reached Platinum Inbox without optional
+context. Check the next scheduled label. Release announcement sent via
+Slack email bridge; channel appearance not independently confirmed.
+
+## Hosted 1.4.3-beta.1
 
 After #279 and evidence refresh #280, clean main 832a6301 build 1384
 published to DEV f6a5048 and beta dcc1ba3. Initial Pages artifact lookup

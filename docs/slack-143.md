@@ -1,4 +1,4 @@
-# Slack draft: use only after production verification
+# Slack announcement sent via email bridge after production verification
 
 Aurora Galactica 1.4.3 is live!
 
