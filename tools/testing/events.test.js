@@ -15,12 +15,25 @@ function fixture() {
     DEFAULT_TEST_CFG: {stage: 1},
     performance: {now: () => ctx.now},
     now: 0, events, listeners,
+    metricsEnabled:()=>true,
     platformMetric: (...args) => events.push(args)
   });
   vm.runInContext(source('02-replay-telemetry.js'), ctx);
   return ctx;
 }
 
+test('consent starts next game and withdrawal discards active timers',()=>{
+  const c=fixture();
+  c.metricsEnabled=()=>false;
+  c.beginMetricRun(aurora,{stage:1});
+  c.metricsEnabled=()=>true;
+  c.finishMetricRun();
+  assert.equal(c.events.length,0);
+  c.beginMetricRun(aurora,{stage:1});
+  c.discardMetricRun();
+  c.finishMetricRun();
+  assert.equal(c.events.length,2);
+});
 test('Aurora counts each stage once and only one terminal event', () => {
   const c = fixture();
   c.beginMetricRun(aurora, {stage: 1});

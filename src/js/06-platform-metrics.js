@@ -1,5 +1,6 @@
 // Keep telemetry independent of score submission and signed-in sessions.
 var sendPlatformCount;
+var metricsEnabled=()=>false;
 function platformMetric(event,game='platform',mode='human',stage=0,duration=0){
  try{sendPlatformCount?.(event,game,mode,stage,duration);}catch{}
 }
@@ -15,6 +16,7 @@ function platformMetric(event,game='platform',mode='human',stage=0,duration=0){
  function enabled(){
   try{return localStorage.getItem(key)==='yes';}catch{return false;}
  }
+ metricsEnabled=enabled;
  sendPlatformCount=(event,game,mode,stage,duration)=>{
   if(!enabled()||!events.has(event)||!modes.has(mode)||mode==='test'||mode==='demo')return;
   if(!['platform','aurora-galactica','galaxy-guardians-preview'].includes(game))return;
@@ -42,6 +44,7 @@ function platformMetric(event,game='platform',mode='human',stage=0,duration=0){
  };
  function sync(){
   toggle.checked=enabled();
+  if(!toggle.checked&&typeof discardMetricRun==='function')discardMetricRun();
   if(toggle.checked&&!opened){opened=true;platformMetric('platform_open');}
  }
  toggle.addEventListener('change',()=>{

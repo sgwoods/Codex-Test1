@@ -2,6 +2,7 @@
 
 // Keep aggregate counters independent of recordings and restorable game state.
 let metricRun=null;
+function discardMetricRun(){metricRun=null;}
 let metricHarnessStart=false;
 function metricStage(value){
  return Math.min(999,Math.max(0,Math.trunc(Number(value)||0)));
@@ -23,7 +24,7 @@ function reachMetricStage(value){
 }
 function beginMetricRun(game,state,cfg={},review=false){
  finishMetricRun();
- if(typeof platformMetric!=='function'||state.attract)return;
+ if(typeof platformMetric!=='function'||state.attract||!metricsEnabled())return;
  const customStart=typeof DEFAULT_TEST_CFG!=='undefined'&&
   ['stage','ships','startKind','extendFirst','extendRecurring'].some(k=>cfg[k]!=null&&cfg[k]!==DEFAULT_TEST_CFG[k]);
  const test=metricHarnessStart||review||customStart||window.__platinumHarnessPersona||window.__auroraHarnessPersona;
