@@ -22,8 +22,8 @@ This is the tracked security issue list for Aurora / Platinum release gates. The
 ## Latest Captured Review
 
 - lane: `production`
-- generated: `2026-12-30T18:29:13.767Z`
-- artifact: `reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production`
+- generated: `2026-12-30T20:26:56.595Z`
+- artifact: `reference-artifacts/analyses/security-release-review/2026-12-30-458388dc-production`
 - observed issues: `0`
 - production blockers: `0`
 
