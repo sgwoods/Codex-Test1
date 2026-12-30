@@ -41,7 +41,7 @@ function git(args){
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe']
   });
-  return typeof out === 'string' ? out.trim() : '';
+  return args.includes('-z') ? out : out.trim();
 }
 
 function fail(message, extra = {}){

@@ -25,11 +25,17 @@ function evidenceOnly(git, hash) {
     const paths = git(['diff','--no-renames','--name-only','-z',base,'HEAD','--']);
     return paths.split('\0').filter(Boolean).every(file => {
       if (reports.has(file)) return true;
-      if (file.startsWith('reference-artifacts/analyses/') && analyses.has(file.split('/')[2]))
+      const [, , family, entry] = file.split('/');
+      const analysis = file.startsWith('reference-artifacts/analyses/') && analyses.has(family);
+      // Dated snapshots and review receipts are not live conformance inputs.
+      if (analysis && (/^\d{4}-\d{2}-\d{2}/.test(entry) ||
+          family === 'code-review' || family === 'security-release-review'))
         return /\.(json|md|svg)$/.test(file);
-      if (!stamped.has(file)) return false;
+      if (!stamped.has(file) && !(analysis && entry === 'latest.json')) return false;
       function payload(ref) {
-        const {generatedAt,commit,branch,...data} = JSON.parse(git(['show',ref+':'+file]));
+        const value = JSON.parse(git(['show',ref+':'+file]));
+        if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid report');
+        const {generatedAt,commit,branch,...data} = value;
         return data;
       }
       return isDeepStrictEqual(payload(base),payload('HEAD'));
