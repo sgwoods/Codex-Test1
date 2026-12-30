@@ -17,6 +17,14 @@ No secrets, customer records, mailbox exports or invoices in Git.
 
 ## D1. Retire Modem first (G2, roughly half a day plus observation)
 
+Production incident (2026-12-30): the GitHub Pages root served build
+1.4.2+build.1218.sha.ea779a76 with an empty Web3Forms key. Submit still
+posts that key, then claims a Modem draft opened on failure without checking
+delivery. Confirmed by inspecting deployed HTML, not a live submission.
+Treat delivery as unverified. Block feedback sign-off until the packaged
+no-key path skips POST, gives explicit unsent/copy instructions and works
+without a mail handler. Verify the chosen inbox with owner approval.
+
 1. Inventory inbox rules, app installations, pending submissions, GitHub
    issues including #249, and any Linear sync. Export unresolved reports
    privately; reconcile IDs and duplicates. Verify Web3Forms destination
@@ -43,8 +51,11 @@ No secrets, customer records, mailbox exports or invoices in Git.
 
 ## D2. Keep account identity and score history (G6.3, 1-2 days + observation)
 
-Preferred: same Supabase project and endpoint, change plan only. No database
-rewrite. [Free limits](https://supabase.com/pricing): 500 MB database,
+Owner direction (deferred): plan a separate Free organization for Aurora.
+Do not downgrade Windigo's three-project organization or transfer anything
+now. Check transfer eligibility, endpoint and identity continuity, backups,
+SMTP and rollback before requesting approval. Prefer keeping the project
+and endpoint without a database rewrite. [Free limits](https://supabase.com/pricing): 500 MB database,
 5 GB egress, 1 GB file storage, 50,000 monthly active users, two active free
 projects; inactive projects may pause after one week. No automatic backups.
 Recheck [organization billing](https://supabase.com/docs/guides/platform/manage-your-subscription)
