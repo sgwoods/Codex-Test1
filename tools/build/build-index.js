@@ -8135,6 +8135,7 @@ function build(options = {}){
     BUILD_APPLICATIONS_INFO_JSON: JSON.stringify(buildReleaseManifest.applications),
     CONFORMANCE_DASHBOARD_SUMMARY_ENCODED: encodeURIComponent(JSON.stringify(conformanceDashboardSummary)),
     SUPABASE_URL: supabaseUrl,
+    PLATFORM_ANALYTICS: process.env.AURORA_ANALYTICS === '1' ? 'on' : 'off',
     SUPABASE_ANON_KEY: supabaseAnonKey,
     WEB3FORMS_ACCESS_KEY: web3FormsAccessKey,
     ARCADE_MUSIC_PLAYLIST_ID_JSON: JSON.stringify(arcadeMusicPlaylistId),
