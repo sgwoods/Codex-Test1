@@ -20,11 +20,9 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 - G3.4 guard: 125 vs 126 joint hits, nine new; reject. G4.2 [browser focus](tools/replay-probe/BROWSER_PAUSE.md)
   passed in Chromium iframe only. G5.3 [68 careers](tools/replay-probe/CAREERS.md)
   passed; both caps cleared with more time. Next test tier separation.
-- Runtime fingerprints regenerated at 269e7d27: eight reports identical
-  except source hashes. Historical measurements retained in PR269.
-- Private October recovery: oct13base bundle (requires 181d8e29) restores
-  cf0e7a66; overlay decrypted oct13-{later,stage31}-cf0e7a66 tar streams
-  separately in isolated copies. Dependencies excluded. Not production work.
+- Runtime fingerprints regenerated at 269e7d27: eight reports identical except source hashes; historical measurements retained in PR269.
+- Private October recovery: oct13base bundle (requires 181d8e29) restores cf0e7a66;
+  overlay decrypted oct13-{later,stage31}-cf0e7a66 tar streams separately in isolated copies. Dependencies excluded. Not production work.
 
 - Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
   [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
