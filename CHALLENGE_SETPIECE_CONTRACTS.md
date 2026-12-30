@@ -1,8 +1,8 @@
 # Challenge Set-Piece Contracts
 
-Generated: 2026-10-28T12:01:44.911Z
-Commit: e80af082
-Branch: codex/oct28-plan-dev-evidence
+Generated: 2026-12-30T14:56:49.224Z
+Commit: c0b0fcbb
+Branch: codex/metrics-receipt
 
 ## Purpose
 
