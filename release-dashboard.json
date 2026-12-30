@@ -1,18 +1,26 @@
 {
   "targetVersion": "1.4.3",
-  "currentFocus": "1.4.3-beta.1 is a local candidate. Verify hosted feedback delivery and packaged build identity before acceptance.",
-  "strapline": "Beta review: feedback delivery and in-game build details.",
+  "currentFocus": "Verify production build 1384 and Platinum feedback delivery before announcing 1.4.3.",
+  "strapline": "1.4.3: feedback delivery and in-game build details.",
   "productionApproval": {
-    "version": "1.4.2",
-    "betaLabel": "1.4.2-beta.5+build.1218.sha.ea779a76.beta",
-    "approvedAt": "2026-10-24",
-    "evidence": "reference-artifacts/analyses/beta5-release-oct24/acceptance-oct24.md"
+    "version": "1.4.3",
+    "betaLabel": "1.4.3-beta.1+build.1384.sha.832a6301.beta",
+    "approvedAt": "2026-12-30",
+    "evidence": "docs/qual143.md"
   },
   "timeline": [
     {
+      "id": "production-143",
+      "title": "1.4.3 Feedback and Build Details",
+      "status": "approved",
+      "summary": "Restore feedback delivery and show release notes in the cabinet.",
+      "releaseNoteVersion": "1.4.3",
+      "releaseNoteDate": "2026-12-30"
+    },
+    {
       "id": "beta-143-1",
       "title": "1.4.3 Beta 1",
-      "status": "candidate",
+      "status": "done",
       "summary": "Review Platinum feedback retries and the BUILD details in Platform Messages.",
       "releaseNoteVersion": "1.4.3-beta.1",
       "releaseNoteDate": "2026-12-30"

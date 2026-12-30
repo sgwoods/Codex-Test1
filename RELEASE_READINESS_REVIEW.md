@@ -2,9 +2,10 @@
 
 ## Current Read
 
-December 30, 2026: [1.4.3-beta.1](RELEASE_NOTE_1.4.3_BETA_1.md) is a local
-candidate. Verify packaged BUILD details, feedback rejection and retry,
-and hosted inbox delivery. No approval carries forward from 1.4.2.
+December 30, 2026: `1.4.3` is approved for production publication subject to
+all final checks. [Beta qualification](docs/qual143.md) covers build 1384
+(832a6301), including player-confirmed score persistence and feedback intake.
+Approval is not proof of deployment. Verify hosted build-info and delivery.
 
 ### Previous Production Decision
 
