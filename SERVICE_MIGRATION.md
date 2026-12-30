@@ -17,6 +17,35 @@ No secrets, customer records, mailbox exports or invoices in Git.
 
 ## D1. Retire Modem first (G2, roughly half a day plus observation)
 
+Production incident (2026-12-30): the GitHub Pages root served build
+1.4.2+build.1218.sha.ea779a76 with an empty Web3Forms key. Submit still
+posts that key, then claims a Modem draft opened on failure without checking
+delivery. Confirmed by inspecting deployed HTML, not a live submission.
+The last populated root was [1.2.3](https://github.com/sgwoods/Aurora-Galactica/commit/e1f2d3ae407d165164ca5953f3e549d07f31144b).
+The first empty key was [1.3.0, May 5](https://github.com/sgwoods/Aurora-Galactica/commit/1af508129b8e9b710044760df0542aa5e0c51563);
+13 successive root snapshots had empty keys. Source 0123dd0 allowed
+WEB3FORMS_ACCESS_KEY to default to empty. Historical provider receipt and
+the reason the variable was missing are unknown.
+
+Release check: checkArtifacts runs tools/harness/check-packaged-feedback.js
+against each final index.html without replacing its configuration. Require
+approved form ID, explicit rejection handling, draft URI, tab reload recovery,
+manual copy without another POST, and successful retry.
+Test doubles exercise direct delivery separately; they cannot certify routing.
+Session storage is per tab and path; clear fields to remove an unsent draft.
+Keep the old inbox monitored until real end-to-end receipt is confirmed.
+
+1.4.3 provisioning: Platinum Arcade Player Feedback was created under the
+dedicated Platinum account. Its sole recipient is platinumarcade1981@gmail.com.
+Visitor IP inclusion in notification mail was disabled and verified after
+reload. On Dec 30, 2026 Platinum Gmail received the dashboard test and
+the built-in browser submission PA-1533 from local dev 1357 (a9f008c1).
+Subject and message matched; two submissions visible at Web3Forms.
+Automated browser requests failed CORS and a separate command-line endpoint
+probe returned 403. Keep automated checks isolated; verify hosted delivery
+using a real browser and inbox on each lane.
+Never substitute the previous account's form or treat a 2xx as inbox receipt.
+
 1. Inventory inbox rules, app installations, pending submissions, GitHub
    issues including #249, and any Linear sync. Export unresolved reports
    privately; reconcile IDs and duplicates. Verify Web3Forms destination
@@ -43,8 +72,11 @@ No secrets, customer records, mailbox exports or invoices in Git.
 
 ## D2. Keep account identity and score history (G6.3, 1-2 days + observation)
 
-Preferred: same Supabase project and endpoint, change plan only. No database
-rewrite. [Free limits](https://supabase.com/pricing): 500 MB database,
+Owner direction (deferred): plan a separate Free organization for Aurora.
+Do not downgrade Windigo's three-project organization or transfer anything
+now. Check transfer eligibility, endpoint and identity continuity, backups,
+SMTP and rollback before requesting approval. Prefer keeping the project
+and endpoint without a database rewrite. [Free limits](https://supabase.com/pricing): 500 MB database,
 5 GB egress, 1 GB file storage, 50,000 monthly active users, two active free
 projects; inactive projects may pause after one week. No automatic backups.
 Recheck [organization billing](https://supabase.com/docs/guides/platform/manage-your-subscription)

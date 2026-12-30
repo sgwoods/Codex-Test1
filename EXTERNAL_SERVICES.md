@@ -47,16 +47,16 @@ decision gates and fallback plan. No subscription changes have been made.
 - Used for:
   - in-game bug reports
   - in-game feature requests
-- Delivery: the destination is controlled outside the repo by the form key.
-  The success message names Modem; verify actual routing in the dashboard.
-  Failure opens a mail draft addressed to Modem. See
+- Platinum Arcade Player Feedback delivers to platinumarcade1981@gmail.com.
+  New releases require the approved public submission ID, with a manual
+  email draft and copy option on failure. See
   `src/js/03-platform-services.js` and `src/js/00-boot.js`.
 - Main runtime code:
   - `src/js/00-boot.js`
 
 ### Modem (proposed retirement)
 
-- Feedback mailbox fallback and issue triage, not score or identity storage.
+- Legacy mailbox fallback and issue triage, not score or identity storage.
 - See `AGENTS.md`, GitHub issue #249 and the migration checklist.
 
 ### YouTube Playlist Embed
@@ -177,8 +177,7 @@ These are not external services.
 ### Player-Facing External Runtime Dependencies
 
 - Supabase
-- Web3Forms
-- Modem feedback fallback
+- Web3Forms with player mail app or manual copy fallback (legacy builds: Modem fallback)
 - YouTube playlist embed, only when Arcade Music is configured
 
 ### Hosting Dependencies

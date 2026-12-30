@@ -469,6 +469,10 @@ function checkGitClean(){
 }
 
 function checkArtifacts(cfg){
+  require('node:child_process').execFileSync(process.execPath, [
+    require.resolve('../harness/check-packaged-feedback.js'),
+    require('node:path').join(cfg.dir,'index.html')
+  ], {stdio:'inherit',timeout:60000});
   if(!fs.existsSync(cfg.dir)){
     throw new Error(`Publish preflight failed: missing ${cfg.dir}. ${cfg.nextStep}`);
   }

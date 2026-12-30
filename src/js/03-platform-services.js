@@ -34,7 +34,7 @@ function remoteScoreFailureCopy(gameTitle=''){
  return{
   summary:`Online ${label} score save failed`,
   description:`A signed-in ${label} score was saved locally but could not be written to the shared leaderboard.`,
-  prompt:`Online ${label} score save failed. Submit a bug report with the replay and system log.`
+  prompt:`Online ${label} score save failed. Please submit a bug report describing what happened.`
  };
 }
 function setAccountNotice(text=''){
@@ -164,15 +164,17 @@ function lockedPilotInitials(){
  return sanitizeInitials(pilotDisplayId()||'').slice(0,3);
 }
 function openMailFallback(subject,lines){
+ const uri=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
  const override=window.__platinumOpenMailFallbackOverride||window.__auroraOpenMailFallbackOverride;
  if(typeof override==='function'){
-  override(subject,lines);
+  override(subject,lines,uri);
   return;
  }
- window.location.href=`mailto:${MODEM_FEATURE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+ window.location.href=uri;
 }
 async function sendFeedbackDirect(fields){
  const response=await fetch(WEB3FORMS_ENDPOINT,{
+  referrerPolicy:'no-referrer',
   method:'POST',
   headers:{Accept:'application/json'},
   body:fields
@@ -180,12 +182,10 @@ async function sendFeedbackDirect(fields){
  const contentType=String(response.headers?.get?.('content-type')||'').toLowerCase();
  if(contentType.includes('application/json')){
   const data=await response.json().catch(()=>null);
-  if(!response.ok||data?.success===false)throw new Error(data?.message||`HTTP ${response.status}`);
+  if(!response.ok||data?.success!==true)throw new Error('Feedback not confirmed');
   return {ok:1,status:response.status,data};
  }
- const text=(await response.text().catch(()=>'' )).trim();
- if(!response.ok)throw new Error(text||`HTTP ${response.status}`);
- return {ok:1,status:response.status,data:null,text};
+ throw new Error('Feedback not confirmed');
 }
 function authRedirectUrl(){
  return `${location.origin}${location.pathname}`;
