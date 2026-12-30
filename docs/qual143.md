@@ -16,8 +16,8 @@ blocking non-GET requests. First run A/Z/Left -109/-103/-105 px, D/C/Right
 This tests displacement, not internal reset events. #281 merged without
 changing the hosted runtime. Earlier in-app reload showed only an October
 entry. Player screenshots subsequently showed Aurora My scores live:
-2,440, stage 1, Dec 30, 1.4.3-beta.1, Replay available. Confirm this row
-after reload in the playing browser; matching initials alone cannot establish
+2,440, stage 1, Dec 30, 1.4.3-beta.1, Replay available. Player confirmed
+the row persisted after reload in that browser; initials alone cannot establish
 the same account across browsers. Narrow views clipped stage and build text.
 Release notes and Slack copy prepared, not published.
 
