@@ -1,8 +1,8 @@
 # Active Work
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
-- G4.4-6: [private intake](tools/triage/README.md) installed with Gmail v1; owner authorization, preview, replay and trigger pending. Synthetic #278 submitted manually. No automatic writer.
-- D1: Platinum Slack email card confirmed. tools/digest/review.cjs daily/weekly drafts: compare seven days including Monday. Local private-artifacts/modem-1798645986171/github.json + sha256: 126 GitHub issues (65 open); comments, Modem export, encrypted backup and restore pending.
+- G4.4-6: [private intake](tools/triage/README.md) authorized. DEV PA-1361B Inbox + Pending; manual collections 2/1/0. One four-hour trigger saved; confirm unattended run. No GitHub writer.
+- D1: [qualification](docs/qual143.md). Local ignored private-artifacts/modem-1798645986171/{github.json,comments.json,windigo.zip,sha256}. Encrypted backup, automation capture and live comparison pending.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
@@ -13,7 +13,7 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: DEV 1361 PA-1361 arrived in Spam; synthetic review P2, manual #278. Recheck delivery before beta. [Digest parity and private export](SERVICE_MIGRATION.md) before cancellation. G4 #277: 15 local tests passed; rapid exits unqualified.
+- G1/G2 D1: #278 DEV retry passed after manual Spam recovery. Verify beta delivery. [Digest parity and private export](SERVICE_MIGRATION.md) before cancellation. G4 #277: 15 local tests passed; rapid exits unqualified.
 
 - PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
   proposed only. Verify invoices and delivery routing before retiring Modem.
