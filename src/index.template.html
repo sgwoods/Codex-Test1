@@ -394,9 +394,10 @@ for (const frame of document.querySelectorAll('#cabinetLeftFrame, #cabinetRightF
       <input id="fbSummary" maxlength="120" placeholder="Short summary" required />
       <label for="fbDescription">Description</label>
       <textarea id="fbDescription" maxlength="3000" placeholder="What happened? Steps to reproduce? Expected behavior?" required></textarea>
+      <label><input id="fbContext" type="checkbox" /> Include <span id="fbPreview"></span></label>
       <div id="feedbackActions">
         <button type="button" id="fbCancel">Cancel</button>
-        <button type="submit">Submit</button>
+        <button type="submit" id="fbDelivery">Submit</button>
       </div>
       <div id="feedbackStatus"></div>
     </form>

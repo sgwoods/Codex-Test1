@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 const fs = require('fs');
-const http = require('http');
 const path = require('path');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const APP_ROOT = DIST_DEV;
 
@@ -14,35 +12,7 @@ function fail(message, payload){
   throw new Error(message);
 }
 
-function mime(file){
-  if(file.endsWith('.html')) return 'text/html; charset=utf-8';
-  if(file.endsWith('.js')) return 'application/javascript; charset=utf-8';
-  if(file.endsWith('.json')) return 'application/json; charset=utf-8';
-  if(file.endsWith('.png')) return 'image/png';
-  if(file.endsWith('.webm')) return 'video/webm';
-  if(file.endsWith('.css')) return 'text/css; charset=utf-8';
-  return 'application/octet-stream';
-}
-
-function serve(root = APP_ROOT){
-  const server = http.createServer((req, res) => {
-    const clean = decodeURIComponent((req.url || '/').split('?')[0]);
-    const rel = clean === '/' ? '/index.html' : clean;
-    const file = path.resolve(root, '.' + rel);
-    if(!file.startsWith(root)) return res.writeHead(403).end('forbidden');
-    fs.readFile(file, (err, data) => {
-      if(err) return res.writeHead(404).end('not found');
-      res.writeHead(200, { 'content-type': mime(file), 'cache-control': 'no-store' });
-      res.end(data);
-    });
-  });
-  return listenHarness(server, {root});
-}
-
-async function open(page, port){
-  await page.goto(localUrl(port, '/index.html', { browser: true }), { waitUntil: 'networkidle' });
-  await page.waitForTimeout(200);
-}
+const {open} = require('./feedback-fixture');
 
 async function prepareFeedback(page){
   await page.evaluate(() => {
@@ -50,7 +20,8 @@ async function prepareFeedback(page){
     document.getElementById('feedbackDockBtn')?.click();
     fbType.value = 'bug_report';
     fbSummary.value = 'Harness feedback path';
-    fbDescription.value = 'Harness feedback path verification with diagnostics attached.';
+    fbDescription.value = 'Harness feedback path verification.';
+    history.replaceState(null,'','?code=sensitive-test#access_token=sensitive-test');
   });
   await page.waitForTimeout(80);
 }
@@ -62,6 +33,7 @@ async function runSuccessCase(page){
       window.__auroraFeedbackCapture.fallback = { subject, lines };
     };
     window.fetch = async (_url, options) => {
+      if(!String(_url).includes('web3forms.com'))return new Response('',{status:503});
       const entries = Array.from(options.body.entries());
       window.__auroraFeedbackCapture.calls.push(Object.fromEntries(entries));
       return {
@@ -71,6 +43,7 @@ async function runSuccessCase(page){
         json: async () => ({ success: true })
       };
     };
+    document.getElementById('fbContext').checked=true;
     feedbackForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await new Promise(resolve => setTimeout(resolve, 100));
     return {
@@ -89,6 +62,7 @@ async function runFailureCase(page){
       window.__auroraFeedbackCapture.fallback = { subject, lines };
     };
     window.fetch = async (_url, options) => {
+      if(!String(_url).includes('web3forms.com'))return new Response('',{status:503});
       const entries = Array.from(options.body.entries());
       window.__auroraFeedbackCapture.calls.push(Object.fromEntries(entries));
       return {
@@ -113,14 +87,13 @@ async function main(){
     throw new Error(`Built dev app not found at ${APP_ROOT}. Run "npm run build" first.`);
   }
 
-  const { server, port } = await serve(APP_ROOT);
-  let browser, primaryError;
+  let browser;
   try{
     browser = await launchHarnessBrowser();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1600 } });
 
     const successPage = await context.newPage();
-    await open(successPage, port);
+    await open(successPage);
     await prepareFeedback(successPage);
     const success = await runSuccessCase(successPage);
     if((success.capture.calls || []).length !== 1){
@@ -133,15 +106,15 @@ async function main(){
     if(!/Harness feedback path/i.test(sent.title || '')){
       fail('feedback direct-send path lost the bug-report title', success);
     }
-    if(!/Recent system log:/i.test(sent.message || '')){
-      fail('feedback direct-send payload should include formatted diagnostics', success);
+    if(!/Build: .*Stage:/.test(sent.message) || /sensitive-test|system_log|user_agent|recent_session|system_status/.test(JSON.stringify(sent))){
+      fail('only the previewed build and stage are allowed', success);
     }
     if(success.summary || success.description){
       fail('feedback form should clear after a successful direct send', success);
     }
 
     const failurePage = await context.newPage();
-    await open(failurePage, port);
+    await open(failurePage);
     await prepareFeedback(failurePage);
     const failure = await runFailureCase(failurePage);
     if((failure.capture.calls || []).length !== 1){
@@ -150,12 +123,29 @@ async function main(){
     if(!failure.capture.fallback){
       fail('feedback failure path should open the fallback mail draft', failure);
     }
+    if(/sensitive-test|Build:|Stage:|system_log|system_status/.test(JSON.stringify(failure.capture))){
+      fail('default report or fallback included private context', failure);
+    }
     if(!/direct send could not complete/i.test(failure.status || '')){
       fail('feedback failure path should explain that direct send failed and fallback opened', failure);
     }
     if(!(failure.systemLog || []).some(entry => entry.action === 'feedback_submit_failed')){
       fail('feedback failure path should persist diagnostics in the local system log', failure);
     }
+
+    if(JSON.stringify(failure.systemLog).includes('sensitive-test')) fail('URL credentials stored locally');
+    const copyPage=await context.newPage();
+    await open(copyPage,false);
+    await prepareFeedback(copyPage);
+    const copy=await copyPage.evaluate(async()=>{
+      let copied='',calls=0;
+      window.fetch=async url=>{if(String(url).includes('web3forms.com'))calls++;return new Response('',{status:503});};
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});
+      feedbackForm.requestSubmit();
+      await new Promise(resolve=>setTimeout(resolve,50));
+      return {copied,calls,status:document.getElementById('feedbackStatus').textContent};
+    });
+    if(copy.calls || !copy.copied.includes('Harness feedback path') || /sensitive-test|Stage:/.test(copy.copied) || !/not sent/i.test(copy.status)) fail('copy-only fallback failed',copy);
 
     console.log(JSON.stringify({
       ok: true,
@@ -171,8 +161,7 @@ async function main(){
     }, null, 2));
 
     await context.close();
-  } catch(error){ primaryError = error; throw error; }
-  finally { await closeHarness(browser, server, primaryError); }
+  } finally { await browser?.close(); }
 }
 
 main().catch(err => fail(err && err.stack || String(err)));

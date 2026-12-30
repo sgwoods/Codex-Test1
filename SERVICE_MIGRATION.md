@@ -7,6 +7,22 @@ was assumed. See [inventory](EXTERNAL_SERVICES.md) and [plan](PROJECT_PLAN_2026-
 
 ## D0. Establish actual cost and ownership (owner, 30-60 min)
 
+Candidate status: no vendor or billing changes. Run the [aggregate inspection](supabase/inspect-free-readiness.sql)
+as project owner in SQL Editor on the intended project and isolated restore.
+Compare both outputs privately. Account count is not MAU; database bytes
+are not billable egress. A true RLS flag is not a permissions test.
+Missing RPC, disabled RLS or unmatched user links require investigation.
+Record every unknown as a blocker, not zero:
+
+| Evidence (private) | Source | Current disposition |
+| --- | --- | --- |
+| Invoices, renewals, organization projects, paid add-ons | Vendor billing consoles | Owner review required |
+| Database, board totals, account links, RLS and RPC | SQL above | Not run on hosted database |
+| Peak monthly users, storage, bandwidth and SMTP quota | Usage and mail dashboards | Unknown |
+| Last successful backup, independent restore date and duration | Restore log | No database restore demonstrated |
+| Inbox export, verified recipient, pending reports, forwarding rules | Modem and form dashboards | Pending |
+| Public code and Pages repos, standard workflows | GitHub | No hosting change proposed |
+
 Record vendor, owner, plan, renewal, actual invoice, 90-day peak usage and
 other projects sharing each account in a private ledger. Check Modem, Linear
 if connected, Web3Forms, Supabase organization and add-ons, outbound mail,
@@ -16,6 +32,18 @@ EXTERNAL_SERVICES.md. Do not downgrade a shared organization on this evidence.
 No secrets, customer records, mailbox exports or invoices in Git.
 
 ## D1. Retire Modem first (G2, roughly half a day plus observation)
+
+Candidate implemented, NOT deployed. Default copy mode sends nothing.
+Set AURORA_FEEDBACK_EMAIL to a dedicated public alias for mail drafts.
+Optionally set AURORA_FEEDBACK_FORM_KEY to a newly verified Web3Forms
+public form key for direct delivery. Do not reuse the old Modem route.
+Build settings are visible to players. A successful form response is not
+proof of inbox delivery. Test both report types, missing key and fallback.
+Live probe requires separate approval and AURORA_ALLOW_LIVE_FEEDBACK=yes.
+Only opt-in build and stage go with player text; no automatic URL or logs.
+Review the text manually before creating a GitHub issue. Keep existing
+inbox until migration and observation are complete. The steps below are
+cutover criteria, not a record of actions on external accounts.
 
 1. Inventory inbox rules, app installations, pending submissions, GitHub
    issues including #249, and any Linear sync. Export unresolved reports

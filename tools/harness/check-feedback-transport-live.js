@@ -22,6 +22,7 @@ function readFeedbackConfig(){
 }
 
 async function main(){
+  if(process.env.AURORA_ALLOW_LIVE_FEEDBACK !== 'yes') throw new Error('Live email disabled; authorize a synthetic delivery explicitly');
   const { accessKey, endpoint } = readFeedbackConfig();
   if(!accessKey || accessKey.includes('{{')){
     fail('Feedback transport probe is missing WEB3FORMS_ACCESS_KEY in the built source');

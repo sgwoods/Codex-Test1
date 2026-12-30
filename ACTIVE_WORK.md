@@ -14,13 +14,15 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 
 ## Current Cycle
 
-- PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
-  proposed only. Verify invoices and delivery routing before retiring Modem.
-- G3.4 joint policy repaired 14/22; fresh hits 132 to 102 but 15 new.
-  Keep offline. G4.2 controlled capture/rescue plus two pauses matched 950
-  ticks; next verify actual browser focus. See linked experiment reports below.
-- G5.3 [ten seeds](tools/replay-probe/CAREERS.md): Professional median
-  1810 to 7160 with Expert lanes; investigate capped runs 81006 and 81009.
+- PR268 merged a3d07bb1. PR269 published 2679676e. [Service migration](SERVICE_MIGRATION.md):
+  D1 candidate tested offline only; D0 invoices, recipient and D2 hosted
+  SQL/restore outstanding. No cancellation, deployment or database changes.
+- G3.4 guard: 125 vs 126 joint hits, nine new; reject. G4.2 [browser focus](tools/replay-probe/BROWSER_PAUSE.md)
+  passed in Chromium iframe only. G5.3 [68 careers](tools/replay-probe/CAREERS.md)
+  passed; both caps cleared with more time. Next test tier separation.
+- Runtime fingerprints regenerated at 269e7d27: eight reports identical except source hashes; historical measurements retained in PR269.
+- Private October recovery: oct13base bundle (requires 181d8e29) restores cf0e7a66;
+  overlay decrypted oct13-{later,stage31}-cf0e7a66 tar streams separately in isolated copies. Dependencies excluded. Not production work.
 
 - Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
   [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in

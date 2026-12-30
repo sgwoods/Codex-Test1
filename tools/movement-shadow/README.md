@@ -1,5 +1,52 @@
 # G3.4 offline movement shadow
 
+## Step 4: Professional slowdown guard
+
+Local codex/joint2 baseline 2679676eb6dbbc2d5d49c7d5924bbfe20458a9e6.
+Policy and independent generator frozen in ab82fcff before evaluation.
+Run `node tools/movement-shadow/guard.js` to reproduce guard-evidence.json,
+`node --test tools/movement-shadow/*.test.js` for 16 tests and
+`node tools/movement-shadow/measure.js --check` for the endpoint snapshot.
+Prior receipts unchanged. No runtime policy change.
+
+On the consumed 5a49f14c panel, all 15 joint-only losses against padded
+included primary body contact. Joint continued on tick two while padded
+stopped commanding forward motion. The receipt retains both action traces,
+contact flags and the guard replay. These are not A8 career divergences.
+
+When every constant axis intersects the reversal envelope, guard averages
+two worst clearances: nominal linear motion and lateral body motion anywhere
+between stopped and observed velocity. Vertical and bullet motion remain
+linear. Repeat current dt through the 120 ms horizon. No future cadence,
+turn, seed or hazard label is given to the resolver. On the consumed panel
+the slowdown-only prototype scored 104 hits and 13 new vs joint; averaging
+the last two timesteps with equal scenario weighting scored 101 and nine
+new. Current dt with equal scenario weighting scored 102 and seven new.
+Those exploratory comparisons informed selection, not confirmation.
+
+Independent xorshift32 streams 0x2679676e, 0x9e3779b9 and 0x243f6a88
+each generate 150 primaries per type, matched alone and with a bullet.
+Same physical ranges as the previous panel, but distribute 18 extra time
+units at random over 12 one-unit ticks capped at four (unit 1/120 s).
+No reused primary fixtures. Three streams are separate, matched rows are
+not independent. All three are now consumed.
+
+Control columns: **hits / saved by guard / new guard hits**. Repairs count
+joint-only losses against padded that guard survived.
+
+| Panel | Trials | Guard | Joint | Padded | Repairs |
+| --- | ---: | ---: | --- | --- | --- |
+| Consumed single | 900 | 40 | 42/3/1 | 54/17/3 | 3/6 |
+| Consumed pair | 900 | 62 | 60/4/6 | 78/21/5 | 4/9 |
+| Independent single | 1350 | 51 | 52/5/4 | 66/20/5 | 5/10 |
+| Independent pair | 1350 | 74 | 74/5/5 | 96/27/5 | 5/10 |
+
+**Reject migration.** Guard halves fresh regressions against padded but
+trades five simultaneous saves for five new hits against joint. One fewer
+hit overall is not convincing evidence of better safety. Next compare
+multi-step steering on a new split. No natural career, Watch/Rival handoff,
+capture transition, lower-tier or browser qualification.
+
 ## Simultaneous threat diagnosis
 
 Baseline 5a49f14c0cb2c2aacbbc12840870ca047ee4e428, codex/dec-movement.

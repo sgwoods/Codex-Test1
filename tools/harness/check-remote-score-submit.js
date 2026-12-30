@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 const fs = require('fs');
-const http = require('http');
 const path = require('path');
 const { launchHarnessBrowser } = require('./browser-launch');
 const { DIST_DEV } = require('../build/paths');
-const { listenHarness, closeHarness, localUrl } = require('../dev/harness-server');
 
 const APP_ROOT = DIST_DEV;
 
@@ -14,35 +12,7 @@ function fail(message, payload){
   throw new Error(message);
 }
 
-function mime(file){
-  if(file.endsWith('.html')) return 'text/html; charset=utf-8';
-  if(file.endsWith('.js')) return 'application/javascript; charset=utf-8';
-  if(file.endsWith('.json')) return 'application/json; charset=utf-8';
-  if(file.endsWith('.png')) return 'image/png';
-  if(file.endsWith('.webm')) return 'video/webm';
-  if(file.endsWith('.css')) return 'text/css; charset=utf-8';
-  return 'application/octet-stream';
-}
-
-function serve(root = APP_ROOT){
-  const server = http.createServer((req, res) => {
-    const clean = decodeURIComponent((req.url || '/').split('?')[0]);
-    const rel = clean === '/' ? '/index.html' : clean;
-    const file = path.resolve(root, '.' + rel);
-    if(!file.startsWith(root)) return res.writeHead(403).end('forbidden');
-    fs.readFile(file, (err, data) => {
-      if(err) return res.writeHead(404).end('not found');
-      res.writeHead(200, { 'content-type': mime(file), 'cache-control': 'no-store' });
-      res.end(data);
-    });
-  });
-  return listenHarness(server, {root});
-}
-
-async function open(page, port){
-  await page.goto(localUrl(port, '/index.html', { browser: true }), { waitUntil: 'networkidle' });
-  await page.waitForTimeout(200);
-}
+const {open} = require('./feedback-fixture');
 
 async function runSuccessCase(page){
   return page.evaluate(async () => {
@@ -80,6 +50,7 @@ async function runFailureCase(page){
     };
     window.__auroraFeedbackPayload = null;
     window.fetch = async (_url, options) => {
+      if(!String(_url).includes('web3forms.com'))return new Response('',{status:503});
       window.__auroraFeedbackPayload = Object.fromEntries(Array.from(options.body.entries()));
       return {
         ok: true,
@@ -105,13 +76,12 @@ async function main(){
     throw new Error(`Built dev app not found at ${APP_ROOT}. Run "npm run build" first.`);
   }
 
-  const { server, port } = await serve(APP_ROOT);
-  let browser, primaryError;
+  let browser;
   try{
     browser = await launchHarnessBrowser();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1600 } });
     const successPage = await context.newPage();
-    await open(successPage, port);
+    await open(successPage);
     const success = await runSuccessCase(successPage);
     if((success.state?.calls || []).length !== 1){
       fail('remote score submit should run once immediately on game over for locked signed-in pilots', success);
@@ -124,7 +94,7 @@ async function main(){
     }
 
     const failurePage = await context.newPage();
-    await open(failurePage, port);
+    await open(failurePage);
     const failure = await runFailureCase(failurePage);
     const failedEntry = (failure.state.systemLog || []).find(entry => entry.action === 'score_submit_failed');
     if(!failedEntry){
@@ -133,13 +103,12 @@ async function main(){
     if(!/online(?: .+)? score save failed/i.test(failure.prefill.summary || '')){
       fail('failed remote score submit should prefill the bug-report summary', failure);
     }
-    const payload = failure.feedbackPayload || {};
-    const logged = JSON.parse(payload.system_log || '[]');
-    if(!logged.some(entry => entry.action === 'score_submit_failed')){
-      fail('feedback submission should include recent system-log diagnostics', failure);
+    if(!/saved locally/i.test(failure.prefill.description || '') || /Harness remote submit failed|pilot@example/.test(failure.prefill.description || '')){
+      fail('failed remote score submit should prefill generic copy without the raw error', failure);
     }
-    if(!/Recent system log:/i.test(payload.message || '')){
-      fail('feedback payload should include the formatted recent system log', failure);
+    const payload = failure.feedbackPayload || {};
+    if(!payload.message || /system_log|Recent system log|pilot@example|score_submit_failed/.test(JSON.stringify(payload))){
+      fail('score failure diagnostics must stay local', failure);
     }
 
     console.log(JSON.stringify({
@@ -158,8 +127,7 @@ async function main(){
     }, null, 2));
 
     await context.close();
-  } catch(error){ primaryError = error; throw error; }
-  finally { await closeHarness(browser, server, primaryError); }
+  } finally { await browser?.close(); }
 }
 
 main().catch(err => fail(err && err.stack || String(err)));

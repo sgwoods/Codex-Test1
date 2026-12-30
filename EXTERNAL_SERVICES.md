@@ -47,16 +47,17 @@ decision gates and fallback plan. No subscription changes have been made.
 - Used for:
   - in-game bug reports
   - in-game feature requests
-- Delivery: the destination is controlled outside the repo by the form key.
-  The success message names Modem; verify actual routing in the dashboard.
-  Failure opens a mail draft addressed to Modem. See
+- Candidate delivery: set AURORA_FEEDBACK_FORM_KEY only after checking
+  destination ownership. AURORA_FEEDBACK_EMAIL enables a draft fallback;
+  without either, the form copies locally. Both values are public in builds.
+  The old key is intentionally ignored. Existing releases are unchanged. See
   `src/js/03-platform-services.js` and `src/js/00-boot.js`.
 - Main runtime code:
   - `src/js/00-boot.js`
 
 ### Modem (proposed retirement)
 
-- Feedback mailbox fallback and issue triage, not score or identity storage.
+- Legacy builds only: feedback mailbox fallback and issue triage, not score or identity storage.
 - See `AGENTS.md`, GitHub issue #249 and the migration checklist.
 
 ### YouTube Playlist Embed
@@ -178,7 +179,7 @@ These are not external services.
 
 - Supabase
 - Web3Forms
-- Modem feedback fallback
+- Modem feedback fallback (legacy releases only)
 - YouTube playlist embed, only when Arcade Music is configured
 
 ### Hosting Dependencies
