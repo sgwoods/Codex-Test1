@@ -21,6 +21,18 @@ Production incident (2026-12-30): the GitHub Pages root served build
 1.4.2+build.1218.sha.ea779a76 with an empty Web3Forms key. Submit still
 posts that key, then claims a Modem draft opened on failure without checking
 delivery. Confirmed by inspecting deployed HTML, not a live submission.
+The last populated root was [1.2.3](https://github.com/sgwoods/Aurora-Galactica/commit/e1f2d3ae407d165164ca5953f3e549d07f31144b).
+The first empty key was [1.3.0, May 5](https://github.com/sgwoods/Aurora-Galactica/commit/1af508129b8e9b710044760df0542aa5e0c51563);
+13 successive root snapshots had empty keys. Source 0123dd0 allowed
+WEB3FORMS_ACCESS_KEY to default to empty. Historical provider receipt and
+the reason the variable was missing are unknown.
+
+Release check: checkArtifacts runs tools/harness/check-packaged-feedback.js
+against each final index.html without replacing its configuration. Require
+approved draft URI, unsent status, tab reload recovery, manual copy and no POST.
+Test doubles exercise direct delivery separately; they cannot certify routing.
+Session storage is per tab and path; clear fields to remove an unsent draft.
+Keep the old inbox monitored until real end-to-end receipt is confirmed.
 Treat delivery as unverified. Block feedback sign-off until the packaged
 no-key path skips POST, gives explicit unsent/copy instructions and works
 without a mail handler. Verify the chosen inbox with owner approval.

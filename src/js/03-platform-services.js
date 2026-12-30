@@ -164,12 +164,13 @@ function lockedPilotInitials(){
  return sanitizeInitials(pilotDisplayId()||'').slice(0,3);
 }
 function openMailFallback(subject,lines){
+ const uri=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
  const override=window.__platinumOpenMailFallbackOverride||window.__auroraOpenMailFallbackOverride;
  if(typeof override==='function'){
-  override(subject,lines);
+  override(subject,lines,uri);
   return;
  }
- window.location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+ window.location.href=uri;
 }
 async function sendFeedbackDirect(fields){
  const response=await fetch(WEB3FORMS_ENDPOINT,{
