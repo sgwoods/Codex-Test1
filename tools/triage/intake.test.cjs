@@ -13,6 +13,10 @@ function fixture(){
     Messages:{
       list:(_,options)=>{
         assert.match(options.q,/subject:"Bug Report"/);
+        if(options.includeSpamTrash){
+          assert.match(options.q,/in:spam -in:trash/);
+          return {messages:[{id:'three'}]};
+        }
         return {messages:Object.keys(state).map(id=>({id,threadId:'same'}))};
       },
       get:(_,id)=>({labelIds:state[id]}),
@@ -26,6 +30,7 @@ function fixture(){
 test('preview, retries and same-thread messages preserve unread and reviewed states',()=>{
   const {ctx,state,labels}=fixture();
   assert.equal(ctx.previewIntake().queued,0);
+  assert.equal(ctx.previewIntake().reviewSpam,true);
   assert.equal(labels.length,1);
   assert.equal(ctx.collectIntake().queued,2);
   assert.equal(ctx.collectIntake().queued,0);

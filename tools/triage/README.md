@@ -1,4 +1,8 @@
 # Player reports: G4.4 to G4.6
+When execution logs show `reviewSpam: true`, manually inspect matching Spam
+for legitimate reports before triage. The script never rescues or forwards
+quarantined mail. Check Spam daily until notification monitoring is proven.
+
 
 ## G4.4 Private intake (C)
 

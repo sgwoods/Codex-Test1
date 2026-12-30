@@ -31,7 +31,11 @@ function intake_(write) {
         queued++;
       }
     }
-    const result = {candidates:messages.length,queued,more:!!page.nextPageToken};
+    const spam = users.Messages.list('me',{
+      q:query+' in:spam -in:trash',includeSpamTrash:true,maxResults:1
+    });
+    const result = {candidates:messages.length,queued,more:!!page.nextPageToken,
+      reviewSpam:!!spam.messages?.length};
     console.log(JSON.stringify(result));
     return result;
   } finally { lock.releaseLock(); }
