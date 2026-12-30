@@ -14,7 +14,7 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md#d1-retire-modem-first-g2-roughly-half-a-day-plus-observation). Packaged check rejected production 1218. Require inbox receipt before retirement.
+- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Packaged check rejected 1218. tools/testing/feedback-acceptance.test.js distinguishes provider acceptance from receipt. Await Platinum form + inbox proof. G4: da808b06 passed local cross-cabinet dedup and UTC windows; hosted pilot sign-in outstanding.
 
 - PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
   proposed only. Verify invoices and delivery routing before retiring Modem.
