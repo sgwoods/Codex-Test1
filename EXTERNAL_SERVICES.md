@@ -47,9 +47,9 @@ decision gates and fallback plan. No subscription changes have been made.
 - Used for:
   - in-game bug reports
   - in-game feature requests
-- Legacy direct delivery only. New releases require an email draft to
-  platinumarcade1981@gmail.com plus a copy option; the player must send it.
-  Direct mode is blocked at publication pending separate qualification. See
+- Platinum Arcade Player Feedback delivers to platinumarcade1981@gmail.com.
+  New releases require the approved public submission ID, with a manual
+  email draft and copy option on failure. See
   `src/js/03-platform-services.js` and `src/js/00-boot.js`.
 - Main runtime code:
   - `src/js/00-boot.js`
@@ -177,7 +177,7 @@ These are not external services.
 ### Player-Facing External Runtime Dependencies
 
 - Supabase
-- Player mail app or manual copy for feedback (legacy builds: Web3Forms and Modem)
+- Web3Forms with player mail app or manual copy fallback (legacy builds: Modem fallback)
 - YouTube playlist embed, only when Arcade Music is configured
 
 ### Hosting Dependencies

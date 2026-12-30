@@ -29,7 +29,8 @@ the reason the variable was missing are unknown.
 
 Release check: checkArtifacts runs tools/harness/check-packaged-feedback.js
 against each final index.html without replacing its configuration. Require
-approved draft URI, unsent status, tab reload recovery, manual copy and no POST.
+approved form ID, explicit rejection handling, draft URI, tab reload recovery,
+manual copy without another POST, and successful retry.
 Test doubles exercise direct delivery separately; they cannot certify routing.
 Session storage is per tab and path; clear fields to remove an unsent draft.
 Keep the old inbox monitored until real end-to-end receipt is confirmed.
@@ -37,14 +38,13 @@ Keep the old inbox monitored until real end-to-end receipt is confirmed.
 1.4.3 provisioning: Platinum Arcade Player Feedback was created under the
 dedicated Platinum account. Its sole recipient is platinumarcade1981@gmail.com.
 Visitor IP inclusion in notification mail was disabled and verified after
-reload. Web3Forms Submissions showed one dashboard test. This is not proof
-of Gmail delivery or of the game route. Before replacing the email-only gate,
-verify the test in Gmail, qualify the new form in a dev build, match a unique
-in-game report to its received subject/body and test forced failure recovery.
+reload. On Dec 30, 2026 Platinum Gmail received the dashboard test and
+the built-in browser submission PA-1533 from local dev 1357 (a9f008c1).
+Subject and message matched; two submissions visible at Web3Forms.
+Automated browser requests failed CORS and a separate command-line endpoint
+probe returned 403. Keep automated checks isolated; verify hosted delivery
+using a real browser and inbox on each lane.
 Never substitute the previous account's form or treat a 2xx as inbox receipt.
-Treat delivery as unverified. Block feedback sign-off until the packaged
-no-key path skips POST, gives explicit unsent/copy instructions and works
-without a mail handler. Verify the chosen inbox with owner approval.
 
 1. Inventory inbox rules, app installations, pending submissions, GitHub
    issues including #249, and any Linear sync. Export unresolved reports
