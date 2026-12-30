@@ -4,6 +4,7 @@ Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 
 
+G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271. 12 focused tests passed; tools/analytics/check-db.cjs verified local retention and distinct accounts. Intercepted dev browser: open/start/stage once each. Pending owner sign-in, usage, hosted SQL/Cron and live dev verification. No billing change.
 ## Read First
 
 The user prioritizes Star Swarm-inspired improvements, not another beta.

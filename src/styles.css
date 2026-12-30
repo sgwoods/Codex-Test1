@@ -234,6 +234,8 @@ body.arcadeFullscreenActive #msg{bottom:10px}
 #recordBtn.active{border-color:rgba(255,84,84,.72);background:rgba(92,15,15,.8);color:#fff3f3}
 #recordBtn[disabled]{opacity:.45;cursor:default}
 #settingsSections{display:flex;flex-direction:column;gap:12px;min-height:0}
+#usagePanel[hidden]{display:none}
+#usagePanel p{margin:0;color:#bdd2e0;font-size:13px;line-height:1.4}
 .settingsSection{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid rgba(136,245,255,.14)}
 .settingsSection h4{margin:0;font-size:13px;letter-spacing:.05em}
 #conformanceToolsPanel{gap:8px}

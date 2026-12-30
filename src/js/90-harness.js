@@ -71,8 +71,10 @@ window.__galagaHarness__={
   const previousAuroraStageMode=window.__auroraStartStageMode;
   window.__platinumStartStageMode=startStageMode;
   window.__auroraStartStageMode=startStageMode;
+  if(typeof metricHarnessStart!=='undefined')metricHarnessStart=true;
   try{start(cfg)}
   finally{
+   if(typeof metricHarnessStart!=='undefined')metricHarnessStart=false;
    if(previousPlatinumStageMode===undefined)delete window.__platinumStartStageMode;
    else window.__platinumStartStageMode=previousPlatinumStageMode;
    if(previousAuroraStageMode===undefined)delete window.__auroraStartStageMode;
@@ -539,7 +541,8 @@ window.__galagaHarness__={
  restartCurrentConfig(){
   S.lives = -1;
   gameOver();
-  start();
+  metricHarnessStart=true;
+  try{start()}finally{metricHarnessStart=false}
   return snapshot();
  },
  setBoardMessage(cfg={}){
@@ -2327,6 +2330,7 @@ function captureLoopError(phase,error){
  const signature=`${detail.phase}|${detail.errorName}|${detail.errorMessage}`;
  if(runtimeLoopFault?.signature===signature)return runtimeLoopFault;
  runtimeLoopFault={signature,detail};
+ if(typeof reportMetricError==='function')reportMetricError();
  paused=1;
  if(typeof syncPauseUi==='function')syncPauseUi();
  S.alertT=Math.max(S.alertT||0,3);

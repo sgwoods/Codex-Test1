@@ -103,6 +103,7 @@ function chooseGamePack(key=''){
   : (typeof packIsPlayable==='function'?packIsPlayable(nextPack):(nextPack?.metadata?.playable!==0&&nextPack?.metadata?.playable!==false));
  const previewPlayable=typeof gamePackHasDevPreviewAdapter==='function'&&gamePackHasDevPreviewAdapter(nextPack);
  installGamePack(key,{persist:playable?1:0});
+ if(typeof platformMetric==='function'&&currentGamePackKey()===key)platformMetric('game_selected',key,'human',0);
  if(!started&&typeof draw==='function')draw();
  renderGamePicker();
  const canStart=typeof currentGamePackCanStart==='function'?currentGamePackCanStart():typeof currentGamePackHasPlayableAdapter==='function'?currentGamePackHasPlayableAdapter():currentGamePackPlayable();

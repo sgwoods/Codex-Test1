@@ -1,5 +1,51 @@
 // Shared session logging, replay persistence, and recording helpers.
 
+// Keep aggregate counters independent of recordings and restorable game state.
+let metricRun=null;
+function discardMetricRun(){metricRun=null;}
+let metricHarnessStart=false;
+function metricStage(value){
+ return Math.min(999,Math.max(0,Math.trunc(Number(value)||0)));
+}
+function finishMetricRun(event='game_abandoned'){
+ const run=metricRun;
+ metricRun=null;
+ if(!run||typeof platformMetric!=='function')return;
+ const seconds=Math.min(86400,Math.max(0,Math.floor((performance.now()-run.start)/1000)));
+ platformMetric(event,run.game,run.mode,run.stage,seconds);
+}
+function reachMetricStage(value){
+ const run=metricRun;
+ if(!run)return;
+ run.stage=metricStage(value);
+ if(run.seen.has(run.stage))return;
+ run.seen.add(run.stage);
+ if(typeof platformMetric==='function')platformMetric('stage_reached',run.game,run.mode,run.stage);
+}
+function beginMetricRun(game,state,cfg={},review=false){
+ finishMetricRun();
+ if(typeof platformMetric!=='function'||state.attract||!metricsEnabled())return;
+ const customStart=typeof DEFAULT_TEST_CFG!=='undefined'&&
+  ['stage','ships','startKind','extendFirst','extendRecurring'].some(k=>cfg[k]!=null&&cfg[k]!==DEFAULT_TEST_CFG[k]);
+ const test=metricHarnessStart||review||customStart||window.__platinumHarnessPersona||window.__auroraHarnessPersona;
+ const mode=test?'test':state.watchMode?'watch':state.playerTwo?.enabled?'rival':'human';
+ const stage=metricStage(state.stage);
+ metricRun={game,mode,stage,start:performance.now(),seen:new Set()};
+ platformMetric('game_started',game,mode,stage);
+ if(mode==='watch')platformMetric('watch_started',game,mode,stage);
+ reachMetricStage(stage);
+}
+function reportMetricError(){
+ if(typeof platformMetric!=='function')return;
+ const demo=typeof S!=='undefined'&&S.attract;
+ platformMetric('runtime_error',metricRun?.game||'platform',metricRun?.mode||(demo?'demo':'human'),metricRun?.stage||0);
+}
+if(typeof window!=='undefined'){
+ window.addEventListener?.('pagehide',e=>{if(!e.persisted)finishMetricRun()});
+ window.addEventListener?.('error',reportMetricError);
+ window.addEventListener?.('unhandledrejection',reportMetricError);
+}
+
 function runAfterRecordingStops(fn){
  if(typeof fn!=='function')return;
  if(!VIDEO_REC.rec&&!VIDEO_REC.active){fn();return;}
