@@ -34,7 +34,7 @@ function remoteScoreFailureCopy(gameTitle=''){
  return{
   summary:`Online ${label} score save failed`,
   description:`A signed-in ${label} score was saved locally but could not be written to the shared leaderboard.`,
-  prompt:`Online ${label} score save failed. Submit a bug report with the replay and system log.`
+  prompt:`Online ${label} score save failed. Please submit a bug report describing what happened.`
  };
 }
 function setAccountNotice(text=''){

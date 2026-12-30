@@ -764,7 +764,7 @@ function recordSystemIssue(action,message,data={},opts={}){
  if(opts.suggestBugReport){
   queueBugSuggestion(
    opts.summary||'Unexpected game issue',
-   ''
+   opts.description||''
   );
   const prompt=opts.prompt||'Please submit a bug report.';
   if(feedbackOpen)setFeedbackStatus(prompt,1);

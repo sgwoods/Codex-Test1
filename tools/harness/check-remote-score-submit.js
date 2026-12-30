@@ -103,6 +103,9 @@ async function main(){
     if(!/online(?: .+)? score save failed/i.test(failure.prefill.summary || '')){
       fail('failed remote score submit should prefill the bug-report summary', failure);
     }
+    if(!/saved locally/i.test(failure.prefill.description || '') || /Harness remote submit failed|pilot@example/.test(failure.prefill.description || '')){
+      fail('failed remote score submit should prefill generic copy without the raw error', failure);
+    }
     const payload = failure.feedbackPayload || {};
     if(!payload.message || /system_log|Recent system log|pilot@example|score_submit_failed/.test(JSON.stringify(payload))){
       fail('score failure diagnostics must stay local', failure);
