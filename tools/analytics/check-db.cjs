@@ -21,6 +21,14 @@ const sql=name=>require('node:fs').readFileSync('supabase/'+name+'-platform-metr
     const counts=result.rows.filter(r=>r.event==='active_accounts'&&r.lane==='dev');
     assert.deepEqual(counts.map(r=>Number(r.total)),[1,1,1]);
     assert.equal(result.rows.filter(r=>r.event==='game_started').reduce((n,r)=>n+Number(r.total),0),5);
+    await db.exec(sql('schedule').split('select cron.schedule')[0]+'commit;');
+    await db.exec(`update platform_metrics.active_accounts set last_day=current_date-30;
+      update platform_metrics.daily set day=current_date-89;
+      update platform_metrics.quota set day=current_date-90;
+      select platform_metrics.expire_counts();`);
+    for(const [table,n] of [['active_accounts',0],['daily',2],['quota',0]]){
+      assert.equal((await db.query('select * from platform_metrics.'+table)).rows.length,n);
+    }
     await db.exec('set role authenticated');
     await assert.rejects(db.query('select * from platform_metrics.active_accounts'),/permission denied/);
     console.log('Five starts; one registered account across two games; private table inaccessible.');

@@ -35,9 +35,10 @@ header and confirm the sample remains visible.
 ## Activation and limits
 
 Disabled by default. Before enabling, test [migration](../../supabase/add-platform-metrics.sql)
-in isolation, configure and verify daily cleanup from the
+in isolation, enable Cron, run [daily cleanup setup](../../supabase/schedule-platform-metrics.sql),
+check cron.job_run_details after 00:10 UTC and verify counts with the
 [owner export](../../supabase/export-platform-metrics.sql), and review access and usage.
-Only then build with AURORA_ANALYTICS=1 in an approved lane. Settings opt-in
+Only then build with AURORA_ANALYTICS=1 (dev only). Settings opt-in
 is per browser and lane. Opt-out stops future reports, not existing data.
 Run NODE_PATH=/path/to/node_modules node tools/analytics/check-db.cjs
 with a disposable installation of @electric-sql/pglite from repo root.
