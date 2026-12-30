@@ -1,0 +1,600 @@
+{
+  "baseline": "6682ee8c94f42748c16656398beaf5815e53559e",
+  "runtimeSha256": "389c2ebcd519fc199faf476b9fe657c0b1eeeb1afd7c2bb9ccaa1ba351768d2d",
+  "development": {
+    "rows": [
+      {
+        "pair": false,
+        "kind": "body",
+        "n": 294,
+        "hits": 18,
+        "frozen": {
+          "hits": 42,
+          "saved": 24,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 38,
+          "saved": 22,
+          "newHits": 2
+        },
+        "brake": {
+          "hits": 14,
+          "saved": 14,
+          "newHits": 18
+        },
+        "previousShadowRegressions": 10,
+        "repaired": 10
+      },
+      {
+        "pair": false,
+        "kind": "turn",
+        "n": 294,
+        "hits": 2,
+        "frozen": {
+          "hits": 26,
+          "saved": 24,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 28,
+          "saved": 26,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 30,
+          "saved": 28,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 16,
+        "repaired": 16
+      },
+      {
+        "pair": false,
+        "kind": "bullet",
+        "n": 294,
+        "hits": 0,
+        "frozen": {
+          "hits": 22,
+          "saved": 22,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 18,
+          "saved": 18,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 2,
+          "saved": 2,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 2,
+        "repaired": 2
+      },
+      {
+        "pair": true,
+        "kind": "body",
+        "n": 294,
+        "hits": 20,
+        "frozen": {
+          "hits": 46,
+          "saved": 26,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 40,
+          "saved": 22,
+          "newHits": 2
+        },
+        "brake": {
+          "hits": 8,
+          "saved": 6,
+          "newHits": 18
+        },
+        "previousShadowRegressions": 4,
+        "repaired": 4
+      },
+      {
+        "pair": true,
+        "kind": "turn",
+        "n": 294,
+        "hits": 8,
+        "frozen": {
+          "hits": 47,
+          "saved": 39,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 40,
+          "saved": 34,
+          "newHits": 2
+        },
+        "brake": {
+          "hits": 30,
+          "saved": 22,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 12,
+        "repaired": 10
+      },
+      {
+        "pair": true,
+        "kind": "bullet",
+        "n": 294,
+        "hits": 0,
+        "frozen": {
+          "hits": 36,
+          "saved": 36,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 54,
+          "saved": 54,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 8,
+          "saved": 8,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 2,
+        "repaired": 2
+      }
+    ],
+    "examples": {
+      "single-newHits": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": false,
+          "heldOut": false,
+          "sign": -1,
+          "phase": 0,
+          "offset": 26
+        },
+        "base": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": true,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "single-saved": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": false,
+          "heldOut": false,
+          "sign": -1,
+          "phase": 0,
+          "offset": 30
+        },
+        "base": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "candidate": {
+          "hit": false,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "pair-newHits": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": true,
+          "heldOut": false,
+          "sign": -1,
+          "phase": 0,
+          "offset": 26
+        },
+        "base": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": true,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pair-saved": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": true,
+          "heldOut": false,
+          "sign": -1,
+          "phase": 0,
+          "offset": 30
+        },
+        "base": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "candidate": {
+          "hit": false,
+          "actions": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      }
+    }
+  },
+  "heldOut": {
+    "rows": [
+      {
+        "pair": false,
+        "kind": "body",
+        "n": 384,
+        "hits": 36,
+        "frozen": {
+          "hits": 71,
+          "saved": 35,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 52,
+          "saved": 22,
+          "newHits": 6
+        },
+        "brake": {
+          "hits": 50,
+          "saved": 38,
+          "newHits": 24
+        },
+        "previousShadowRegressions": 30,
+        "repaired": 30
+      },
+      {
+        "pair": false,
+        "kind": "turn",
+        "n": 384,
+        "hits": 34,
+        "frozen": {
+          "hits": 36,
+          "saved": 16,
+          "newHits": 14
+        },
+        "shadow": {
+          "hits": 68,
+          "saved": 34,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 60,
+          "saved": 26,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 14,
+        "repaired": 14
+      },
+      {
+        "pair": false,
+        "kind": "bullet",
+        "n": 384,
+        "hits": 0,
+        "frozen": {
+          "hits": 34,
+          "saved": 34,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 12,
+          "saved": 12,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 4,
+          "saved": 4,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 4,
+        "repaired": 4
+      },
+      {
+        "pair": true,
+        "kind": "body",
+        "n": 384,
+        "hits": 40,
+        "frozen": {
+          "hits": 79,
+          "saved": 39,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 66,
+          "saved": 32,
+          "newHits": 6
+        },
+        "brake": {
+          "hits": 28,
+          "saved": 12,
+          "newHits": 24
+        },
+        "previousShadowRegressions": 2,
+        "repaired": 2
+      },
+      {
+        "pair": true,
+        "kind": "turn",
+        "n": 384,
+        "hits": 54,
+        "frozen": {
+          "hits": 70,
+          "saved": 34,
+          "newHits": 18
+        },
+        "shadow": {
+          "hits": 89,
+          "saved": 45,
+          "newHits": 10
+        },
+        "brake": {
+          "hits": 70,
+          "saved": 20,
+          "newHits": 4
+        },
+        "previousShadowRegressions": 15,
+        "repaired": 9
+      },
+      {
+        "pair": true,
+        "kind": "bullet",
+        "n": 384,
+        "hits": 0,
+        "frozen": {
+          "hits": 62,
+          "saved": 62,
+          "newHits": 0
+        },
+        "shadow": {
+          "hits": 48,
+          "saved": 48,
+          "newHits": 0
+        },
+        "brake": {
+          "hits": 16,
+          "saved": 16,
+          "newHits": 0
+        },
+        "previousShadowRegressions": 8,
+        "repaired": 8
+      }
+    ],
+    "examples": {
+      "single-saved": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": false,
+          "heldOut": true,
+          "sign": -1,
+          "phase": 0,
+          "offset": 35
+        },
+        "base": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "single-newHits": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": false,
+          "heldOut": true,
+          "sign": -1,
+          "phase": 2,
+          "offset": 37
+        },
+        "base": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": true,
+          "actions": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "pair-saved": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": true,
+          "heldOut": true,
+          "sign": -1,
+          "phase": 0,
+          "offset": 35
+        },
+        "base": {
+          "hit": true,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "pair-newHits": {
+        "fixture": {
+          "name": "professional",
+          "kind": "body",
+          "pair": true,
+          "heldOut": true,
+          "sign": -1,
+          "phase": 2,
+          "offset": 37
+        },
+        "base": {
+          "hit": false,
+          "actions": [
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "candidate": {
+          "hit": true,
+          "actions": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      }
+    }
+  }
+}

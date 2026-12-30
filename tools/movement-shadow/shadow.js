@@ -65,12 +65,13 @@ function runtime(){
   const move=vm.runInContext('(p,axis,dt,cfg)=>{const hp=playerHitbox();'+
     actuator.slice(actuator.lastIndexOf(' p.x=cl('))+'return p.x;}',ctx);
 
-  function decide(state,name,preferred,times,inertial){
+  function decide(state,name,preferred,times,inertial,memory){
     const trial=structuredClone(state);
     ctx.S=trial;
     const cfg=configs[name],dt=times[0];
     const resolver=inertial?candidate(project,times,n=>times.slice(0,n).reduce((a,b)=>a+b)):frozen;
     const axis=resolver(trial,trial.p,cfg,preferred,dt);
+    if(memory)memory.hHazardObservation=trial.p.hHazardObservation;
     const x=inertial?project(trial.p,name,axis,[dt]):move(trial.p,axis,dt,cfg);
     return {axis,x};
   }
@@ -94,6 +95,7 @@ function runtime(){
     ctx.updatePlayerControl(ctx.S,dt,subject);
     return {x:subject.x,vx:subject.vx};
   }
-  return {hash,advance,project,decide,collision,manual,configs};
+  return {hash,advance,project,decide,collision,manual,configs,
+    playerBox:ctx.playerHitbox,bodyBox(state,e){ctx.S=state;return ctx.enemyCollisionHitbox(e);}};
 }
 module.exports={runtime};

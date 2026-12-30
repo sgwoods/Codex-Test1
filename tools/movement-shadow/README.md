@@ -1,5 +1,139 @@
 # G3.4 offline movement shadow
 
+## Simultaneous threat diagnosis
+
+Baseline 5a49f14c0cb2c2aacbbc12840870ca047ee4e428, codex/dec-movement.
+Candidate and fresh generator committed at 8026493e before fresh evaluation.
+Run `node tools/movement-shadow/joint.js` to reproduce joint-evidence.json;
+`node --test tools/movement-shadow/*.test.js` verifies all moving panels.
+
+All 22 previously held-out padded losses against shadow first diverged on
+tick two, reversing while shadow continued or held neutral. At first contact, replay the
+runtime collision check separately on each threat at the same endpoint.
+Then rerun from spawn without the secondary bullet. Six single and six
+paired straight-body hits persist alone. The other ten paired losses are
+secondary bullet hits during body turns; all survive without that bullet.
+These are mirrored trials, not 22 independent trajectories. Divergence
+identifies a decision to inspect, not proof that changing it alone suffices.
+
+On these consumed failures, simply vetoing projected direct contact (falling
+back to padded if unavoidable) repaired none. The joint alternative keeps
+padded behavior whenever any constant axis clears the unpadded reversal
+envelope. Otherwise it maximizes the worst physical clearance across all
+threats using observed linear velocities, still repeating only current dt.
+It repairs all 12 straight-body cases and two of ten secondary hits. No
+fixture identifiers, future inputs or tuned thresholds enter the controller.
+
+Fresh: deterministic LCG seed 0x5a49f14c, 300 trajectories per primary type,
+each replayed alone and with a bullet. Shuffle three copies of 1..4 ticks
+of 1/120 s (250 ms total). Randomize direction, offset 0..96, initial speed
+180..385, lateral speed 80..200, fall 280..380, turn tick 2..6, bullet
+spacing 18..64, speed 50..180 and y 280..300. No retuning after evaluation.
+
+Control columns: **hits / saved by joint / new joint hits**.
+
+| Panel | Trials | Joint hits | Padded | Shadow |
+| --- | ---: | ---: | --- | --- |
+| Development single | 882 | 22 | 20/14/16 | 84/68/6 |
+| Development pair | 882 | 22 | 28/14/8 | 134/118/6 |
+| Consumed single | 1152 | 62 | 70/22/14 | 132/74/4 |
+| Consumed pair | 1152 | 78 | 94/26/10 | 203/137/12 |
+| Fresh single | 900 | 42 | 54/18/6 | 106/67/3 |
+| Fresh pair | 900 | 60 | 78/27/9 | 148/100/12 |
+
+**Reject for migration.** The nine fresh pair regressions against padded
+split four straight and five turning bodies; none were two-bullet trials.
+Next investigate multi-step steering for secondary bullet conflicts on a
+new split. Synthetic Professional-only encounters do not establish natural
+career, capture, or aiming safety. This fresh panel is now consumed.
+
+## Professional padded braking
+
+Baseline 6682ee8c94f42748c16656398beaf5815e53559e on codex/dec-movement.
+Candidate and simulator cbee6115. Run `node tools/movement-shadow/paired.js`
+to print paired-evidence.json; `node --test tools/movement-shadow/*.test.js`
+checks both moving receipts. Original endpoint check below remains separate.
+
+Professional only: apply 12 px body and 8 px bullet margins to both axes.
+Instead of assuming lateral motion continues, expand each body's horizontal
+interval by absolute observed vx times elapsed projection time. Vertical
+motion stays linear; bullets are ballistic. Repeat current dt for the same
+120 ms horizon as below. Keep a padded-clear preference; otherwise maximize
+minimum margin over all three constant axes, ranking unpadded envelope
+contacts last. No future dt, turn flag or split enters the policy.
+
+Development reuses the single-threat grid below. Pairs add a simultaneous
+bullet 42 px behind the primary along the preferred axis, y=285, moving
+95 px/s along preference with the same fall speed. This yields body+bullet,
+turn+bullet and two-bullet trials. Held-out offsets are odd 1..95, all
+four phases of [3,1,4,2]/120 s, primary horizontal speed 165, fall speed
+345 and reversal after three ticks. Still 12 ticks (250 ms held out).
+Code was fixed before viewing holdout results, committed afterward due
+to an index permission retry. Treat this split as consumed.
+
+Each control column is **control hits / saved by candidate / new hits**.
+Repair counts track earlier brake-only losses against shadow, not net gains.
+
+| Panel | Trials | Padded hits | Frozen | Shadow | Brake | Repaired |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| Development single | 882 | 20 | 90/70/0 | 84/66/2 | 46/44/18 | 28/28 |
+| Development pair | 882 | 28 | 129/101/0 | 134/110/4 | 46/36/18 | 16/18 |
+| Held-out single | 1152 | 70 | 141/85/14 | 132/68/6 | 114/68/24 | 48/48 |
+| Held-out pair | 1152 | 94 | 211/135/18 | 203/125/16 | 114/48/28 | 19/25 |
+
+**Reject for migration.** All 28 original regressions were repaired but
+two new single failures appeared on development and 22 new failures
+against shadow across held-out trials. In the retained held-out straight
+body example (sign -1, phase 2, offset 37), padded reverses on tick two
+and hits on tick five while shadow survives. Next investigate unnecessary
+reversals on straight approaches with a fresh split. These scripted
+collisions do not qualify real enemy motion, aiming, capture or careers.
+Expert remains unchanged and is not part of this new panel.
+
+## Moving threats: predictive braking
+
+Baseline aa332e90972ff449820e654f0a4116e5fe6d8a2f, codex/dec-movement.
+Run `node --test tools/movement-shadow/moving.test.js` for four regression
+checks or `node tools/movement-shadow/moving.js` to print moving-evidence.json.
+The original endpoint experiment below is separate and still checked by
+`node tools/movement-shadow/measure.js --check`.
+
+Each policy gets the current dt only. Frozen uses the original resolver;
+shadow uses the earlier inertial resolver repeating current dt. Both retain
+Professional observation memory across ticks. All three execute with the
+same runtime inertial kernel, **not** the production bot actuator.
+Braking projects constant axes for ceil(120 ms / current dt) ticks using
+observed body displacement or visible bullet velocity. If the preferred
+path intersects, try neutral then reversal; otherwise maximize worst clearance
+when none is safe. Reconsider every tick. No future frame lengths or turns
+are passed to the planner.
+
+Stage 6, x=140, vx=+/-369.6, preferred axis along initial motion. Cross two
+directions with 49 offsets (0..96 by 2) and three phases of repeating
+1/120, 1/60, 1/30 s. One threat starts 40 px above, moving down 300 px/s
+and against the preferred axis at 120 px/s. Turn bodies reverse horizontal
+velocity after four ticks. Score first runtime collision within 12 ticks
+(233 ms). Each row has 294 paired synthetic trials, not independent careers.
+
+| Tier / threat | Frozen hits | Shadow hits | Brake hits | Saved / new vs frozen | Saved / new vs shadow |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expert body | 110 | 110 | 10 | 100 / 0 | 100 / 0 |
+| Expert turn | 74 | 84 | 30 | 44 / 0 | 54 / 0 |
+| Expert bullet | 74 | 74 | 0 | 74 / 0 | 74 / 0 |
+| Professional body | 42 | 38 | 14 | 40 / 12 | 34 / 10 |
+| Professional turn | 26 | 28 | 30 | 22 / 26 | 14 / 16 |
+| Professional bullet | 22 | 18 | 2 | 22 / 2 | 18 / 2 |
+
+**Reject for migration.** Professional turns worsen even in aggregate.
+For a straight body, Professional sign -1, phase 1, offset 38, braking
+keeps moving left and hits on tick five; shadow reverses on tick two and
+survives. Both this failure and an Expert save have action traces in the
+receipt. Next isolate delayed braking versus Professional's padded clearance.
+This replaces hazard selection, not just horizon length. It does not test
+natural enemy AI, simultaneous hazards, capture, aiming or lifecycle safety.
+
+## Original endpoint experiment
+
 Baseline f4f64ac7a816484a13bd85067a39f5b91a8fc564. From repo root run
 `node tools/movement-shadow/measure.js --check` to assert behavior and compare
 the complete deterministic output to evidence.json. Without --check the same

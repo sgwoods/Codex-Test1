@@ -4,6 +4,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { checkClaims, readClaims } = require('./doc-claims');
+test('handoff files contain no unresolved merge markers', () => {
+  for (const file of ['ACTIVE_WORK.md', 'AGENT_WORKFLOW.md', 'PROJECT_PLAN_2026-10-28.md']) {
+    const lines = fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8').split(/\r?\n/);
+    lines.forEach((line,i) => assert.doesNotMatch(line,/^(?:<{7}|>{7}|\|{7})(?:\s|$)/,file+':'+(i+1)));
+  }
+});
 const block = claims => `# Contract\n\n\`\`\`aurora-claims\n${JSON.stringify(claims)}\n\`\`\`\n`;
 
 function fixture(t) {

@@ -1,0 +1,858 @@
+{
+  "sources": {
+    "13-galaxy-guardians-game-pack.js": "8c5f1d3c36daf94723da8f08bdb04423cbb1122824da853de2938fdbbffad3e7",
+    "13-galaxy-guardians-gameplay-adapter.js": "9136f68eb98dc5b26c5cf543627f016a23463cfd28f0f01b27f48f1e75e82275",
+    "13-galaxy-guardians-runtime.js": "e98e9e5db3b11cefc80aeead23eb1ec6a34eb29fddbd4078ccf67017c35e3376"
+  },
+  "rows": [
+    {
+      "persona": "novice",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 11469,
+      "changes": [
+        [
+          1593,
+          1,
+          2
+        ],
+        [
+          3781,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2050,
+      "reason": "mission_complete",
+      "final": "b7be271153d11ce18b6a0669c6ffc5a4d640857b8fef61ad72a8b947dc45e3fb"
+    },
+    {
+      "persona": "novice",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 15540,
+      "changes": [
+        [
+          1593,
+          1,
+          2
+        ],
+        [
+          3781,
+          1,
+          1
+        ],
+        [
+          11469,
+          2,
+          1
+        ],
+        [
+          15540,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 2840,
+      "reason": "alien_scout_collision",
+      "final": "cb8534c1abcf023ce119085a6a262fa3f20c41152805dabf28b3bd6d0efe4c1e"
+    },
+    {
+      "persona": "novice",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 8200,
+      "changes": [
+        [
+          3202,
+          1,
+          2
+        ],
+        [
+          4522,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2530,
+      "reason": "mission_complete",
+      "final": "8745777d24aa162624a6718db9f4a00f5de5b16b4728e415f3d74779efc6d6b0"
+    },
+    {
+      "persona": "novice",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 9722,
+      "changes": [
+        [
+          3202,
+          1,
+          2
+        ],
+        [
+          4522,
+          1,
+          1
+        ],
+        [
+          8200,
+          2,
+          1
+        ],
+        [
+          9722,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 3050,
+      "reason": "alien_scout_collision",
+      "final": "bdabd5a79bce5dbea9e1a57dcdb6d07222f2ad5586aae6bef28be095f840ce07"
+    },
+    {
+      "persona": "novice",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 8950,
+      "changes": [
+        [
+          2850,
+          1,
+          2
+        ],
+        [
+          4328,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2120,
+      "reason": "mission_complete",
+      "final": "9f712140390b8dc3779d2be9c4b91db4ddc954cb2757c41d3ecf71c4954ac52b"
+    },
+    {
+      "persona": "novice",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 9380,
+      "changes": [
+        [
+          2850,
+          1,
+          2
+        ],
+        [
+          4328,
+          1,
+          1
+        ],
+        [
+          8950,
+          2,
+          1
+        ],
+        [
+          9380,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 2210,
+      "reason": "enemy_shot",
+      "final": "04c4560f1dba17d200e905aed8e8f592cec2a1727b562d61c61e7794d1b239bd"
+    },
+    {
+      "persona": "novice",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 8900,
+      "changes": [
+        [
+          2087,
+          1,
+          2
+        ],
+        [
+          6969,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2130,
+      "reason": "mission_complete",
+      "final": "db93c31f6488f7fc126f5dba624e5674e16a8b9a382dec29923c2ef271a7095a"
+    },
+    {
+      "persona": "novice",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 14657,
+      "changes": [
+        [
+          2087,
+          1,
+          2
+        ],
+        [
+          6969,
+          1,
+          1
+        ],
+        [
+          8900,
+          2,
+          1
+        ],
+        [
+          14657,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 3650,
+      "reason": "enemy_shot",
+      "final": "fc81999709490bb7024b3581ae4a78d9e337dff9e9b2e1ad3fc467d6dae44a32"
+    },
+    {
+      "persona": "advanced",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 10467,
+      "changes": [
+        [
+          542,
+          1,
+          2
+        ],
+        [
+          1961,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2500,
+      "reason": "mission_complete",
+      "final": "b6415ab290237879df51ae31e18adfbc378f026bc5187e76d53b783a1492589e"
+    },
+    {
+      "persona": "advanced",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 19089,
+      "changes": [
+        [
+          542,
+          1,
+          2
+        ],
+        [
+          1961,
+          1,
+          1
+        ],
+        [
+          10467,
+          2,
+          1
+        ],
+        [
+          19089,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 4620,
+      "reason": "enemy_shot",
+      "final": "4cbab6bc3829dc1c9eebce47c345148b9182f9ded8c004f7031260731d8eabdb"
+    },
+    {
+      "persona": "advanced",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 7586,
+      "changes": [
+        [
+          2054,
+          1,
+          2
+        ],
+        [
+          6861,
+          1,
+          1
+        ],
+        [
+          7586,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1670,
+      "reason": "alien_scout_collision",
+      "final": "c44519a6fc375488abece3fb20d9cbb61747fcb701a64e4e19c98d6065c4c334"
+    },
+    {
+      "persona": "advanced",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 7586,
+      "changes": [
+        [
+          2054,
+          1,
+          2
+        ],
+        [
+          6861,
+          1,
+          1
+        ],
+        [
+          7586,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1670,
+      "reason": "alien_scout_collision",
+      "final": "ccc01892ca17a9a47915180eec916520c5c5261fa30c5df1e60cefd49af0effc"
+    },
+    {
+      "persona": "advanced",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 6481,
+      "changes": [
+        [
+          4053,
+          1,
+          2
+        ],
+        [
+          4615,
+          1,
+          1
+        ],
+        [
+          6481,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1580,
+      "reason": "enemy_shot",
+      "final": "2225c23d3d08ac336c8025976da25873cdcf130de1d10ce924b4506fdeedfb45"
+    },
+    {
+      "persona": "advanced",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 6481,
+      "changes": [
+        [
+          4053,
+          1,
+          2
+        ],
+        [
+          4615,
+          1,
+          1
+        ],
+        [
+          6481,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1580,
+      "reason": "enemy_shot",
+      "final": "9365ffd08bfe41bf09ae83a9da39153d7f7b63f8d895979b4934fab30fbcb8a6"
+    },
+    {
+      "persona": "advanced",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 15562,
+      "changes": [
+        [
+          11833,
+          1,
+          2
+        ]
+      ],
+      "stage": 1,
+      "score": 2940,
+      "reason": "mission_complete",
+      "final": "60716b9055c6f61858fd49a169a8b656678b1b8d23a5bd99521840812509729c"
+    },
+    {
+      "persona": "advanced",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 18202,
+      "changes": [
+        [
+          11833,
+          1,
+          2
+        ],
+        [
+          15562,
+          2,
+          2
+        ],
+        [
+          17805,
+          2,
+          1
+        ],
+        [
+          18202,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 3840,
+      "reason": "enemy_shot",
+      "final": "8047e245eb31f8edf44399cecbd1ed1d0c330c777ca8263c7b7bac17bf29c027"
+    },
+    {
+      "persona": "expert",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 10530,
+      "changes": [
+        [
+          1086,
+          1,
+          2
+        ]
+      ],
+      "stage": 1,
+      "score": 2110,
+      "reason": "mission_complete",
+      "final": "4b7671a263973a24f078b1da8b7325e6c116fbc4386a2ac6f301d840849f0362"
+    },
+    {
+      "persona": "expert",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 27474,
+      "changes": [
+        [
+          1086,
+          1,
+          2
+        ],
+        [
+          10530,
+          2,
+          2
+        ],
+        [
+          12516,
+          2,
+          1
+        ],
+        [
+          18771,
+          3,
+          1
+        ]
+      ],
+      "stage": 3,
+      "score": 7910,
+      "reason": "mission_complete",
+      "final": "9862a8ccc62a48bd2669f7b992ce43eced802be220860416812bc280e7cb46fb"
+    },
+    {
+      "persona": "expert",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 8088,
+      "changes": [],
+      "stage": 1,
+      "score": 3000,
+      "reason": "mission_complete",
+      "final": "41f4af103d8bb22c5380c1a288ab545b53bd36c2ab2d5640824ba86243446ed5"
+    },
+    {
+      "persona": "expert",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 28312,
+      "changes": [
+        [
+          8088,
+          2,
+          3
+        ],
+        [
+          15411,
+          2,
+          2
+        ],
+        [
+          17624,
+          3,
+          2
+        ]
+      ],
+      "stage": 3,
+      "score": 8810,
+      "reason": "mission_complete",
+      "final": "34a43955c2efcc722185d983ee9b1a2ae424bff040739ef9d9b4351af9837233"
+    },
+    {
+      "persona": "expert",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 6847,
+      "changes": [
+        [
+          2911,
+          1,
+          2
+        ],
+        [
+          5412,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2680,
+      "reason": "mission_complete",
+      "final": "c4973c7f19d8f73df0db0f1a3e2321df6940ba7487a3446873831d0240a17efe"
+    },
+    {
+      "persona": "expert",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 24694,
+      "changes": [
+        [
+          2911,
+          1,
+          2
+        ],
+        [
+          5412,
+          1,
+          1
+        ],
+        [
+          6847,
+          2,
+          1
+        ],
+        [
+          15060,
+          3,
+          1
+        ]
+      ],
+      "stage": 3,
+      "score": 7220,
+      "reason": "mission_complete",
+      "final": "2847e364766208b45537674d8c98dab38efefe002ad6509c648d94cd0b5c2515"
+    },
+    {
+      "persona": "expert",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 8870,
+      "changes": [],
+      "stage": 1,
+      "score": 2320,
+      "reason": "mission_complete",
+      "final": "4416b44baf3f76d919e69c8d7ca8b9bccf81664ba20473a45d4352bd22055231"
+    },
+    {
+      "persona": "expert",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 24456,
+      "changes": [
+        [
+          8870,
+          2,
+          3
+        ],
+        [
+          17000,
+          3,
+          3
+        ]
+      ],
+      "stage": 3,
+      "score": 7150,
+      "reason": "mission_complete",
+      "final": "d237cb192fff7892de2480cf080c1074f0e553e27176ed4d6b19c699008ef1c7"
+    },
+    {
+      "persona": "professional",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 4388,
+      "changes": [
+        [
+          967,
+          1,
+          2
+        ],
+        [
+          2349,
+          1,
+          1
+        ],
+        [
+          4388,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1420,
+      "reason": "enemy_shot",
+      "final": "1ebd1664b2dd0cee3d133d32656f720d8a07b280fc9fb1081756563f0b9ffa3f"
+    },
+    {
+      "persona": "professional",
+      "seed": 1979,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 4388,
+      "changes": [
+        [
+          967,
+          1,
+          2
+        ],
+        [
+          2349,
+          1,
+          1
+        ],
+        [
+          4388,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 1420,
+      "reason": "enemy_shot",
+      "final": "0b31eb62939f3f7c986735619d3ea9b98d96222fc48a897b7a2cf8af7d3c0b52"
+    },
+    {
+      "persona": "professional",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 5691,
+      "changes": [
+        [
+          1751,
+          1,
+          2
+        ],
+        [
+          4843,
+          1,
+          1
+        ],
+        [
+          5691,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 870,
+      "reason": "alien_scout_collision",
+      "final": "9b4ad35bf7e60d1c5ff1236b7106a5fca7658036a9d58bce6b4d817ab3635287"
+    },
+    {
+      "persona": "professional",
+      "seed": 1979,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 5691,
+      "changes": [
+        [
+          1751,
+          1,
+          2
+        ],
+        [
+          4843,
+          1,
+          1
+        ],
+        [
+          5691,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 870,
+      "reason": "alien_scout_collision",
+      "final": "3faae49fbca417bd59c4f17a0efd4a2e8b6aee9b96eac9bed0a391650317da68"
+    },
+    {
+      "persona": "professional",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 1,
+      "tick": 2841,
+      "changes": [
+        [
+          553,
+          1,
+          2
+        ],
+        [
+          2332,
+          1,
+          1
+        ],
+        [
+          2841,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 760,
+      "reason": "enemy_shot",
+      "final": "302b6c9ae8b1fbdeb67add21700973059926c2b7a30e1586c4c0ae4224528d67"
+    },
+    {
+      "persona": "professional",
+      "seed": 42719,
+      "mixed": false,
+      "maxStage": 3,
+      "tick": 2841,
+      "changes": [
+        [
+          553,
+          1,
+          2
+        ],
+        [
+          2332,
+          1,
+          1
+        ],
+        [
+          2841,
+          1,
+          0
+        ]
+      ],
+      "stage": 1,
+      "score": 760,
+      "reason": "enemy_shot",
+      "final": "78cef045df6497dd77ea4052d3db12771bd9e716de681a3671c9b30f9c9c3d23"
+    },
+    {
+      "persona": "professional",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 1,
+      "tick": 13696,
+      "changes": [
+        [
+          1947,
+          1,
+          2
+        ],
+        [
+          6779,
+          1,
+          1
+        ]
+      ],
+      "stage": 1,
+      "score": 2910,
+      "reason": "mission_complete",
+      "final": "c2efd703b50b935c601042871e6f77cee0a824dbf6d6f70a65661ac4a5d3e546"
+    },
+    {
+      "persona": "professional",
+      "seed": 42719,
+      "mixed": true,
+      "maxStage": 3,
+      "tick": 14227,
+      "changes": [
+        [
+          1947,
+          1,
+          2
+        ],
+        [
+          6779,
+          1,
+          1
+        ],
+        [
+          13696,
+          2,
+          1
+        ],
+        [
+          14227,
+          2,
+          0
+        ]
+      ],
+      "stage": 2,
+      "score": 3050,
+      "reason": "enemy_shot",
+      "final": "205fedbb3c3effb996a9723c3d994df0d2cc053dbb77cefcf6c0f8c6a8f02f34"
+    }
+  ]
+}
