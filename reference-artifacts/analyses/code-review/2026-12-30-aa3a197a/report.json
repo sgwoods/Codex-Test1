@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "platinum-code-review-packet",
+  "generatedAt": "2026-12-30T16:13:15.110Z",
+  "branch": "codex/rc143",
+  "baseRef": "origin/main",
+  "baseCommit": "bba25ec5d5e6a072039d4c3e1769dd245b24aa8c",
+  "headCommit": "aa3a197a",
+  "dirty": true,
+  "statusShort": [
+    "M SECURITY_ISSUES_RESOLUTION_PLAN.md",
+    " M reference-artifacts/analyses/code-review/latest.json",
+    " M reference-artifacts/analyses/security-release-review/latest-beta.json",
+    " M reference-artifacts/analyses/security-release-review/latest.json",
+    "?? reference-artifacts/analyses/code-review/2026-12-30-3c036420/",
+    "?? reference-artifacts/analyses/code-review/2026-12-30-3c036420/",
+    "?? reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/",
+    "?? reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/"
+  ],
+  "reviewSkill": {
+    "path": "codex-skills/platinum-code-review/SKILL.md",
+    "modelDoc": "CODE_REVIEW_MODEL.md"
+  },
+  "architecture": {
+    "installedArchitectSkillFound": false,
+    "repoArchitectureDocs": [
+      "ARCHITECTURE.md",
+      "PLATINUM_ARCHITECTURE_OVERVIEW.md",
+      "APPLICATIONS_ON_PLATINUM.md",
+      "PLATINUM_GAME_BOUNDARY_AUDIT.md"
+    ],
+    "boundaryHarnesses": [
+      "npm run harness:check:gameplay-adapter-boundaries",
+      "npm run harness:check:pack-registry-boundaries",
+      "npm run harness:check:platinum-renderer-boundaries",
+      "npm run harness:check:platinum-pack-boot"
+    ]
+  },
+  "summary": {
+    "changedFileCount": 17,
+    "p0": 0,
+    "p1": 0,
+    "p2": 1,
+    "p3": 0,
+    "riskTaggedFileCount": 10,
+    "securityOpenP0": 0,
+    "securityOpenP1": 0,
+    "securityOpenP2": 0,
+    "securityOpenP3": 0
+  },
+  "changedFiles": [
+    {
+      "status": "M",
+      "file": "EXTERNAL_SERVICES.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "package-lock.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "package.json",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "??",
+      "file": "reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/README.md",
+      "source": "working-tree",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
+    },
+    {
+      "status": "??",
+      "file": "reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/report.json",
+      "source": "working-tree",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/security-release-review/latest-beta.json",
+      "source": "working-tree",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/security-release-review/latest.json",
+      "source": "working-tree",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
+    },
+    {
+      "status": "A",
+      "file": "RELEASE_NOTE_1.4.3_BETA_1.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "RELEASE_READINESS_REVIEW.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "release-dashboard.json",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "release-notes.json",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
+      "source": "working-tree",
+      "area": "release-tooling",
+      "riskTags": [
+        "security-release"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "SERVICE_MIGRATION.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "tools/build/check-security-release-gate.js",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "browser-safety",
+        "release-lane",
+        "security-release"
+      ]
+    },
+    {
+      "status": "A",
+      "file": "tools/testing/security-release-gate.test.js",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "browser-safety",
+        "release-lane"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "WHITE_PAPER.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    }
+  ],
+  "automaticFindings": [
+    {
+      "severity": "P2",
+      "id": "release-tooling-review",
+      "message": "Release or npm script surface changed; verify lane authority and publish behavior.",
+      "file": "package.json",
+      "evidence": ""
+    }
+  ],
+  "securityBestPractices": {
+    "available": true,
+    "issueSource": "security-issues.json",
+    "humanPlan": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
+    "latestReview": "reference-artifacts/analyses/security-release-review/latest.json",
+    "latestReviewGeneratedAt": "2026-12-30T16:13:09.050Z",
+    "latestReviewLane": "beta",
+    "openByPriority": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
+    },
+    "productionBlockerCount": 0,
+    "topOpenIssues": []
+  },
+  "recommendedChecks": [
+    "npm run build",
+    "npm run publish:check:dev",
+    "npm run security:review:dev",
+    "npm run white-paper:review",
+    "npm run review:code:check"
+  ]
+}
