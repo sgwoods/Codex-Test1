@@ -108,8 +108,7 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | G4.1 Explain one preserved collision | Complete for the retained Expert failure and documented telemetry projection | Archived control equality, unrounded trace, independently replayed decisions and first-divergence evidence; not full-state/audio determinism |
 | G4.2 Generalize the diagnostic replay contract | Partial: controlled motion clock, initialSimT ordering and timestep transition correction integrated in PR261 | Pause/restart, three timesteps and rounded board clocks tested; reusable full-state capture/restore and natural transition pacing remain open |
 | G4.3 Runtime-backed first-divergence inspection | Deferred until G4.2 is demonstrated | Reconstruct with the actual adapter/runtime, compare against archived checkpoints and retain visual video evidence; no second approximate simulation |
-
-| G4.4 Durable player intake | Approved hybrid C+B: [private Gmail queue](tools/triage/README.md) via Apps Script, independent of the laptop | Prove replay-safe intake, outage recovery, no public raw messages |
+| G4.4 Durable player intake | Approved hybrid C+B: [private Gmail queue](tools/triage/README.md) via Apps Script, independent of the laptop | Synthetic retries passed. Verify hosted intake, outage recovery, no public raw messages |
 | G4.5 Reviewed triage and closure | Codex proposes categories, duplicates, P0-P4 priority and sanitized GitHub issues | Demonstrate one report through reproduction, regression test, release and closure before unattended posting |
 | G4.6 Persistent on-device service | Future: replace paid inference and orchestration with local compute; keep the same queue contract | Shadow evaluation, restart, migration and cost gates in runbook |
 

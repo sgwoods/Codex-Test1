@@ -13,7 +13,7 @@ function intake_(write) {
     const pending = 'Aurora/Pending', reviewed = 'Aurora/Reviewed';
     const labels = users.Labels.list('me').labels || [];
     const lookup = name => labels.find(label => label.name === name);
-    const query = 'to:platinumarcade1981@gmail.com {subject:"Bug Report" subject:"Feature Request"}';
+    const query = 'to:platinumarcade1981@gmail.com -in:sent -in:drafts {subject:"Bug Report" subject:"Feature Request"}';
     const exclusions = [pending,reviewed].filter(lookup).map(name => '-label:'+name);
     // Always restart at the first unmatched page: changing labels shifts page tokens.
     const page = users.Messages.list('me', {

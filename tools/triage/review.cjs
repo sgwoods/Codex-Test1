@@ -2,11 +2,13 @@
 const { readFileSync } = require('node:fs');
 
 const rules = [
-  [/\b(crash(es|ed|ing)?|freezes?|data loss|won't load)\b/i, 'stability', 'high'],
-  [/\b(bug|broken|error|not working)\b/i, 'bug', 'medium'],
-  [/\b(audio|sound|music)\b/i, 'audio', 'medium'],
-  [/\b(control(s)?|keyboard|joystick|gamepad)\b/i, 'controls', 'medium'],
-  [/\b(suggestion|feature request|please add)\b/i, 'feature', 'low'],
+  [/\b(security|breach|data loss|account takeover|outage)\b/i, 'private-review', 'P0'],
+  [/\b(crash(es|ed|ing)?|freezes?|won't load|cannot sign in)\b/i, 'stability', 'P1'],
+  [/\b(audio|sound|music)\b/i, 'audio', 'P2'],
+  [/\b(control(s)?|keyboard|joystick|gamepad)\b/i, 'controls', 'P2'],
+  [/\b(typo|cosmetic)\b/i, 'polish', 'P3'],
+  [/\b(bug|broken|error|not working)\b/i, 'bug', 'P2'],
+  [/\b(suggestion|feature request|please add)\b/i, 'feature', 'P4'],
 ];
 
 function review(records) {
@@ -22,9 +24,9 @@ function review(records) {
   return records.map(({ body }, i) => {
     const key = keys[i];
     if (key && counts.get(key) > 1 && !groups.has(key)) groups.set(key, groups.size + 1);
-    const text = key + '\n' + body;
+    const text = key.replace(/^\[bug report\]\s*/, '') + '\n' + body;
     const [, category, suggestedPriority] = rules.find(([pattern]) => pattern.test(text))
-      || [null, 'other', 'low'];
+      || [null, key.startsWith('[bug report]')?'bug':'other', 'P2'];
     return { category, suggestedPriority, duplicateGroup: groups.get(key) ?? null };
   });
 }
