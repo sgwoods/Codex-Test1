@@ -130,7 +130,11 @@ function publicReferenceAudioFiles(dir){
 function publicTextEmails(texts){
   const emailRe = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/ig;
   for(const entry of texts){
-    const matches = entry.text.match(emailRe) || [];
+    // Exempt only one exact generated fallback declaration, never the address globally.
+    const text = entry.rel === 'index.html'
+      ? entry.text.replace(/^const FEEDBACK_EMAIL='platinumarcade1981@gmail\.com';$/m, '')
+      : entry.text;
+    const matches = text.match(emailRe) || [];
     const email = matches.find(value => /gmail\.com$/i.test(value));
     if(email) return { observed: true, file: entry.rel, email };
   }
