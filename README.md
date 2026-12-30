@@ -6,12 +6,12 @@ browser-arcade platform.
 ## Current Release Work
 
 Production `1.4.2` shipped October 26, 2026 from accepted beta
-`1.4.2-beta.5` (build `1218`, source `ea779a76`). Development iteration
-`1.4.2.1` adds exact in-game build details, scoped to dev-only delivery.
-Beta progression is on hold while a meaningful player-facing batch accumulates.
+`1.4.2-beta.5` (build `1218`, source `ea779a76`). The local candidate
+[`1.4.3-beta.1`](RELEASE_NOTE_1.4.3_BETA_1.md) pairs Platinum feedback
+delivery with the in-game build details introduced in development `1.4.2.1`.
 See the [October 28 project plan](PROJECT_PLAN_2026-10-28.md),
 [1.4.2 production release notes](RELEASE_NOTE_1.4.2_PRODUCTION.md),
-[beta release notes](RELEASE_NOTE_1.4.2_BETA_5.md) and
+[previous beta release notes](RELEASE_NOTE_1.4.2_BETA_5.md) and
 [release readiness](RELEASE_READINESS_REVIEW.md) for scope and gates.
 Each deployed lane's `build-info.json` is the authority for current identity.
 See [release versioning](RELEASE_VERSIONING.md) for why the earlier development

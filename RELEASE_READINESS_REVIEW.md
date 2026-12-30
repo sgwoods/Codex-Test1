@@ -2,6 +2,12 @@
 
 ## Current Read
 
+December 30, 2026: [1.4.3-beta.1](RELEASE_NOTE_1.4.3_BETA_1.md) is a local
+candidate. Verify packaged BUILD details, feedback rejection and retry,
+and hosted inbox delivery. No approval carries forward from 1.4.2.
+
+### Previous Production Decision
+
 October 24, 2026: `1.4.2` is approved for production publication, conditional
 on all final release gates. This document does not certify deployment; the
 deployed lane's `build-info.json` is the authority for current identity.
