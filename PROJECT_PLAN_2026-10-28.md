@@ -109,6 +109,10 @@ research and acceptance evidence. Unapproved thresholds remain proposals.
 | G4.2 Generalize the diagnostic replay contract | Partial: controlled motion clock, initialSimT ordering and timestep transition correction integrated in PR261 | Pause/restart, three timesteps and rounded board clocks tested; reusable full-state capture/restore and natural transition pacing remain open |
 | G4.3 Runtime-backed first-divergence inspection | Deferred until G4.2 is demonstrated | Reconstruct with the actual adapter/runtime, compare against archived checkpoints and retain visual video evidence; no second approximate simulation |
 
+| G4.4 Durable player intake | Approved hybrid C+B: [private Gmail queue](tools/triage/README.md) via Apps Script, independent of the laptop | Prove replay-safe intake, outage recovery, no public raw messages |
+| G4.5 Reviewed triage and closure | Codex proposes categories, duplicates, P0-P4 priority and sanitized GitHub issues | Demonstrate one report through reproduction, regression test, release and closure before unattended posting |
+| G4.6 Persistent on-device service | Future: replace paid inference and orchestration with local compute; keep the same queue contract | Shadow evaluation, restart, migration and cost gates in runbook |
+
 ### G5: Bounded Content Authoring
 
 | Minor goal | Status and next action | Acceptance evidence |
@@ -129,6 +133,9 @@ Any rule-changing variant needs distinct identity and scoring eligibility first.
 | G6.3 Recoverable private evidence | Bounded scope complete November1: user-downloaded iCloud archive restored,156 files verified,138 JSON parsed | Archive SHA-256 and restored content verified; full lost-machine/password-manager recovery and broader archive coverage remain open |
 
 ## Current Recommended Order
+
+Run G4.4-5 alongside the 1.4.3 feedback repair; do not block restoration
+on automation. Human review remains the fallback. Keep G4.6 separate.
 
 PR265 is merged (`3439042e`) and the bounded [iCloud restore](ICLOUD_RECOVERY_2026-10-31.md)
 is verified. The [follow-through](PLAYER_CONTRACTS_2026-11-01.md) preserves human
