@@ -1,8 +1,8 @@
 # Active Work
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
-- G4.4-6: [private intake](tools/triage/README.md) authorized. DEV PA-1361B Inbox + Pending; manual collections 2/1/0. One four-hour trigger saved; confirm unattended run. No GitHub writer.
-- D1: [qualification](docs/qual143.md). [Encrypted iCloud readback and workflow summary](SERVICE_MIGRATION.md). Verify remote recovery, exact prompts, timer and live digest parity before cancellation.
+- G2/G4: [beta 1384 live](docs/qual143.md); PA-1384 Inbox. Unattended intake completed 12:19 ET before probe; verify next cycle label. No automatic GitHub writer.
+- D1: [Encrypted iCloud readback and workflow summary](SERVICE_MIGRATION.md). Verify remote recovery, exact prompts and live digest parity before cancellation.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 

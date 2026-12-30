@@ -1,4 +1,24 @@
-# Local beta qualification: 1.4.3-beta.1, not published
+# Hosted 1.4.3-beta.1, December 30, 2026
+
+After #279 and evidence refresh #280, clean main 832a6301 build 1384
+published to DEV f6a5048 and beta dcc1ba3. Initial Pages artifact lookup
+failed; retry 52804991232 succeeded. Both verify-live-lane checks and
+hosted smoke tests passed (harness-artifacts/hosted-lane-smoke/latest-beta.json).
+Beta scan: zero tracked security issues. BUILD and release notes matched.
+PA-1384 reached Inbox. Live personal scores remained visible after reload.
+Recent Replays advanced past four seconds for Aurora and Guardians.
+Pilot-card replay shortcut not confirmed. No live score inserted.
+
+Smoke exercised start, fire and arrows. Dedicated live-input check required
+an unavailable debug interface: independently confirm movement before
+production, plus fresh signed-in save/reload and human acceptance. #281
+updates a local fixture, not the hosted runtime. No production approval.
+
+G4/D1: Google logged a completed time-driven collection at 12:19 ET,
+before PA-1384. Dec 29-30 09:00 Toronto digest had zero merges before cutoff;
+no corresponding live Modem comparison confirmed. Keep replacement draft-only.
+
+## Earlier candidate
 
 After merges #275-277, candidate aa3a197a build 1380 passed the local beta
 security scan (zero tracked), PDF/21 slides, release contracts, docs, dev
