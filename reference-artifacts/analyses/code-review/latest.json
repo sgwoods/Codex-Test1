@@ -1,22 +1,13 @@
 {
   "schemaVersion": 1,
   "artifactType": "platinum-code-review-packet",
-  "generatedAt": "2026-12-30T16:13:15.110Z",
+  "generatedAt": "2026-12-30T16:14:02.442Z",
   "branch": "codex/rc143",
   "baseRef": "origin/main",
   "baseCommit": "bba25ec5d5e6a072039d4c3e1769dd245b24aa8c",
-  "headCommit": "aa3a197a",
-  "dirty": true,
-  "statusShort": [
-    "M SECURITY_ISSUES_RESOLUTION_PLAN.md",
-    " M reference-artifacts/analyses/code-review/latest.json",
-    " M reference-artifacts/analyses/security-release-review/latest-beta.json",
-    " M reference-artifacts/analyses/security-release-review/latest.json",
-    "?? reference-artifacts/analyses/code-review/2026-12-30-3c036420/",
-    "?? reference-artifacts/analyses/code-review/2026-12-30-3c036420/",
-    "?? reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/",
-    "?? reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/"
-  ],
+  "headCommit": "44c0a9d9",
+  "dirty": false,
+  "statusShort": [],
   "reviewSkill": {
     "path": "codex-skills/platinum-code-review/SKILL.md",
     "modelDoc": "CODE_REVIEW_MODEL.md"
@@ -37,7 +28,7 @@
     ]
   },
   "summary": {
-    "changedFileCount": 17,
+    "changedFileCount": 19,
     "p0": 0,
     "p1": 0,
     "p2": 1,
@@ -49,6 +40,20 @@
     "securityOpenP3": 0
   },
   "changedFiles": [
+    {
+      "status": "M",
+      "file": "ACTIVE_WORK.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "docs/qual143.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
     {
       "status": "M",
       "file": "EXTERNAL_SERVICES.md",
@@ -80,9 +85,9 @@
       "riskTags": []
     },
     {
-      "status": "??",
+      "status": "A",
       "file": "reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/README.md",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -90,9 +95,9 @@
       ]
     },
     {
-      "status": "??",
+      "status": "A",
       "file": "reference-artifacts/analyses/security-release-review/2026-12-30-aa3a197a-beta/report.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -102,7 +107,7 @@
     {
       "status": "M",
       "file": "reference-artifacts/analyses/security-release-review/latest-beta.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -112,7 +117,7 @@
     {
       "status": "M",
       "file": "reference-artifacts/analyses/security-release-review/latest.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -154,7 +159,7 @@
     {
       "status": "M",
       "file": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "security-release"
