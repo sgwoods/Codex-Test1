@@ -14,7 +14,7 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Packaged check rejected 1218. Existing form has a different recipient and visitor IP enabled. No probe sent. Use a separate Platinum form, disable IP inclusion and verify actual receipt before enabling direct delivery. G4: da808b06 passed local dedup and UTC windows.
+- G1/G2 D1: [feedback regression](SERVICE_MIGRATION.md). Packaged check rejected 1218. New free Platinum Arcade Player Feedback form: sole Platinum recipient, visitor IP notification off after reload, one dashboard test recorded. Gmail receipt and game-originated delivery not yet verified. G4: da808b06 passed local dedup and UTC windows.
 
 - PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
   proposed only. Verify invoices and delivery routing before retiring Modem.

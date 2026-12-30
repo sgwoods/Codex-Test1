@@ -33,6 +33,15 @@ approved draft URI, unsent status, tab reload recovery, manual copy and no POST.
 Test doubles exercise direct delivery separately; they cannot certify routing.
 Session storage is per tab and path; clear fields to remove an unsent draft.
 Keep the old inbox monitored until real end-to-end receipt is confirmed.
+
+1.4.3 provisioning: Platinum Arcade Player Feedback was created under the
+dedicated Platinum account. Its sole recipient is platinumarcade1981@gmail.com.
+Visitor IP inclusion in notification mail was disabled and verified after
+reload. Web3Forms Submissions showed one dashboard test. This is not proof
+of Gmail delivery or of the game route. Before replacing the email-only gate,
+verify the test in Gmail, qualify the new form in a dev build, match a unique
+in-game report to its received subject/body and test forced failure recovery.
+Never substitute the previous account's form or treat a 2xx as inbox receipt.
 Treat delivery as unverified. Block feedback sign-off until the packaged
 no-key path skips POST, gives explicit unsent/copy instructions and works
 without a mail handler. Verify the chosen inbox with owner approval.
