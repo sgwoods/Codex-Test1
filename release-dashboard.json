@@ -1,7 +1,7 @@
 {
-  "targetVersion": "1.4.2",
-  "currentFocus": "1.4.2 is user-approved for production from accepted beta5, after final production gates. The deployed lane build-info.json is the authority for current identity. Expert consistency remains limited.",
-  "strapline": "Approved for publication: per-game account scores, stronger Professional play and recovery fixes.",
+  "targetVersion": "1.4.3",
+  "currentFocus": "1.4.3-beta.1 is a local candidate. Verify hosted feedback delivery and packaged build identity before acceptance.",
+  "strapline": "Beta review: feedback delivery and in-game build details.",
   "productionApproval": {
     "version": "1.4.2",
     "betaLabel": "1.4.2-beta.5+build.1218.sha.ea779a76.beta",
@@ -9,6 +9,14 @@
     "evidence": "reference-artifacts/analyses/beta5-release-oct24/acceptance-oct24.md"
   },
   "timeline": [
+    {
+      "id": "beta-143-1",
+      "title": "1.4.3 Beta 1",
+      "status": "candidate",
+      "summary": "Review Platinum feedback retries and the BUILD details in Platform Messages.",
+      "releaseNoteVersion": "1.4.3-beta.1",
+      "releaseNoteDate": "2026-12-30"
+    },
     {
       "id": "production-142",
       "title": "1.4.2 Account And Pilot Quality Release",

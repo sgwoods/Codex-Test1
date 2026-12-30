@@ -142,6 +142,10 @@ The measurements below and the challenge-stage case study describe the
 This editorial revision was prepared for the `1.4.2` release, built from
 the approved `1.4.2-beta.5` gameplay.
 
+The `1.4.3-beta.1` candidate adds a way to identify the running build
+inside Platform Messages and updates feedback delivery. These changes
+do not establish new gameplay measurements.
+
 The historical baseline can be described in one page:
 
 | Area | Current role | Why it matters |

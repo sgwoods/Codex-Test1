@@ -72,6 +72,28 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### D1 cancellation gate: reporting and history
 
+Dec 30 read-only inventory of five enabled jobs (functional summary, not
+an exact prompt backup; keep private destinations outside version control):
+
+- Daily Main Commit Summary, 09:00 Eastern: prior day activity, commits,
+  PRs, issues, risks, direct pushes and release links.
+- Weekly Main Commit Summary, Monday 09:00 Eastern: seven-day activity,
+  feedback-to-fix links and outstanding requests.
+- Email Topic Github Sync, midnight Eastern: check active email topics
+  over 14 days, reject spam and account alerts, check duplicates, classify
+  bug/enhancement, reconcile closures over 24 hours. Keep replacement
+  human-reviewed to avoid two automatic issue writers.
+- Generate weekly stories, Monday 15:27 UTC: maintain up to five material
+  story changes from evidence and select highlights for notification.
+- Weekly summary email, Monday 05:00 Eastern: inventory recipients privately
+  and confirm whether to keep this separate from weekly engineering notes.
+
+Dec 30 encrypted snapshot: iCloud Drive/Aurora-Recovery/modem-1798645986171.
+Use the RECOVERY_266.md key procedure and recovery-stream.cjs open on this
+directory to restore a tar of github.json, comments.json, windigo.zip and
+sha256. Local iCloud readback matched all four source files byte for byte;
+repeat on another machine before retiring the source.
+
 Observed in shared Slack: daily 09:00 Toronto engineering notes and Monday
 weekly recap. Keep destination IDs, private links and exports outside Git.
 

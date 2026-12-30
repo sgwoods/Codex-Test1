@@ -1,4 +1,14 @@
-# Local beta qualification: blocked
+# Local beta qualification: 1.4.3-beta.1, not published
+
+After merges #275-277, candidate aa3a197a build 1380 passed the local beta
+security scan (zero tracked), PDF/21 slides, release contracts, docs, dev
+feedback fixture and 28 focused tests. Intermediate generated evidence was
+present during packaging; regenerate on clean main before publication.
+Review P2 release-tooling-review: package.json changed only the version,
+machine authority matched and publish:check:beta rejected a non-main branch.
+No hosted beta test or approval yet. Analytics rollout remains excluded.
+
+## Historical rehearsal
 
 Tested origin/main 04fff4dd on codex/qual143 (package 1.4.2-beta.5).
 Requested d4f29e88 diverges: nine commits unique to that baseline, one
