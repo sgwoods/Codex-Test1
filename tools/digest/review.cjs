@@ -41,12 +41,12 @@ function draft({period,start,end}, {url, pulls, issues, commits, verifiedRelease
   section('Research / proposals (unmerged PR activity)', pulls.filter(p =>
     !p.merged_at && [p.created_at,p.updated_at,p.closed_at].some(inside)).map(item));
   section('Issue activity', changed.map(i => i.state+' '+item(i)));
-  section('Risks / next steps: review open requests now', open.map(item));
+  lines.push('', 'Open issues now: '+open.length+'. Review active requests above before sharing.');
   if (period === 'weekly') {
     const links = [];
     for (const p of merged) {
       for (const i of issues) {
-        if (!i.pull_request && new RegExp('#'+i.number+'\\b').test(p.title+'\n'+(p.body||'')))
+        if (!i.pull_request && new RegExp('\\b(?:fix(?:es|ed)?|clos(?:e|es|ed)|resolv(?:e|es|ed))\\s+#'+i.number+'\\b','i').test(p.title+'\n'+(p.body||'')))
           links.push(item(i)+' -> '+p.html_url);
       }
     }

@@ -1,9 +1,8 @@
 # Active Work
-
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
-- G4.4-6: [private intake](tools/triage/README.md) and offline P0-P4 review scaffold. Seven synthetic triage tests passed. Pending owner-scoped Apps Script preview, replay check and supervised issue dry run. No active trigger or writer.
-
+- G4.4-6: [private intake](tools/triage/README.md) installed with Gmail v1; owner authorization, preview, replay and trigger pending. Synthetic #278 submitted manually. No automatic writer.
+- D1: Platinum Slack email card confirmed. tools/digest/review.cjs daily/weekly drafts: compare seven days including Monday. Local private-artifacts/modem-1798645986171/github.json + sha256: 126 GitHub issues (65 open); comments, Modem export, encrypted backup and restore pending.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 

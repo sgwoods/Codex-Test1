@@ -24,10 +24,10 @@ test('half-open window, release separation, PR deduplication and feedback links'
   const range = windowFor('weekly',new Date('2026-11-02T14:00:00Z'));
   const {start,end} = range;
   const output = draft(range,{
-    url:'repo', pulls:[{number:5,title:'Fix',body:'private fixes #2',html_url:'pr',
+    url:'repo', pulls:[{number:5,title:'Fix',body:'private fixes #2 &#39; see #39',html_url:'pr',
       merged_at:start,merge_commit_sha:'abc'}],
     issues:[{number:2,title:'Bug',html_url:'issue',updated_at:start,state:'open'},
-      {number:5,pull_request:{},updated_at:start}],
+      {number:39,title:'unrelated'},{number:5,pull_request:{},updated_at:start}],
     commits:[{sha:'abc',title:'duplicate',date:start},{sha:'def',title:'direct',date:start},
       {sha:'ghi',title:'later',date:end}],
     verifiedReleases:[{date:start,lane:'dev',version:'123',playUrl:'play'}]
@@ -36,5 +36,5 @@ test('half-open window, release separation, PR deduplication and feedback links'
   assert.match(output,/Merged \(not release evidence\) \(1\)/);
   assert.match(output,/direct repo\/commit\/def/);
   assert.match(output,/#2 Bug issue -> pr/);
-  assert.doesNotMatch(output,/private|duplicate|later/);
+  assert.doesNotMatch(output,/private|duplicate|later|unrelated/);
 });
