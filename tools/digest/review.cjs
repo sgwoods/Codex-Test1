@@ -55,6 +55,14 @@ function draft({period,start,end}, {url, pulls, issues, commits, verifiedRelease
   return lines.join('\n');
 }
 
+function historicalWindow(period, end) {
+  // Late afternoon UTC is after 09:00 on the same Toronto calendar date.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) throw Error('Expected --end YYYY-MM-DD');
+  const range = windowFor(period,new Date(end+'T17:00:00Z'));
+  if (!range.end.startsWith(end)) throw Error('Invalid date or non-Monday weekly end');
+  return range;
+}
+
 function load(start) {
   const run = (cmd,...args) => execFileSync(cmd,args,{encoding:'utf8',maxBuffer:128*1024*1024});
   const api = path => JSON.parse(run('gh','api','repos/{owner}/{repo}'+path,'--paginate','--slurp')).flat();
@@ -72,9 +80,12 @@ function load(start) {
 }
 
 if (require.main === module) {
-  const range = windowFor(process.argv[2]);
+  const [period,...args] = process.argv.slice(2);
+  const index = args.indexOf('--end');
+  const range = index < 0 ? windowFor(period) : historicalWindow(period,args.splice(index,2)[1]);
+  if (args.length > 1 || args[0]?.startsWith('-')) throw Error('Expected [--end YYYY-MM-DD] [releases.json]');
   // Optional private JSON array of manually verified {date,lane,version,playUrl}.
-  const verifiedReleases = process.argv[3] ? JSON.parse(require('node:fs').readFileSync(process.argv[3],'utf8')) : [];
+  const verifiedReleases = args.length ? JSON.parse(require('node:fs').readFileSync(args[0],'utf8')) : [];
   console.log(draft(range,{...load(range.start),verifiedReleases}));
 }
-module.exports = {windowFor,draft};
+module.exports = {windowFor,historicalWindow,draft,load};

@@ -1,6 +1,21 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {windowFor,draft} = require('./review.cjs');
+const {windowFor,historicalWindow,draft} = require('./review.cjs');
+
+test('explicit Toronto end dates align seven days across DST and reject silent rollover', () => {
+  const week = historicalWindow('weekly','2026-03-09');
+  let cursor = week.start;
+  for (let day=3; day<=9; day++) {
+    const daily = historicalWindow('daily','2026-03-0'+day);
+    assert.equal(daily.start,cursor);
+    cursor = daily.end;
+  }
+  assert.equal(cursor,week.end);
+  assert.equal(cursor,'2026-03-09T13:00:00.000Z');
+  assert.throws(()=>historicalWindow('weekly','2026-03-08'));
+  assert.throws(()=>historicalWindow('daily','2026-02-30'));
+  assert.throws(()=>historicalWindow('daily',undefined));
+});
 
 test('daily uses the last completed Toronto day across DST', () => {
   const at = t => windowFor('daily',new Date(t));
