@@ -1,43 +1,23 @@
 {
   "schemaVersion": 1,
   "artifactType": "platinum-code-review-packet",
-  "generatedAt": "2026-12-30T17:35:40.010Z",
-  "branch": "codex/143-release-evidence",
+  "generatedAt": "2026-12-30T18:29:43.468Z",
+  "branch": "codex/143-production-evidence",
   "baseRef": "origin/main",
-  "baseCommit": "20475cc0c288202f46580447be1c05fb9d87fc75",
-  "headCommit": "20475cc0",
+  "baseCommit": "b14c587305c56566ed2a9a2d41ba17439ff21885",
+  "headCommit": "b14c5873",
   "dirty": true,
   "statusShort": [
-    "M CHALLENGE_SETPIECE_CONTRACTS.md",
-    " M CONFORMANCE_ECONOMICS.md",
-    " M RELEASE_CONFORMANCE_DASHBOARD.md",
-    " M reference-artifacts/analyses/application-artifact-conformance/latest.json",
-    " M reference-artifacts/analyses/challenge-motion-primitives/latest.json",
-    " M reference-artifacts/analyses/challenge-movement-grammar/latest.json",
-    " M reference-artifacts/analyses/challenge-setpiece-contracts/latest.json",
-    " M reference-artifacts/analyses/challenge-trajectory-controls/latest.json",
-    " M reference-artifacts/analyses/conformance-economics/latest.json",
-    " M reference-artifacts/analyses/release-conformance-dashboard/latest.json",
-    " M reference-artifacts/ingestion/challenge-motion-primitives/aurora-0.1.json",
-    " M reference-artifacts/ingestion/challenge-stage-movement-grammar/aurora-first-five-0.1.json",
-    "?? reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T17-35-30-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T17-35-30-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T17-35-29-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T17-35-29-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T17-35-30-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T17-35-30-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T17-35-29-20475cc0/",
-    "?? reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T17-35-29-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/",
-    "?? reference-artifacts/analyses/release-conformance-dashboard/2026-12-30-20475cc0-dirty/"
+    "M ACTIVE_WORK.md",
+    " M SECURITY_ISSUES_RESOLUTION_PLAN.md",
+    " M docs/qual143.md",
+    " M reference-artifacts/analyses/code-review/latest.json",
+    " M reference-artifacts/analyses/security-release-review/latest-production.json",
+    " M reference-artifacts/analyses/security-release-review/latest.json",
+    "?? reference-artifacts/analyses/code-review/2026-12-30-b14c5873/",
+    "?? reference-artifacts/analyses/code-review/2026-12-30-b14c5873/",
+    "?? reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/",
+    "?? reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/"
   ],
   "reviewSkill": {
     "path": "codex-skills/platinum-code-review/SKILL.md",
@@ -59,7 +39,7 @@
     ]
   },
   "summary": {
-    "changedFileCount": 30,
+    "changedFileCount": 7,
     "p0": 0,
     "p1": 0,
     "p2": 0,
@@ -73,223 +53,66 @@
   "changedFiles": [
     {
       "status": "M",
-      "file": "CHALLENGE_SETPIECE_CONTRACTS.md",
+      "file": "ACTIVE_WORK.md",
       "source": "working-tree",
       "area": "docs-artifact",
       "riskTags": []
     },
     {
       "status": "M",
-      "file": "CONFORMANCE_ECONOMICS.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/application-artifact-conformance/latest.json",
+      "file": "docs/qual143.md",
       "source": "working-tree",
       "area": "docs-artifact",
       "riskTags": []
     },
     {
       "status": "??",
-      "file": "reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T17-35-30-20475cc0/README.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T17-35-30-20475cc0/report.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/challenge-motion-primitives/latest.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T17-35-29-20475cc0/README.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T17-35-29-20475cc0/report.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/challenge-movement-grammar/latest.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T17-35-30-20475cc0/README.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T17-35-30-20475cc0/report.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/latest.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T17-35-29-20475cc0/README.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T17-35-29-20475cc0/report.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/challenge-trajectory-controls/latest.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/compute-minutes-by-resource.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/cost-per-positive-score-point.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": [
-        "score-trust"
-      ]
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/cpu-use-by-purpose.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/gameplay-improvement-by-project-part.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/gpu-equivalent-use-by-purpose.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/largest-score-deltas.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": [
-        "score-trust"
-      ]
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/README.md",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/report.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-20475cc0/score-trends.svg",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": [
-        "score-trust"
-      ]
-    },
-    {
-      "status": "M",
-      "file": "reference-artifacts/analyses/conformance-economics/latest.json",
-      "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
-    },
-    {
-      "status": "??",
-      "file": "reference-artifacts/analyses/release-conformance-dashboard/2026-12-30-20475cc0-dirty/report.json",
+      "file": "reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/README.md",
       "source": "working-tree",
       "area": "release-tooling",
       "riskTags": [
-        "release-lane"
+        "release-lane",
+        "security-release"
       ]
     },
     {
-      "status": "M",
-      "file": "reference-artifacts/analyses/release-conformance-dashboard/latest.json",
+      "status": "??",
+      "file": "reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/report.json",
       "source": "working-tree",
       "area": "release-tooling",
       "riskTags": [
-        "release-lane"
+        "release-lane",
+        "security-release"
       ]
     },
     {
       "status": "M",
-      "file": "reference-artifacts/ingestion/challenge-motion-primitives/aurora-0.1.json",
+      "file": "reference-artifacts/analyses/security-release-review/latest-production.json",
       "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
     },
     {
       "status": "M",
-      "file": "reference-artifacts/ingestion/challenge-stage-movement-grammar/aurora-first-five-0.1.json",
+      "file": "reference-artifacts/analyses/security-release-review/latest.json",
       "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane",
+        "security-release"
+      ]
     },
     {
       "status": "M",
-      "file": "RELEASE_CONFORMANCE_DASHBOARD.md",
+      "file": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
       "source": "working-tree",
-      "area": "docs-artifact",
-      "riskTags": []
+      "area": "release-tooling",
+      "riskTags": [
+        "security-release"
+      ]
     }
   ],
   "automaticFindings": [],
@@ -298,8 +121,8 @@
     "issueSource": "security-issues.json",
     "humanPlan": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
     "latestReview": "reference-artifacts/analyses/security-release-review/latest.json",
-    "latestReviewGeneratedAt": "2026-12-30T16:13:09.050Z",
-    "latestReviewLane": "beta",
+    "latestReviewGeneratedAt": "2026-12-30T18:29:13.767Z",
+    "latestReviewLane": "production",
     "openByPriority": {
       "P0": 0,
       "P1": 0,
@@ -311,9 +134,6 @@
   },
   "recommendedChecks": [
     "npm run build",
-    "npm run harness:check:supabase-data-api-contract",
-    "npm run harness:check:remote-score-submit",
-    "npm run harness:check:signed-in-game-over-lock",
     "npm run publish:check:dev",
     "npm run security:review:dev",
     "npm run review:code:check"

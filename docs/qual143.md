@@ -19,7 +19,11 @@ entry. Player screenshots subsequently showed Aurora My scores live:
 2,440, stage 1, Dec 30, 1.4.3-beta.1, Replay available. Player confirmed
 the row persisted after reload in that browser; initials alone cannot establish
 the same account across browsers. Narrow views clipped stage and build text.
-Release notes and Slack copy prepared, not published.
+At 13:27 ET a manual collectIntake run queued 1 of 1, no spam flag.
+Platinum Gmail confirmed Aurora/Pending on PA-1384. This verifies the
+collector separately from scheduling. #282 merged b14c5873. Hosted beta
+matched the approved local inventory; production package 1.4.3 build 1384
+retains runtime 832a6301. Production security scan: zero tracked issues.
 
 G4/D1: Google logged a completed time-driven collection at 12:19 ET,
 before PA-1384. Dec 29-30 09:00 Toronto digest had zero merges before cutoff;

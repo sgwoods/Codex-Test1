@@ -1,7 +1,7 @@
 # Active Work
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
-- G2/G4: [beta 1384 live](docs/qual143.md); normal play confirmed, six keys passed twice. Player confirmed 2,440 after reload; verify PA-1384 queue label. Production and Slack drafts pending approval.
+- G2/G4: [beta 1384](docs/qual143.md) qualified; #282 merged. Production authorized subject to gates; verify deployment and feedback before Slack.
 - D1: [Encrypted iCloud readback and workflow summary](SERVICE_MIGRATION.md). Verify remote recovery, exact prompts and live digest parity before cancellation.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
