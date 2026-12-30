@@ -1,8 +1,8 @@
 # Challenge Set-Piece Contracts
 
-Generated: 2026-12-30T17:35:30.129Z
-Commit: 20475cc0
-Branch: codex/143-release-evidence
+Generated: 2026-12-30T18:30:03.474Z
+Commit: b14c5873
+Branch: main
 
 ## Purpose
 
