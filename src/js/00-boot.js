@@ -2089,6 +2089,7 @@ function enterAttractScores(){
  logEvent('attract_scores',{cycle:ATTRACT.cycle});
 }
 function startAttractDemo(opts={}){
+ if(typeof finishMetricRun==='function')finishMetricRun();
  const record=opts.record!==false;
  stopRunRecording();
  autoExportedSessionId='';

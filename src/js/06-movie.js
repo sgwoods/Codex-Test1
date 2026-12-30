@@ -156,6 +156,7 @@ async function loadMovieReplay(id,opts={}){
   if(!replay||!replay.blob)throw new Error('Replay not found');
   MOVIE.selectedId=id;
   MOVIE.current=replay;
+  MOVIE.metricStarted=false;
   revokeMovieObjectUrl();
   MOVIE.objectUrl=URL.createObjectURL(replay.blob);
   movieVideo.src=MOVIE.objectUrl;
@@ -271,8 +272,18 @@ if(movieVideo){
  movieVideo.addEventListener('loadedmetadata',updateMovieTimeline);
  movieVideo.addEventListener('timeupdate',updateMovieTimeline);
  movieVideo.addEventListener('play',updateMovieControls);
+ movieVideo.addEventListener('playing',()=>{
+  if(!MOVIE.current||MOVIE.metricStarted||typeof platformMetric!=='function')return;
+  MOVIE.metricStarted=true;
+  const key=MOVIE.current.gameKey;
+  const game=['aurora-galactica','galaxy-guardians-preview'].includes(key)?key:'platform';
+  platformMetric('replay_started',game,'replay',0);
+ });
  movieVideo.addEventListener('pause',updateMovieControls);
- movieVideo.addEventListener('ended',updateMovieControls);
+ movieVideo.addEventListener('ended',()=>{
+  MOVIE.metricStarted=false;
+  updateMovieControls();
+ });
 }
 if(movieModal)movieModal.addEventListener('click',e=>{if(e.target===movieModal)closeMoviePanel();});
 document.addEventListener('keydown',e=>{

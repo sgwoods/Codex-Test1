@@ -805,6 +805,7 @@ function startGalaxyGuardiansDevPreview(cfg={}){
   watchScope:S.watchScope||'game',
   maxPlayableStage:GALAXY_GUARDIANS_ACTIVE_DEV_STATE.maxPlayableStage|0
  });
+ if(typeof beginMetricRun==='function')beginMetricRun(GALAXY_GUARDIANS_PACK.metadata.gameKey,S,testCfg,!!(harnessCfg||cfg.stageFiveReview));
  startRunRecording();
  sfx.playCue('gameStart',{phase:'stage'});
  msg.textContent='';
@@ -836,7 +837,9 @@ function updateGalaxyGuardiansDevPreview(dt){
  syncGalaxyGuardiansShellState(GALAXY_GUARDIANS_ACTIVE_DEV_STATE);
  mirrorGalaxyGuardiansRuntimeEvents(GALAXY_GUARDIANS_ACTIVE_DEV_STATE);
  playGalaxyGuardiansRuntimeCues(GALAXY_GUARDIANS_ACTIVE_DEV_STATE);
+ if(typeof reachMetricStage==='function')reachMetricStage(S.stage);
  if(GALAXY_GUARDIANS_ACTIVE_DEV_STATE.gameOver){
+  if(typeof finishMetricRun==='function')finishMetricRun('game_completed');
   started=0;
   paused=0;
   if(typeof syncPauseUi==='function')syncPauseUi();
