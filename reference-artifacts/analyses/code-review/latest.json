@@ -1,23 +1,15 @@
 {
   "schemaVersion": 1,
   "artifactType": "platinum-code-review-packet",
-  "generatedAt": "2026-12-30T18:29:43.468Z",
+  "generatedAt": "2026-12-30T18:30:16.334Z",
   "branch": "codex/143-production-evidence",
   "baseRef": "origin/main",
   "baseCommit": "b14c587305c56566ed2a9a2d41ba17439ff21885",
-  "headCommit": "b14c5873",
+  "headCommit": "18a3aba8",
   "dirty": true,
   "statusShort": [
-    "M ACTIVE_WORK.md",
-    " M SECURITY_ISSUES_RESOLUTION_PLAN.md",
-    " M docs/qual143.md",
-    " M reference-artifacts/analyses/code-review/latest.json",
-    " M reference-artifacts/analyses/security-release-review/latest-production.json",
-    " M reference-artifacts/analyses/security-release-review/latest.json",
-    "?? reference-artifacts/analyses/code-review/2026-12-30-b14c5873/",
-    "?? reference-artifacts/analyses/code-review/2026-12-30-b14c5873/",
-    "?? reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/",
-    "?? reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/"
+    "M  reference-artifacts/ingestion/challenge-motion-primitives/aurora-0.1.json",
+    "M  reference-artifacts/ingestion/challenge-stage-movement-grammar/aurora-first-five-0.1.json"
   ],
   "reviewSkill": {
     "path": "codex-skills/platinum-code-review/SKILL.md",
@@ -39,12 +31,12 @@
     ]
   },
   "summary": {
-    "changedFileCount": 7,
+    "changedFileCount": 37,
     "p0": 0,
     "p1": 0,
     "p2": 0,
     "p3": 0,
-    "riskTaggedFileCount": 5,
+    "riskTaggedFileCount": 10,
     "securityOpenP0": 0,
     "securityOpenP1": 0,
     "securityOpenP2": 0,
@@ -54,21 +46,220 @@
     {
       "status": "M",
       "file": "ACTIVE_WORK.md",
-      "source": "working-tree",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "CHALLENGE_SETPIECE_CONTRACTS.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "CONFORMANCE_ECONOMICS.md",
+      "source": "committed-range",
       "area": "docs-artifact",
       "riskTags": []
     },
     {
       "status": "M",
       "file": "docs/qual143.md",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "docs-artifact",
       "riskTags": []
     },
     {
-      "status": "??",
+      "status": "M",
+      "file": "reference-artifacts/analyses/application-artifact-conformance/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T18-30-03-b14c5873/README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-motion-primitives/2026-12-30T18-30-03-b14c5873/report.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/challenge-motion-primitives/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T18-30-03-b14c5873/README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-movement-grammar/2026-12-30T18-30-03-b14c5873/report.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/challenge-movement-grammar/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T18-30-03-b14c5873/README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/2026-12-30T18-30-03-b14c5873/report.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/challenge-setpiece-contracts/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T18-30-02-b14c5873/README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/challenge-trajectory-controls/2026-12-30T18-30-02-b14c5873/report.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/challenge-trajectory-controls/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/compute-minutes-by-resource.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/cost-per-positive-score-point.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": [
+        "score-trust"
+      ]
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/cpu-use-by-purpose.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/gameplay-improvement-by-project-part.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/gpu-equivalent-use-by-purpose.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/largest-score-deltas.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": [
+        "score-trust"
+      ]
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/README.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/report.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/conformance-economics/2026-12-30-b14c5873/score-trends.svg",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": [
+        "score-trust"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/conformance-economics/latest.json",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "A",
+      "file": "reference-artifacts/analyses/release-conformance-dashboard/2026-12-30-b14c5873-dirty/report.json",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane"
+      ]
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/analyses/release-conformance-dashboard/latest.json",
+      "source": "committed-range",
+      "area": "release-tooling",
+      "riskTags": [
+        "release-lane"
+      ]
+    },
+    {
+      "status": "A",
       "file": "reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/README.md",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -76,9 +267,9 @@
       ]
     },
     {
-      "status": "??",
+      "status": "A",
       "file": "reference-artifacts/analyses/security-release-review/2026-12-30-b14c5873-production/report.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -88,7 +279,7 @@
     {
       "status": "M",
       "file": "reference-artifacts/analyses/security-release-review/latest-production.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -98,7 +289,7 @@
     {
       "status": "M",
       "file": "reference-artifacts/analyses/security-release-review/latest.json",
-      "source": "working-tree",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "release-lane",
@@ -107,8 +298,29 @@
     },
     {
       "status": "M",
-      "file": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
+      "file": "reference-artifacts/ingestion/challenge-motion-primitives/aurora-0.1.json",
       "source": "working-tree",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "reference-artifacts/ingestion/challenge-stage-movement-grammar/aurora-first-five-0.1.json",
+      "source": "working-tree",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "RELEASE_CONFORMANCE_DASHBOARD.md",
+      "source": "committed-range",
+      "area": "docs-artifact",
+      "riskTags": []
+    },
+    {
+      "status": "M",
+      "file": "SECURITY_ISSUES_RESOLUTION_PLAN.md",
+      "source": "committed-range",
       "area": "release-tooling",
       "riskTags": [
         "security-release"
@@ -134,6 +346,9 @@
   },
   "recommendedChecks": [
     "npm run build",
+    "npm run harness:check:supabase-data-api-contract",
+    "npm run harness:check:remote-score-submit",
+    "npm run harness:check:signed-in-game-over-lock",
     "npm run publish:check:dev",
     "npm run security:review:dev",
     "npm run review:code:check"
