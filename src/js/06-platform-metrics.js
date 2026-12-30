@@ -27,7 +27,14 @@ function platformMetric(event,game='platform',mode='human',stage=0,duration=0){
   const body=JSON.stringify({p_event:event,p_game:game,p_mode:mode,p_stage:bounded(stage,999),
    p_duration:event==='game_completed'||event==='game_abandoned'?bounded(duration,86400):0,
    p_build:BUILD,p_lane:lane});
-  // No session bearer, cookies, URL, replay data, offline queue or retry.
+  // Only a signed-in human start needs account deduplication.
+  if(event==='game_started'&&['human','rival'].includes(mode)&&typeof LEADERBOARD!=='undefined'
+     &&LEADERBOARD.user?.id&&!LEADERBOARD.user.is_anonymous&&LEADERBOARD.client){
+   Promise.resolve(LEADERBOARD.client.rpc('record_platform_metric',JSON.parse(body)))
+    .then(({error})=>{if(error)failedUntil=Date.now()+60000;})
+    .catch(()=>{failedUntil=Date.now()+60000;});
+   return;
+  }
   fetch(SUPABASE_URL+'/rest/v1/rpc/record_platform_metric',{
    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
    headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body

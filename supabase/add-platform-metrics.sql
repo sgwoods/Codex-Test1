@@ -28,6 +28,16 @@ alter table platform_metrics.quota enable row level security;
 revoke all on platform_metrics.daily, platform_metrics.quota
   from public, anon, authenticated, service_role;
 
+-- One last-play date per registered account and lane. No per-game history.
+create table platform_metrics.active_accounts (
+  account uuid references auth.users(id) on delete cascade,
+  lane text,
+  last_day date not null,
+  primary key (account,lane)
+);
+alter table platform_metrics.active_accounts enable row level security;
+revoke all on platform_metrics.active_accounts from public, anon, authenticated, service_role;
+
 create function public.record_platform_metric(
   p_event text, p_game text, p_mode text, p_stage integer,
   p_duration integer, p_build text, p_lane text
@@ -54,6 +64,14 @@ begin
     on conflict do nothing;
   select buckets into strict used from platform_metrics.quota
     where day = utc_day and lane = p_lane for update;
+
+  if p_event='game_started' and p_mode in ('human','rival') and p_game <> 'platform'
+     and auth.uid() is not null then
+    insert into platform_metrics.active_accounts as a(account,lane,last_day)
+      select id,p_lane,utc_day from auth.users where id=auth.uid() and is_anonymous is false
+      on conflict (account,lane) do update set last_day=excluded.last_day
+      where a.last_day < excluded.last_day;
+  end if;
 
   update platform_metrics.daily
     set total = total + 1, seconds = seconds + coalesce(p_duration, 0)

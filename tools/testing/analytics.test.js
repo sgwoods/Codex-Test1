@@ -13,8 +13,20 @@ function setup({flag='on',consent=false,bypass=false,fail=false}={}){
     window:{addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     fetch:async(url,opts)=>{requests.push({url,...opts});if(fail)throw Error('offline');return {ok:true};}};
   vm.runInNewContext(source.replace('{{PLATFORM_ANALYTICS}}',flag),ctx);
-  return {panel,requests,metric:ctx.platformMetric,choose(value){toggle.checked=value;listeners.change();}};
+  return {ctx,panel,requests,metric:ctx.platformMetric,choose(value){toggle.checked=value;listeners.change();}};
 }
+test('registered player uses session RPC only for human and rival starts',()=>{
+  const s=setup({consent:true}), calls=[];
+  s.ctx.LEADERBOARD={user:{id:'private'},client:{rpc:(name,args)=>{calls.push(args);return {error:null};}}};
+  for(const mode of ['human','watch','rival'])s.metric('game_started','aurora-galactica',mode);
+  s.ctx.LEADERBOARD.user.is_anonymous=true;
+  s.metric('game_started','aurora-galactica');
+  s.choose(false);
+  s.ctx.LEADERBOARD.user.is_anonymous=false;
+  s.metric('game_started','aurora-galactica');
+  assert.deepEqual(calls.map(x=>x.p_mode),['human','rival']);
+  assert.doesNotMatch(JSON.stringify([calls,s.requests]),/private/);
+});
 test('default build and harness cannot send',()=>{
   for(const options of [{flag:'off'},{bypass:true}]){
     const s=setup({...options,consent:true});

@@ -2,6 +2,13 @@
 -- Use one day/lane per download if the editor limits rows; verify row counts.
 -- Client reports are untrusted, not unique users. At 1,000 keys/day/lane
 -- new keys are dropped; this does not rate-limit requests or prevent inflation.
+with clock as (select (statement_timestamp() at time zone 'UTC')::date as today)
+select today as day, 'platform' as game, 'human' as mode, 'active_accounts' as event,
+       n as stage, 'snapshot' as build, l as lane, count(a.account) as total, 0 as seconds
+from clock cross join unnest(array[1,7,30]) n cross join unnest(array['dev','beta','production']) l
+left join platform_metrics.active_accounts a on a.lane=l and a.last_day > today-n
+group by today,n,l
+union all
 select day, game, mode, event, stage, build, lane, total, seconds
 from platform_metrics.daily
 order by day, lane, game, mode, event, stage, build;
@@ -11,6 +18,8 @@ order by day, lane, game, mode, event, stage, build;
 -- No automatic purge: missed runs retain older rows until the next cleanup.
 /*
 begin;
+delete from platform_metrics.active_accounts
+where last_day < (statement_timestamp() at time zone 'UTC')::date - 29;
 delete from platform_metrics.daily
 where day < (statement_timestamp() at time zone 'UTC')::date - 89;
 delete from platform_metrics.quota

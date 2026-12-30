@@ -44,6 +44,7 @@ td:first-child,th:first-child{text-align:left}
 <input hidden type="file" id="file" accept=".csv,text/csv"></nav></header>
 <p id="error" role="alert"></p>
 <div id="source" hidden></div>
+<section id="accounts" hidden></section>
 <section id="empty"><h2>No metrics loaded</h2><p>Import a daily UTC aggregate CSV or explore fictional data. Files stay on this device.</p></section>
 <main hidden id="panel">
 <form id="filters">
@@ -63,7 +64,7 @@ td:first-child,th:first-child{text-align:left}
 <article><h2>Stages reached</h2><div class="scroll" id="stages"></div></article>
 <article><h2>Event totals</h2><div class="scroll" id="events"></div></article>
 </div>
-<p id="notes">Automated includes watch, rival, demo, test and replay. Counts are events, not unique players. Mean time includes completions and abandonments. Bars compare values within each column.</p>
+<p id="notes">Human starts include solo and rival games. Guests contribute starts, not distinct accounts. Only opted-in activity is reported. Mean time includes completions and abandonments.</p>
 </section></main>
 <script>
 'use strict';
@@ -97,7 +98,7 @@ function parse(csv) {
     const date = new Date(day+'T00:00:00Z');
     if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isFinite(+date) ||
         date.toISOString().slice(0,10) !== day || !/^[a-z0-9][a-z0-9_-]*$/.test(game) ||
-        !modes.includes(mode) || !events.includes(event) || !build.trim() ||
+        !modes.includes(mode) || !(events.includes(event) || (event==='active_accounts' && [1,7,30].includes(stage))) || !build.trim() ||
         !['dev','beta','production'].includes(lane) ||
         ![s,t,d].every(v => /^\d+$/.test(v)) || stage > 999 ||
         seconds > (ended(event) ? total*86400 : 0) ||
@@ -115,13 +116,14 @@ function summarize(rows, filter) {
     const {day,stage,event,total,seconds,mode} = row;
     if (['game','lane','build'].some(k => filter[k] && filter[k] !== row[k]) ||
         (filter.from && day < filter.from) || (filter.to && day > filter.to) ||
-        (filter.mode === 'automated' ? mode === 'human' : filter.mode && mode !== filter.mode)) continue;
+        (filter.mode === 'automated' ? ['human','rival'].includes(mode) :
+         filter.mode === 'human' ? !['human','rival'].includes(mode) : filter.mode && mode !== filter.mode)) continue;
     if (!days.has(day)) days.set(day,bucket());
     totals.set(event,(totals.get(event)||0)+total);
     if (event === 'stage_reached') stages.set(stage,(stages.get(stage)||0)+total);
     for (const b of [all,days.get(day)]) {
       if (event === 'stage_reached' && total) b.peak = Math.max(b.peak ?? 0,stage);
-      if (event === 'game_started') b[mode === 'human' ? 'human' : 'automated'] += total;
+      if (event === 'game_started') b[['human','rival'].includes(mode) ? 'human' : 'automated'] += total;
       if (event === 'game_completed') b.completed += total;
       if (event === 'game_abandoned') b.abandoned += total;
       b.seconds += seconds;
@@ -179,7 +181,16 @@ function render() {
   table('events',['Event','Count'],events.map(e => [e,totals.get(e)||0]));
 }
 function load(csv,name,example=false) {
-  const rows = parse(csv);
+  const parsed = parse(csv);
+  const rows = parsed.filter(r=>r.event!=='active_accounts');
+  const counts = parsed.filter(r=>r.event==='active_accounts');
+  $('accounts').hidden = !counts.length;
+  $('accounts').replaceChildren(node('h2','Distinct signed-in players'),
+    node('p','All games, by lane. Rolling UTC windows ending on export day. Independent of filters below.'));
+  for(const lane of new Set(counts.map(r=>r.lane))){
+    const group = counts.filter(r=>r.lane===lane);
+    $('accounts').append(node('p',lane+' / '+group[0].day+' : '+group.map(r=>r.stage+'d: '+r.total).join(' | ')));
+  }
   data = rows;
   $('error').textContent = '';
   $('source').hidden = false;

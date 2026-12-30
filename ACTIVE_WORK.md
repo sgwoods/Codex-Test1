@@ -4,6 +4,7 @@ Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 
 
+G4 / D2: [opt-in analytics](tools/analytics/README.md) staged on codex/analytics. No live migration or billing change. Verify retention and usage before enabling.
 ## Read First
 
 The user prioritizes Star Swarm-inspired improvements, not another beta.
