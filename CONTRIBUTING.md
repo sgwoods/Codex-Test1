@@ -71,6 +71,12 @@ reference-backed fidelity work, and safe collaboration.
   runtime-asset check too, not just a build-info check. If a lane uses files
   under `assets/` at runtime, those files are part of the publish contract.
 - Production promotion is expected to start from a clean tree; dirty source state should be fixed before promoting.
+- Conformance reports normally match the latest four commits. For older
+  reports only, the freshness check can accept a first-parent baseline among
+  the latest 32 if its net diff contains only listed evidence paths and
+  permitted ingestion timestamp/branch/commit changes. Unknown inputs,
+  missing history or changed payloads require a fresh report. Build again
+  after refreshing; packaged dashboard checks still apply.
 - Production release/public sync is also expected to run from a current Aurora checkout:
   - branch must be `main`
   - local `main` must match `origin/main`

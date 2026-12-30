@@ -7,7 +7,9 @@ including 12 live assets, public sync and hosted smoke. Archived
 and adjacent PNG from harness-artifacts/hosted-lane-smoke, 20:37 UTC.
 Production form PA143PROD1384 reached Platinum Inbox without optional
 context. Check the next scheduled label. Release announcement sent via
-Slack email bridge; channel appearance not independently confirmed.
+Slack email bridge; confirmed in the channel at 15:37 ET. #285 merged
+58a83a56. At 15:45 ET the production probe was still Inbox-only, before
+the next expected four-hour cycle. Do not run the collector manually for it.
 
 ## Hosted 1.4.3-beta.1
 
