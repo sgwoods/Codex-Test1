@@ -9,10 +9,14 @@ PA-1384 reached Inbox. Live personal scores remained visible after reload.
 Recent Replays advanced past four seconds for Aurora and Guardians.
 Pilot-card replay shortcut not confirmed. No live score inserted.
 
-Smoke exercised start, fire and arrows. Dedicated live-input check required
-an unavailable debug interface: independently confirm movement before
-production, plus fresh signed-in save/reload and human acceptance. #281
-updates a local fixture, not the hosted runtime. No production approval.
+Player confirmed normal movement. Two hosted runs of npm run
+harness:check:live-input:beta measured the ship from visible canvas pixels,
+blocking non-GET requests. First run A/Z/Left -109/-103/-105 px, D/C/Right
++107/+103/+109 px. Integrated rerun passed all six keys (9 requests blocked).
+This tests displacement, not internal reset events. #281 merged without
+changing the hosted runtime. Reloaded My Scores showed only an October
+entry for this pilot, not build 1384. Confirm a new signed-in score before
+production approval. Release notes and Slack copy prepared, not published.
 
 G4/D1: Google logged a completed time-driven collection at 12:19 ET,
 before PA-1384. Dec 29-30 09:00 Toronto digest had zero merges before cutoff;
