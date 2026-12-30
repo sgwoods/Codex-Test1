@@ -39,6 +39,7 @@ function platformMetric(event,game='platform',mode='human',stage=0,duration=0){
   }
   fetch(SUPABASE_URL+'/rest/v1/rpc/record_platform_metric',{
    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+   priority:event==='game_abandoned'?'high':'auto',
    headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body
   }).then(res=>{if(!res.ok)failedUntil=Date.now()+60000;}).catch(()=>{failedUntil=Date.now()+60000;});
  };

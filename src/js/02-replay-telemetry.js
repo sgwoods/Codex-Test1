@@ -41,6 +41,14 @@ function reportMetricError(){
  platformMetric('runtime_error',metricRun?.game||'platform',metricRun?.mode||(demo?'demo':'human'),metricRun?.stage||0);
 }
 if(typeof window!=='undefined'){
+ // Start keepalive before teardown. Never replay an ambiguous POST on the next load.
+ window.navigation?.addEventListener?.('navigate',e=>{
+  const run=metricRun;
+  if(!run||e.navigationType!=='reload')return;
+  setTimeout(()=>{
+   if(metricRun===run&&!e.defaultPrevented&&!e.signal.aborted)finishMetricRun();
+  },0);
+ });
  window.addEventListener?.('pagehide',e=>{if(!e.persisted)finishMetricRun()});
  window.addEventListener?.('error',reportMetricError);
  window.addEventListener?.('unhandledrejection',reportMetricError);

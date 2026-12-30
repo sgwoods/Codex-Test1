@@ -27,6 +27,20 @@ test('registered player uses session RPC only for human and rival starts',()=>{
   assert.deepEqual(calls.map(x=>x.p_mode),['human','rival']);
   assert.doesNotMatch(JSON.stringify([calls,s.requests]),/private/);
 });
+test('abandonment remains anonymous keepalive and respects current consent',()=>{
+  const s=setup({consent:true});
+  s.ctx.LEADERBOARD={user:{id:'private'},client:{rpc:assert.fail}};
+  s.metric('game_abandoned','aurora-galactica','human',2,3);
+  s.choose(false);
+  s.metric('game_abandoned','aurora-galactica');
+  assert.equal(s.requests.length,2);
+  const r=s.requests[1];
+  assert.equal(r.keepalive,true);
+  assert.equal(r.priority,'high');
+  assert.equal(r.credentials,'omit');
+  assert.equal(r.referrerPolicy,'no-referrer');
+  assert.doesNotMatch(JSON.stringify(r),/private|Authorization/);
+});
 test('default build and harness cannot send',()=>{
   for(const options of [{flag:'off'},{bypass:true}]){
     const s=setup({...options,consent:true});

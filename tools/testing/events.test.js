@@ -11,7 +11,9 @@ const guardians = 'galaxy-guardians-preview';
 function fixture() {
   const events = [], listeners = {};
   const ctx = vm.createContext({
-    window: {addEventListener(name, fn) { listeners[name] = fn; }},
+    window: {addEventListener(name, fn) { listeners[name] = fn; },
+      navigation: {addEventListener(name, fn) { listeners[name] = fn; }}},
+    setTimeout(fn) { ctx.flush = fn; },
     DEFAULT_TEST_CFG: {stage: 1},
     performance: {now: () => ctx.now},
     now: 0, events, listeners,
@@ -21,6 +23,39 @@ function fixture() {
   vm.runInContext(source('02-replay-telemetry.js'), ctx);
   return ctx;
 }
+
+test('reload sends once before teardown or falls back to pagehide',()=>{
+  for(const early of [true,false]){
+    const c=fixture();
+    c.beginMetricRun(aurora,{stage:1});
+    c.listeners.navigate({navigationType:'reload',signal:{aborted:false}});
+    if(early)c.flush();
+    assert.equal(c.events.length,early?3:2);
+    c.listeners.pagehide({});
+    c.flush();
+    assert.deepEqual(c.events.slice(2),[['game_abandoned',aurora,'human',1,0]]);
+  }
+});
+
+test('reload ignores cancellation, withdrawn consent and replacement runs',()=>{
+  const c=fixture();
+  c.beginMetricRun(aurora,{stage:1});
+  const e={navigationType:'reload',signal:{aborted:false}};
+  c.listeners.navigate({...e,defaultPrevented:true});
+  c.flush();
+  c.listeners.navigate({...e,signal:{aborted:true}});
+  c.flush();
+  c.listeners.navigate(e);
+  c.discardMetricRun();
+  c.flush();
+  assert.equal(c.events.length,2);
+  c.beginMetricRun(aurora,{stage:1});
+  c.listeners.navigate(e);
+  c.beginMetricRun(guardians,{stage:1});
+  c.flush();
+  c.finishMetricRun('game_completed');
+  assert.equal(c.events.at(-1)[0],'game_completed');
+});
 
 test('consent starts next game and withdrawal discards active timers',()=>{
   const c=fixture();
