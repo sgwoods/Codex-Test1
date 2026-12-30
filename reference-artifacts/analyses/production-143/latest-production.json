@@ -1,0 +1,765 @@
+{
+  "artifactType": "hosted-lane-smoke",
+  "generatedAt": "2026-12-30T20:37:22.778Z",
+  "generatedBy": "tools/harness/check-hosted-lane-smoke.js",
+  "lane": "production",
+  "url": "https://sgwoods.github.io/Aurora-Galactica/",
+  "options": {
+    "allowDirty": false
+  },
+  "buildInfo": {
+    "product": "Aurora Galactica",
+    "version": "1.4.3",
+    "versionLine": "1.4.3",
+    "versionScheme": "semver",
+    "label": "1.4.3+build.1384.sha.832a6301",
+    "buildNumber": "1384",
+    "commit": "832a6301e23dd0c58ee94b932e4a4d6195deb9ee",
+    "shortCommit": "832a6301",
+    "branch": "main",
+    "state": "main@832a6301 clean",
+    "releaseChannel": "production",
+    "publicArtifactBoundaryEnabled": true,
+    "dirty": false,
+    "dirtyFiles": [],
+    "builtAtUtc": "2026-12-30T17:40:22.272Z",
+    "builtAtEt": "Dec 30 2026, 12:40 PM EST",
+    "platform": {
+      "key": "platinum",
+      "name": "Platinum",
+      "version": "1.4.1",
+      "releaseTrack": "production-family",
+      "compatibility": "platinum-1.4",
+      "notes": "Platform-owned shell, release lanes, docs, replay, services, and host contract.",
+      "media": {
+        "arcadeMusicPlaylistId": "PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH"
+      },
+      "auth": {
+        "nonProductionTestPilotEmails": [],
+        "nonProductionTestPilotUserIds": []
+      }
+    },
+    "applications": [
+      {
+        "gameKey": "aurora-galactica",
+        "title": "Aurora Galactica",
+        "version": "1.4.1",
+        "versionLine": "1.4.1",
+        "releaseTrack": "production-family",
+        "runtimeStatus": "playable",
+        "platformCompatibility": "platinum-1.4",
+        "launchPolicy": "production-capable"
+      },
+      {
+        "gameKey": "galaxy-guardians-preview",
+        "title": "Galaxy Guardians",
+        "version": "0.1.0-preview",
+        "versionLine": "0.1.0 preview",
+        "releaseTrack": "playable-preview",
+        "runtimeStatus": "production-playable-preview",
+        "platformCompatibility": "platinum-1.4",
+        "launchPolicy": "production-preview-playable"
+      }
+    ],
+    "development": {
+      "baseVersion": "1.4.2",
+      "iteration": 1,
+      "versionLine": "1.4.2.1",
+      "releaseTrack": "hosted-dev-increment",
+      "notes": "Hosted /dev uses a fourth visible segment to count accumulated production-quality follow-through increments while package.json remains SemVer."
+    },
+    "supabaseConfigured": true,
+    "latestReleaseNote": {
+      "version": "1.4.3",
+      "date": "2026-12-30",
+      "title": "Report a problem and check your build",
+      "summary": "Send feedback to Platinum Arcade, retry a failed submission or copy the report for email. Select the build stamp and open BUILD to read the release notes and see your exact build without leaving the game.",
+      "sourceDoc": "RELEASE_NOTE_1.4.3_PRODUCTION.md"
+    },
+    "promotedFromState": "beta@832a6301 clean",
+    "promotedFromApprovedBeta": "1.4.3-beta.1+build.1384.sha.832a6301.beta",
+    "promotedFromApprovedInventory": {
+      "fileCount": 33,
+      "sha256": "0f3d0aa01b1e426a6512e100e6673aca93900c9a525a88853ca3274e7bcdf8d0"
+    },
+    "promotedFromApprovedAt": "2026-12-30T18:28:48.712Z",
+    "documentationCommit": "5d43f1298d1750091ec07fef3f6e71b6c0e88955"
+  },
+  "firstLoad": {
+    "canvas": {
+      "present": true,
+      "width": 1440,
+      "height": 1600,
+      "nonTransparentSamples": 4100,
+      "hash": "59e5988a"
+    }
+  },
+  "account": {
+    "panelVisible": true,
+    "emailVisible": true,
+    "passwordVisible": true,
+    "emailDisabled": false,
+    "passwordDisabled": false,
+    "signupDisabled": false,
+    "loginDisabled": false,
+    "resetDisabled": false,
+    "emailValue": "pilot@example.com",
+    "passwordValueLength": 12,
+    "activeElementId": "accountPassword",
+    "pilotStatus": "Sign in for synced Aurora Galactica records, or keep flying locally.",
+    "accountSummary": "Local Aurora Galactica score path is available now. Sign in when you want synced records and verified posting."
+  },
+  "settings": {
+    "panelVisible": true,
+    "title": "Settings",
+    "subtitle": "Audio, display, playlist, and build information for this lane.",
+    "themeSetValue": "aurora-public",
+    "themeSetLabel": "Aurora Public Mix",
+    "themeSetSummary": "Aurora visuals with the public-safe Aurora application audio and Aurora arcade music.",
+    "themeSetOptions": [
+      {
+        "value": "aurora-public",
+        "label": "Aurora Public Mix",
+        "disabled": false,
+        "selected": true
+      },
+      {
+        "value": "aurora-classic-synth",
+        "label": "Galaga-Style Synth",
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "value": "aurora-local-reference",
+        "label": "Local Galaga Reference (localhost only) - unavailable on this lane",
+        "disabled": true,
+        "selected": false
+      },
+      {
+        "value": "custom",
+        "label": "Custom",
+        "disabled": false,
+        "selected": false
+      }
+    ],
+    "audioThemeValue": "aurora-application",
+    "audioThemeLabel": "Aurora Application Mix",
+    "audioThemeOptions": [
+      {
+        "value": "auto",
+        "label": "Auto",
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "value": "aurora-application",
+        "label": "Aurora Application Mix",
+        "disabled": false,
+        "selected": true
+      },
+      {
+        "value": "galaga-original-reference",
+        "label": "Galaga Synth Approximation",
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "value": "galaga-reference-assets",
+        "label": "Galaga Reference Audio (localhost private only)",
+        "disabled": true,
+        "selected": false
+      }
+    ],
+    "musicVolumeValue": 60,
+    "musicVolumeLabel": "60%",
+    "gameSoundVolumeValue": 40,
+    "gameSoundVolumeLabel": "40%",
+    "playlistValue": "__DEFAULT__",
+    "playlistLabel": "Platform default (Default)",
+    "playlistOptions": [
+      {
+        "value": "__DEFAULT__",
+        "label": "Platform default (Default)",
+        "disabled": false,
+        "selected": true
+      },
+      {
+        "value": "PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH",
+        "label": "Aurora Original Playlist",
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "value": "PLWDxjyS0X-zm5GrG4zytIyqRPQ8Jv4TA-",
+        "label": "Galaxy Guardians Original Playlist",
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "value": "PLeDzKA-Cr6s-8b_YaTTleSX-h3X2QdQCo",
+        "label": "Embeddable Arcade Jukebox",
+        "disabled": false,
+        "selected": false
+      }
+    ],
+    "playAudioTestHidden": true
+  },
+  "gameplay": {
+    "status": {
+      "generatedAt": "2026-12-30T20:37:22.624Z",
+      "build": {
+        "product": "Aurora Galactica",
+        "version": "1.4.3",
+        "versionLine": "1.4.3",
+        "label": "1.4.3+build.1384.sha.832a6301",
+        "commit": "832a6301e23dd0c58ee94b932e4a4d6195deb9ee",
+        "branch": "main",
+        "dirty": false,
+        "released": "Dec 30 2026, 12:40 PM EST",
+        "state": "main@832a6301 clean",
+        "releaseChannel": "production",
+        "publicArtifactBoundaryEnabled": true,
+        "platform": {
+          "key": "platinum",
+          "name": "Platinum",
+          "version": "1.4.1",
+          "releaseTrack": "production-family",
+          "compatibility": "platinum-1.4",
+          "notes": "Platform-owned shell, release lanes, docs, replay, services, and host contract.",
+          "media": {
+            "arcadeMusicPlaylistId": "PLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH"
+          },
+          "auth": {
+            "nonProductionTestPilotEmails": [],
+            "nonProductionTestPilotUserIds": []
+          }
+        },
+        "applications": [
+          {
+            "gameKey": "aurora-galactica",
+            "title": "Aurora Galactica",
+            "version": "1.4.1",
+            "versionLine": "1.4.1",
+            "releaseTrack": "production-family",
+            "runtimeStatus": "playable",
+            "platformCompatibility": "platinum-1.4",
+            "launchPolicy": "production-capable"
+          },
+          {
+            "gameKey": "galaxy-guardians-preview",
+            "title": "Galaxy Guardians",
+            "version": "0.1.0-preview",
+            "versionLine": "0.1.0 preview",
+            "releaseTrack": "playable-preview",
+            "runtimeStatus": "production-playable-preview",
+            "platformCompatibility": "platinum-1.4",
+            "launchPolicy": "production-preview-playable"
+          }
+        ]
+      },
+      "location": "https://sgwoods.github.io/Aurora-Galactica/",
+      "game": {
+        "stage": 1,
+        "score": 0,
+        "lives": 3,
+        "started": true,
+        "paused": false,
+        "challenge": false,
+        "attract": false
+      },
+      "audioDebug": {
+        "theme": "aurora-application",
+        "lastCue": {
+          "cue": "playerShot",
+          "atmosphereId": "classic-arcade",
+          "audioTheme": "classic-arcade",
+          "phase": "stage",
+          "variant": 0,
+          "referenceClip": "",
+          "referenceClipStart": 0.08,
+          "referenceClipDuration": 0.24,
+          "stage": 1,
+          "challenge": false,
+          "at": 8.08,
+          "recAt": 1.47
+        },
+        "reference": {
+          "lastRequested": "",
+          "lastLoaded": "",
+          "lastStarted": "",
+          "lastError": "",
+          "activeCount": 0
+        },
+        "statusLine": "Theme: aurora-application · last cue playerShot (classic-arcade) · active 0"
+      },
+      "systemLog": [],
+      "sessionEvents": [
+        {
+          "at": "+0.918s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 0.918,
+            "type": "key_up",
+            "code": "Space",
+            "key": " "
+          }
+        },
+        {
+          "at": "+1.052s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.052,
+            "type": "key_down",
+            "code": "Space",
+            "key": " ",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.061s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.061,
+            "type": "key_up",
+            "code": "Space",
+            "key": " "
+          }
+        },
+        {
+          "at": "+1.187s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.187,
+            "type": "key_down",
+            "code": "Space",
+            "key": " ",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.187s",
+          "level": "info",
+          "action": "player_shot",
+          "message": "player_shot",
+          "data": {
+            "t": 1.187,
+            "type": "player_shot",
+            "dual": false,
+            "shots": 1,
+            "x": 140,
+            "y": 317,
+            "shotXs": [
+              140
+            ],
+            "spread": 0,
+            "activeBullets": 2,
+            "captureWindow": false
+          }
+        },
+        {
+          "at": "+1.187s",
+          "level": "info",
+          "action": "audio_cue",
+          "message": "audio_cue",
+          "data": {
+            "t": 1.187,
+            "type": "audio_cue",
+            "cue": "playerShot",
+            "atmosphereId": "classic-arcade",
+            "audioTheme": "classic-arcade",
+            "phase": "stage",
+            "variant": 0,
+            "referenceClip": "",
+            "referenceClipStart": 0.08,
+            "referenceClipDuration": 0.24,
+            "challenge": false,
+            "stage": 1
+          }
+        },
+        {
+          "at": "+1.200s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.2,
+            "type": "key_up",
+            "code": "Space",
+            "key": " "
+          }
+        },
+        {
+          "at": "+1.333s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.333,
+            "type": "key_down",
+            "code": "Space",
+            "key": " ",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.342s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.342,
+            "type": "key_up",
+            "code": "Space",
+            "key": " "
+          }
+        },
+        {
+          "at": "+1.391s",
+          "level": "info",
+          "action": "enemy_damaged",
+          "message": "enemy_damaged",
+          "data": {
+            "t": 1.391,
+            "type": "enemy_damaged",
+            "stage": 1,
+            "hpBefore": 2,
+            "hpAfter": 1,
+            "playerBullets": 1,
+            "enemyBullets": 0,
+            "id": 632167191,
+            "enemyType": "boss",
+            "enemyFamily": "classic",
+            "column": 4,
+            "row": 0,
+            "lane": 5,
+            "dive": 0,
+            "carry": false
+          }
+        },
+        {
+          "at": "+1.391s",
+          "level": "info",
+          "action": "audio_cue",
+          "message": "audio_cue",
+          "data": {
+            "t": 1.391,
+            "type": "audio_cue",
+            "cue": "bossHit",
+            "atmosphereId": "classic-arcade",
+            "audioTheme": "classic-arcade",
+            "phase": "stage",
+            "variant": 0,
+            "referenceClip": "",
+            "referenceClipStart": 0,
+            "referenceClipDuration": 0,
+            "challenge": false,
+            "stage": 1
+          }
+        },
+        {
+          "at": "+1.392s",
+          "level": "info",
+          "action": "commentator_callout",
+          "message": "commentator_callout",
+          "data": {
+            "t": 1.392,
+            "type": "commentator_callout",
+            "key": "boss_damaged",
+            "title": "BOSS DAMAGED",
+            "lines": [
+              "Keep pressure on the flagship."
+            ],
+            "duration": 1.8,
+            "minGap": 5,
+            "stage": 1,
+            "score": 0,
+            "watchMode": false,
+            "persona": ""
+          }
+        },
+        {
+          "at": "+1.470s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.47,
+            "type": "key_down",
+            "code": "Space",
+            "key": " ",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.470s",
+          "level": "info",
+          "action": "player_shot",
+          "message": "player_shot",
+          "data": {
+            "t": 1.47,
+            "type": "player_shot",
+            "dual": false,
+            "shots": 1,
+            "x": 140,
+            "y": 317,
+            "shotXs": [
+              140
+            ],
+            "spread": 0,
+            "activeBullets": 2,
+            "captureWindow": false
+          }
+        },
+        {
+          "at": "+1.470s",
+          "level": "info",
+          "action": "audio_cue",
+          "message": "audio_cue",
+          "data": {
+            "t": 1.47,
+            "type": "audio_cue",
+            "cue": "playerShot",
+            "atmosphereId": "classic-arcade",
+            "audioTheme": "classic-arcade",
+            "phase": "stage",
+            "variant": 0,
+            "referenceClip": "",
+            "referenceClipStart": 0.08,
+            "referenceClipDuration": 0.24,
+            "challenge": false,
+            "stage": 1
+          }
+        },
+        {
+          "at": "+1.478s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.478,
+            "type": "key_up",
+            "code": "Space",
+            "key": " "
+          }
+        },
+        {
+          "at": "+1.610s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.61,
+            "type": "key_down",
+            "code": "ArrowLeft",
+            "key": "ArrowLeft",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.798s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.798,
+            "type": "key_up",
+            "code": "ArrowLeft",
+            "key": "ArrowLeft"
+          }
+        },
+        {
+          "at": "+1.804s",
+          "level": "info",
+          "action": "key_down",
+          "message": "key_down",
+          "data": {
+            "t": 1.804,
+            "type": "key_down",
+            "code": "ArrowRight",
+            "key": "ArrowRight",
+            "repeat": false,
+            "alreadyDown": false
+          }
+        },
+        {
+          "at": "+1.998s",
+          "level": "info",
+          "action": "key_up",
+          "message": "key_up",
+          "data": {
+            "t": 1.998,
+            "type": "key_up",
+            "code": "ArrowRight",
+            "key": "ArrowRight"
+          }
+        }
+      ]
+    },
+    "audioDebugAvailable": true,
+    "interactionUnlocked": true,
+    "audioContextState": "running",
+    "cueNames": [
+      "enemyShot",
+      "gameStart",
+      "playerShot",
+      "playerShot",
+      "bossHit",
+      "playerShot"
+    ],
+    "audioHistory": [
+      {
+        "cue": "enemyShot",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0.97,
+        "referenceClipDuration": 0.15
+      },
+      {
+        "cue": "gameStart",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0,
+        "referenceClipDuration": 0
+      },
+      {
+        "cue": "playerShot",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0.08,
+        "referenceClipDuration": 0.24
+      },
+      {
+        "cue": "playerShot",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0.08,
+        "referenceClipDuration": 0.24
+      },
+      {
+        "cue": "bossHit",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0,
+        "referenceClipDuration": 0
+      },
+      {
+        "cue": "playerShot",
+        "audioTheme": "classic-arcade",
+        "phase": "stage",
+        "referenceClip": "",
+        "referenceClipStart": 0.08,
+        "referenceClipDuration": 0.24
+      }
+    ],
+    "referenceStartedHistory": [],
+    "referenceBlockedHistory": []
+  },
+  "gameplayCanvas": {
+    "before": {
+      "present": true,
+      "width": 1440,
+      "height": 1600,
+      "nonTransparentSamples": 4100,
+      "hash": "ba078478"
+    },
+    "after": {
+      "present": true,
+      "width": 1440,
+      "height": 1600,
+      "nonTransparentSamples": 4100,
+      "hash": "aa22ebb2"
+    },
+    "changed": true
+  },
+  "browser": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ],
+    "failedRequests": [
+      {
+        "url": "https://www.youtube.com/api/stats/qoe?fmt=396&afmt=251&cpn=g1_fvNQWbv6VywuE&el=embedded&content_v=OZGRW-T2Vgk&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&cl=1047562059&adformat=15_2_4&seq=1&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIgAygGMAE&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&event=streamingstats&plid=AAZj3989kn5u87O3&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&vps=0.000:N,0.006:B,0.380:B,0.380:B&cat=streaming,sabr&cmt=0.006:0.000,0.380:0.000&cfs=0.361:a.en:::s&vfs=0.380:396:396::a:sms.2:CAIoAQ&view=0.380:240:240&afs=0.378:251;CggKA2RyYxIBMQ::i:fl.-14;tl.-19;vg.-5;nm.2;sms.2:CAIoAQ&bwm=0.380:6519:0.372&bwe=0.380:311296&bat=0.380:1:1&vis=0.380:0&bh=0.380:0.000&qclc=ChBnMV9mdk5RV2J2NlZ5d3VFEAE",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/playback?ns=yt&el=adunit&cpn=g1_fvNQWbv6VywuE&ver=2&cmt=0.003&fmt=396&fs=0&rt=0.63&adformat=15_2_4&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=1211&cl=1047562059&mos=1&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&sautoplay=1&epm=1&hl=en_US&cr=CA&len=6.041&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&rtn=6&afmt=251&size=240%3A240&inview=0&muted=1&cc=a.en&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&plid=AAZj3989kn5u87O3&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIgAygGMAE&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfa3ZnUVhXRDl3MV9OSU9iNmI4OFd1MEwwRjBJREdFYWN6ekZaRVBsMFdGd2JkQUoyUzZPaXRwb1k2aUlSdXp5LWxybFAwYi1MRjM1ejRKWjI0YWVEeUN4VmJhNkRhb0ljQV9WVF8yVXFDdlpyNWhVMWNpN0d5VVFlV19iRW92YXBNSWF3SVhFQ2tEQ3FsOWxSSQ",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/ptracking?html5=1&video_id=dyBlnIxZ5fQ&cpn=g1_fvNQWbv6VywuE&ei=ems1a-3QHNa4-coP6djXgQo&ptk=youtube_host&ptchn=youtube_host&pltype=adhost&content_v=OZGRW-T2Vgk",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/watchtime?ns=yt&el=adunit&cpn=g1_fvNQWbv6VywuE&ver=2&cmt=5.354&fmt=396&fs=0&rt=6.001&adformat=15_2_4&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=6582&cl=1047562059&state=playing&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&hl=en_US&cr=CA&len=6.041&rtn=16&afmt=251&idpj=-5&ldpj=-29&rti=6&size=240%3A240&inview=0&st=0&et=5.354&muted=1&cc=a.en&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&plid=AAZj3989kn5u87O3&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&is_ad=1&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfa3ZnUVhXRDl3MV9OSU9iNmI4OFd1MEwwRjBJREdFYWN6ekZaRVBsMFdGd2JkQUoyUzZPaXRwb1k2aUlSdXp5LWxybFAwYi1MRjM1ejRKWjI0YWVEeUN4VmJhNkRhb0ljQV9WVF8yVXFDdlpyNWhVMWNpN0d5VVFlV19iRW92YXBNSWF3SVhFQ2tEQ3FsOWxSSQ",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/watchtime?ns=yt&el=adunit&cpn=g1_fvNQWbv6VywuE&ver=2&cmt=6.041&fmt=396&fs=0&rt=6.881&adformat=15_2_4&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=7462&cl=1047562059&state=paused&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&hl=en_US&cr=CA&len=6.041&afmt=251&idpj=-5&ldpj=-29&rti=16&size=240%3A240&inview=0&st=5.354&et=6.041&muted=1&cc=a.en&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&plid=AAZj3989kn5u87O3&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&is_ad=1&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfa3ZnUVhXRDl3MV9OSU9iNmI4OFd1MEwwRjBJREdFYWN6ekZaRVBsMFdGd2JkQUoyUzZPaXRwb1k2aUlSdXp5LWxybFAwYi1MRjM1ejRKWjI0YWVEeUN4VmJhNkRhb0ljQV9WVF8yVXFDdlpyNWhVMWNpN0d5VVFlV19iRW92YXBNSWF3SVhFQ2tEQ3FsOWxSSQ",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/qoe?fmt=396&afmt=251&cpn=g1_fvNQWbv6VywuE&el=embedded&content_v=OZGRW-T2Vgk&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&cl=1047562059&adformat=15_2_4&seq=2&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIgAygGMAE&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&event=streamingstats&plid=AAZj3989kn5u87O3&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&user_intent=0&bh=0.629:6.006,6.882:6.006&cmt=0.629:0.003,1.380:0.733,6.882:6.041,6.882:6.041&vps=0.629:PL,6.882:EN&bwm=6.882:246620:0.077&bwe=6.882:327447&bat=6.882:1:1&df=6.882:0&qclc=ChBnMV9mdk5RV2J2NlZ5d3VFEAI",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/watchtime?ns=yt&el=adunit&cpn=g1_fvNQWbv6VywuE&ver=2&cmt=6.041&fmt=396&fs=0&rt=6.891&adformat=15_2_4&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=7471&cl=1047562059&state=paused&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&hl=en_US&cr=CA&len=6.041&afmt=251&idpj=-5&ldpj=-29&size=240%3A240&inview=0&st=6.041&et=6.041&pe=1&muted=1&cc=a.en&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&plid=AAZj3989kn5u87O3&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&is_ad=1&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfa3ZnUVhXRDl3MV9OSU9iNmI4OFd1MEwwRjBJREdFYWN6ekZaRVBsMFdGd2JkQUoyUzZPaXRwb1k2aUlSdXp5LWxybFAwYi1MRjM1ejRKWjI0YWVEeUN4VmJhNkRhb0ljQV9WVF8yVXFDdlpyNWhVMWNpN0d5VVFlV19iRW92YXBNSWF3SVhFQ2tEQ3FsOWxSSQ",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/watchtime?ns=yt&el=adunit&cpn=g1_fvNQWbv6VywuE&ver=2&cmt=6.041&fmt=396&fs=0&rt=6.893&adformat=15_2_4&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=7474&cl=1047562059&state=paused&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&final=1&hl=en_US&cr=CA&len=6.041&afmt=251&idpj=-5&ldpj=-29&size=240%3A240&inview=0&st=6.041&et=6.041&muted=1&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&plid=AAZj3989kn5u87O3&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&is_ad=1&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfa3ZnUVhXRDl3MV9OSU9iNmI4OFd1MEwwRjBJREdFYWN6ekZaRVBsMFdGd2JkQUoyUzZPaXRwb1k2aUlSdXp5LWxybFAwYi1MRjM1ejRKWjI0YWVEeUN4VmJhNkRhb0ljQV9WVF8yVXFDdlpyNWhVMWNpN0d5VVFlV19iRW92YXBNSWF3SVhFQ2tEQ3FsOWxSSQ",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/qoe?fmt=396&afmt=251&cpn=g1_fvNQWbv6VywuE&el=embedded&content_v=OZGRW-T2Vgk&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&cl=1047562059&adformat=15_2_4&seq=3&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIgAygGMAE&docid=dyBlnIxZ5fQ&ei=ems1a-3QHNa4-coP6djXgQo&event=streamingstats&plid=AAZj3989kn5u87O3&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&cmt=6.890:6.041,6.892:6.041,6.892:6.041&vps=6.890:N,6.892:SU,6.892:SU&bat=6.892:1:1&bh=6.892:0.000&qclc=ChBnMV9mdk5RV2J2NlZ5d3VFEAM",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/qoe?fmt=396&afmt=251&cpn=-TJH_PBxmfggWx91&el=embedded&content_v=OZGRW-T2Vgk&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&cl=1047562059&adformat=15_2&seq=1&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIYAiACKAYwATgC&docid=NGFoto3Pgxs&ei=ems1a-7QHNa4-coP6djXgQo&event=streamingstats&plid=AAZj3989khojAuSa&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&vps=0.000:N,0.003:B,0.299:B,0.299:B&cat=streaming,sabr&cmt=0.003:0.000,0.299:0.000&cfs=0.281:.en-CA:::s&vfs=0.299:396:396::a:sms.2:CAMoAQ&view=0.299:240:240&afs=0.298:251;CggKA2RyYxIBMQ::i:fl.-14.98;tl.-19;vg.-4.02;nm.2;sms.2:CAMoAQ&bwm=0.299:6557:0.296&bwe=0.299:779541&bat=0.299:1:1&vis=0.299:0&bh=0.299:0.000&qclc=ChAtVEpIX1BCeG1mZ2dXeDkxEAE",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/api/stats/playback?ns=yt&el=adunit&cpn=-TJH_PBxmfggWx91&ver=2&cmt=0.021&fmt=396&fs=0&rt=0.41&adformat=15_2&content_v=OZGRW-T2Vgk&euri=https%3A%2F%2Fsgwoods.github.io%2F&lact=7885&cl=1047562059&mos=1&volume=60&cbrand=apple&cbr=HeadlessChrome&cbrver=145.0.0.0&c=WEB_EMBEDDED_PLAYER&cver=2.20261222.00.00&cplayer=UNIPLAYER&cos=Macintosh&cosver=10_15_7&cplatform=DESKTOP&autoplay=1&sautoplay=1&epm=1&hl=en_US&cr=CA&len=15.041&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C159330%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C34621%2C44713%2C28442%2C661%2C203490%2C60183%2C8131%2C1538%2C18087%2C14695%2C71080%2C26539%2C28813%2C77625%2C3%2C14786%2C36345%2C8204%2C7049%2C4710%2C4183%2C3129%2C3680%2C7810%2C28189%2C12875%2C12901%2C7149%2C5386%2C15966%2C1645%2C275%2C4192%2C3%2C16747%2C5643%2C55%2C24%2C2%2C20438%2C13972%2C2481%2C22867%2C2697%2C57%2C5992%2C154%2C6226%2C2424%2C1454%2C2771%2C365%2C6004%2C7211%2C4533%2C5741%2C4557%2C3523%2C5085%2C2313%2C759%2C1433%2C2881%2C1027%2C311%2C4178%2C12356&rtn=4&afmt=251&size=240%3A240&inview=0&muted=1&cc=.en-CA&docid=NGFoto3Pgxs&ei=ems1a-7QHNa4-coP6djXgQo&plid=AAZj3989khojAuSa&referrer=https%3A%2F%2Fwww.youtube.com%2Fembed%2Fvideoseries%3Flist%3DPLWDxjyS0X-zlKJsel_7Kg3ALGlSD89zSH%26listType%3Dplaylist%26autoplay%3D1%26playsinline%3D1%26enablejsapi%3D1%26rel%3D0%26origin%3Dhttps%253A%252F%252Fsgwoods.github.io%26mute%3D1&adcontext=CAESEwjnkuz5_fuYAxXSDN4BHU8lLsIYAiACKAYwATgC&aqi=ems1a-ftEtKZ-L4Pz8q4kQw&host_cpn=2q3kDncKXgtTVaQX&of=2dVkz7e1rF9t_XNU6wGWIw&vm=CAEQABgEOjJBRWE2cmxfdGc3cl9JZ2NLRVU0OTY1SUc5VHdQal9IM3ZYaEZYYlNCT19YR2w1bmdxUWJfQUoyUzZPZzdZbVJxTUYzWWxCZGhpdUNINVNyRUFFZmw2VmhUSmVQbmEwaEVGcWhiYUliNTRvNzJRWjNCY05xMnFvbkkyNDJlRzFzeXYtc2hfdTVDdWV0aFRVRUlNY1U",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      },
+      {
+        "url": "https://www.youtube.com/ptracking?html5=1&video_id=NGFoto3Pgxs&cpn=-TJH_PBxmfggWx91&ei=ems1a-7QHNa4-coP6djXgQo&ptk=youtube_host&ptchn=youtube_host&pltype=adhost&content_v=OZGRW-T2Vgk",
+        "resourceType": "fetch",
+        "failure": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "artifacts": {
+    "screenshot": "harness-artifacts/hosted-lane-smoke/latest-production.png"
+  },
+  "issues": [],
+  "ok": true
+}
