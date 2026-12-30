@@ -10,6 +10,7 @@ const releaseContracts = [
   'check-release-documentation-contract.js', 'check-production-approval-posture.js',
   'check-production-runtime-identity-gate.js',
 ].map(file => [`tools/harness/${file}`]);
+releaseContracts.push(['--test','tools/digest/review.test.cjs','tools/triage/intake.test.cjs']);
 const SUITES = {
   fast: [
     ['--test', 'tools/testing/doc-claims.test.js', 'tools/testing/work-history.test.js', 'tools/testing/isolated-gameplay.test.js', 'tools/testing/run-suite.test.js', 'tools/testing/managed-child.test.js', 'tools/harness/export-persona-current-build.test.js', 'tools/dev/recovery-stream.test.cjs', 'tools/dev/portability.test.js'],

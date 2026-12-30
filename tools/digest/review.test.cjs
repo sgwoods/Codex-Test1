@@ -2,6 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {windowFor,historicalWindow,draft} = require('./review.cjs');
 
+test('late merges cannot erase openings; edits alone do not trigger Slack', () => {
+  const range = historicalWindow('daily','2026-12-29');
+  const data = {url:'repo',commits:[],pulls:[],issues:[{title:'Edit',updated_at:range.start}]};
+  assert.match(draft(range,data),/Slack: skip/);
+  data.pulls.push({number:269,title:'Research',created_at:range.start,merged_at:range.end});
+  const text = draft(range,data);
+  assert.match(text,/PRs opened: 1; merged: 0/);
+  assert.match(text,/not merged by cutoff\) \(1\)/);
+  assert.match(text,/human review required/);
+});
+
 test('explicit Toronto end dates align seven days across DST and reject silent rollover', () => {
   const week = historicalWindow('weekly','2026-03-09');
   let cursor = week.start;
