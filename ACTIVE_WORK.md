@@ -15,10 +15,8 @@ owns G1-G6; read [agent workflow](AGENT_WORKFLOW.md) before each cycle.
 Keep this packet at150 lines or fewer. Historical approvals are not release authority.
 
 ## Current Cycle
-- G1/G2 D1: #278 DEV retry passed after manual Spam recovery. Verify beta delivery. [Digest parity and private export](SERVICE_MIGRATION.md) before cancellation. G4 #277: 15 local tests passed; rapid exits unqualified.
-
-- PR268 merged a3d07bb1. [Service migration D0-D3](SERVICE_MIGRATION.md)
-  proposed only. Verify invoices and delivery routing before retiring Modem.
+- G1/G2 #278 DEV retry passed after Spam recovery. G4 #277: 15 local tests passed; rapid exits unqualified.
+- PR268 a3d07bb1. [D0-D3](SERVICE_MIGRATION.md): verify invoices, routing, parity and recovery before retirement.
 - G3.4 joint policy repaired 14/22; fresh hits 132 to 102 but 15 new.
   Keep offline. G4.2 controlled capture/rescue plus two pauses matched 950
   ticks; next verify actual browser focus. See linked experiment reports below.
