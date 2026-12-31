@@ -1,6 +1,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {windowFor,historicalWindow,draft} = require('./review.cjs');
+const {pending} = require('./shadow.cjs');
+test('Monday adds weekly once, and retries only missing output', () => {
+  const monday = new Date('2027-01-04T14:01:00Z');
+  assert.deepEqual(pending(monday,()=>false).map(j=>j.name),['daily-2027-01-04.txt','weekly-2027-01-04.txt']);
+  assert.equal(pending(monday,n=>n.startsWith('daily'))[0].range.period,'weekly');
+  assert.equal(pending(monday,()=>true).length,0);
+  assert.equal(pending(new Date('2027-01-04T13:59:00Z'),()=>false).length,1);
+});
 
 test('late merges cannot erase openings; edits alone do not trigger Slack', () => {
   const range = historicalWindow('daily','2026-12-29');

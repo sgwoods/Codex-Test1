@@ -72,6 +72,35 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### D1 cancellation gate: reporting and history
 
+Dec 30, 2026: replacement approved for parallel operation, NOT cancellation.
+The local launch agent produced a private quiet-day draft. Compare Dec 31
+through Jan 6 (Monday Jan 4 included) at 09:45 Toronto. Record missing days,
+mainline vs all-commit totals, PR/issue events and actual Slack activity.
+Keep active-day posts and Monday summaries human-reviewed; fold material
+feedback themes into Monday review. No automatic issue creation or posting.
+
+On a logged-in Mac with Node 22+, Git and authenticated gh, install once
+with `node tools/digest/install-shadow.cjs`. The pinned scripts live under
+`~/Library/Application Support/Aurora/Digest` with drafts, runs.log and
+errors.log. Every 15 minutes, generate only missing outputs for the latest
+completed 09:00 Toronto day, plus weekly on Monday. No full-day backfill.
+Stop via `launchctl bootout gui/$(id -u)/com.platinumarcade.aurora.digest`;
+move the matching plist out of ~/Library/LaunchAgents before reinstalling.
+Transfer private receipts separately. Do not run both machines concurrently.
+
+Supplement: Aurora-Recovery/modem-supplement-1230.sealed, same separate
+recovery key and utility as below. Local decrypted readback matched all
+files. Contains workflow-prompts.rtf (five rendered texts), receipt.json
+and 19 images named by SHA-256. Missing: 15 GitHub links returned 404
+without authentication; nine Slack links need authorized originals.
+No plaintext material in Git. On a second Mac independently download both
+folders. Follow RECOVERY_266.md for key handling and utility verification.
+Open each folder to its own tar, extract into separate empty private
+directories. Check the base manifest and audit below. For the supplement
+compare the 19 image hashes with filenames, parse the five prompt entries
+and inspect the receipt. Keep the key and restored material private.
+Do not count same-machine readback as independent verification.
+
 Dec 30 closeout: #285 merged; confirmed the production announcement in
 Slack at 15:37 ET. The channel includes an external participant. Never
 forward the private engineering draft verbatim. No daily auto-send enabled.

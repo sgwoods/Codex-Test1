@@ -2,7 +2,7 @@
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 awaiting unattended intake.
-- D1: [Offline recovery and comparisons](SERVICE_MIGRATION.md): 86/86 topics matched. Hold cancellation for independent restore, attachments, prompts and live parity.
+- D1: [Shadow reporting](SERVICE_MIGRATION.md): #286 merged 5dd72675; five prompts and 19 images sealed. Hold cancellation for 24 unresolved references, independent restore and Dec 31-Jan 6 comparison.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
