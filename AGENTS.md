@@ -1,4 +1,6 @@
 # Engineering Instructions
+- Aurora Commander: read AURORA_COMMANDER.md and the current ACTIVE_WORK.md trial record. The Owner approved C1-C3 only. Within requested sessions or separately authorized schedules, sequence in-plan work without routine approval stops. Never infer ongoing execution or publication authority.
+- Only merge independently reviewed, low-risk documentation, tests or offline tools with green required checks, targeted tests and a verified base. No self-waivers. If scope, review, trial status or renewal is uncertain, stop at a PR and continue other safe work. After C3, delegated merge authority expires unless renewed.
 - Read `ACTIVE_WORK.md` and `AGENT_WORKFLOW.md` before starting a project cycle. Treat dated plans and chat summaries as historical until verified against current source and evidence.
 - Use one Codex lead per cycle. Delegate independent research, exploration, and review to subagents when available; report unavailable delegation rather than implying workers ran.
 - Give every delegated assignment a baseline SHA, bounded scope, deliverable, and acceptance criteria. Separate concurrent editing tasks into isolated worktrees; only the lead integrates results.

@@ -1,6 +1,8 @@
-# Aurora Commander: proposed Owner delegation
+# Aurora Commander: Owner delegation
 
-Draft for Owner approval. Merging this document alone grants no authority.
+Owner approved the three-cycle trial on Dec 30, 2026 (Toronto).
+Record each cycle transition in ACTIVE_WORK.md; separate sessions or commits
+do not advance the cycle. After C3 no delegated merging without renewal.
 Applies to Aurora only, during requested work sessions or separately approved
 scheduled tasks. Existing safety, repository and release controls still apply.
 Owner can narrow, pause or revoke the delegation at any time.
