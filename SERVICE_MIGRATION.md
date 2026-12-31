@@ -101,6 +101,20 @@ compare the 19 image hashes with filenames, parse the five prompt entries
 and inspect the receipt. Keep the key and restored material private.
 Do not count same-machine readback as independent verification.
 
+Dec 30 reference investigation: 15 missing GitHub attachments trace to
+PR251 (3), PR252 (5), PR265 (5), PR261 (1), PR260 (1). Authenticated
+PR body lookup still matched 12 URLs, none on PR251; not proof of bytes.
+Slack metadata lists six PNGs, one PDF and two HTML files. Obtain originals
+through authorized sessions and preserve separately; do not overwrite snapshots.
+
+Second Mac: follow RECOVERY_266.md key and utility verification for each
+snapshot above/below. Extract only after successful open, into separate
+private base and supplement directories. From repo root run
+`node tools/triage/check-restore.cjs /path/to/base /path/to/supplement`.
+Inspect five prompts manually, open a sample topic and image offline, record
+machine alias, date, utility revision, elapsed time and counts without content.
+Passing verifies this partial snapshot, not recovery of missing attachments.
+
 Dec 30 closeout: #285 merged; confirmed the production announcement in
 Slack at 15:37 ET. The channel includes an external participant. Never
 forward the private engineering draft verbatim. No daily auto-send enabled.
