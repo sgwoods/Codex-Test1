@@ -81,7 +81,7 @@ This measures scheduling and code identity, not content accuracy.
 
 | Window ending 09:00 | Private draft | Modem / Slack evidence | Reconciliation |
 | --- | --- | --- | --- |
-| Dec 31 | Pending | Pending | Open |
+| Dec 31 | 09:10 ET, 16 first-parent commits | Modem reports sent; Slack unverified | Counts reconciled; delivery open |
 | Jan 1 | Pending | Pending | Open |
 | Jan 2 | Pending | Pending | Open |
 | Jan 3 | Pending | Pending | Open |
@@ -89,6 +89,13 @@ This measures scheduling and code identity, not content accuracy.
 | Jan 4 weekly | Pending | Pending | Open |
 | Jan 5 | Pending | Pending | Open |
 | Jan 6 | Pending | Pending | Open |
+
+Dec 31: local bare cache shows 76 total commits including 16 first-parent.
+Draft and GitHub PR records: 19 opened, 16 of those merged, three still
+open at cutoff (#270, #272, #289). Earlier #269 makes 17 merged. Both
+reports count one issue event. Modem output history reports Slack send;
+direct channel read blocked by missing Aurora bot Keychain item. No automated
+posting. Recheck delivery independently after enrollment.
 
 For each row record reviewed totals and discrepancies, not private text.
 Missing evidence is unknown, never zero. Confirm quiet periods against

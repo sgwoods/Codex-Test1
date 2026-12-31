@@ -54,7 +54,10 @@ if (require.main === module) {
     try {
       token = execFileSync('/usr/bin/security',['find-generic-password','-a',channel,
         '-s','Aurora Commander Slack','-w'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
-    } catch { throw Error('Keychain unavailable; run setup.swift or check access'); }
+    } catch (err) {
+      if (err.status === 44) throw Error('Aurora bot entry not found; run swift tools/slack/setup.swift in Terminal');
+      throw Error('Keychain read failed; check access in an unlocked macOS session');
+    }
     console.log(await check(client(token),period));
   })().catch(err => {
     console.error(err instanceof SyntaxError ? 'Invalid Slack response' : err.message);

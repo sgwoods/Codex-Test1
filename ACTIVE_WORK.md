@@ -4,7 +4,7 @@ Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 in Aurora/Pending; Dec 30 16:19 ET time-driven collectIntake completed.
 - G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 active (D1/G6), C2/C3 queued. Review after C3; no renewal implied. No cancellation.
 - D1/G6: #287 merged b76855a6. Local check-restore.cjs passed against original base and supplement readback. Independent verification outstanding.
-- D1: [Shadow reporting](SERVICE_MIGRATION.md): Dec 31 draft and Modem run present; [C1.4 Slack](tools/slack/README.md) awaits install and live verification. Hold for 24 references, second Mac and Jan 6 review.
+- D1: [Shadow reporting](SERVICE_MIGRATION.md): Dec 31 counts reconciled; [C1.4 Slack](tools/slack/README.md) blocked by absent bot Keychain entry (44). Hold for 24 references, second Mac and Jan 6 review.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
