@@ -25,13 +25,19 @@ async function recover(a,get) {
     ? info.error : 'unavailable';
   const f = info.file;
   if (f.id!==a.id || f.size!==a.size || f.mimetype!==a.contentType) return 'metadataMismatch';
-  const u = new URL(f.url_private_download || f.url_private);
+  const html = a.contentType==='text/html';
+  const u = new URL(html ? f.url_private : (f.url_private_download || f.url_private));
   if (u.origin!=='https://files.slack.com' || !u.pathname.startsWith('/files-pri/') ||
       !u.pathname.split('/')[2].endsWith('-'+a.id)) return 'unexpectedURL';
   const res = await get(u.href);
   const bytes = Buffer.from(await res.arrayBuffer());
-  if (bytes.length!==a.size || res.headers.get('content-type')?.split(';')[0]!==a.contentType)
-    return 'contentMismatch';
+  const type = res.headers.get('content-type')?.split(';')[0];
+  // Slack email HTML is a representation, not the original email.
+  if (html && f.mode==='email' && type==='text/html' && bytes.length && bytes.length<=a.size)
+    return {representation:bytes};
+  if (bytes.length!==a.size) return 'sizeMismatch';
+  if (type!==a.contentType) return type==='text/plain' ? 'plainText' :
+    type==='application/octet-stream' ? 'binaryStream' : 'contentMismatch';
   if (a.contentType==='image/png' && bytes.readBigUInt64BE()!==0x89504e470d0a1a0an) return 'badPNG';
   if (a.contentType==='application/pdf' && !bytes.toString('ascii',0,5).startsWith('%PDF-')) return 'badPDF';
   return bytes;
@@ -54,6 +60,13 @@ async function main() {
   for (const file of files) {
     const result = await recover(file,get).catch(()=> 'requestFailed');
     const row = {ref:hash(file.url),status:Buffer.isBuffer(result)?'saved':result};
+    if (result.representation) {
+      row.status='emailRepresentation';
+      row.sha=hash(result.representation);
+      row.bytes=result.representation.length;
+      row.expected=file.size;
+      fs.writeFileSync(path.join(root,row.ref+'.partial'),result.representation,{flag:'wx'});
+    }
     if (row.status==='saved') {
       row.sha = hash(result);
       fs.writeFileSync(path.join(root,row.ref),result,{flag:'wx'});
