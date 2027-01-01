@@ -1,0 +1,327 @@
+{
+  "sources": {
+    "13-galaxy-guardians-game-pack.js": "8c5f1d3c36daf94723da8f08bdb04423cbb1122824da853de2938fdbbffad3e7",
+    "13-galaxy-guardians-gameplay-adapter.js": "4a3982ab58771e788f42e662c9588d90f14fda0cf55c2f4123d290ec19097aef",
+    "13-galaxy-guardians-runtime.js": "e98e9e5db3b11cefc80aeead23eb1ec6a34eb29fddbd4078ccf67017c35e3376"
+  },
+  "rows": [
+    {
+      "seed": 85001,
+      "profile": "professional",
+      "ticks": 6626,
+      "score": 2260,
+      "lives": 0,
+      "reason": "alien_scout_collision",
+      "firstLoss": {
+        "tick": 605,
+        "x": 246,
+        "axis": -1,
+        "shot": [
+          -131,
+          9
+        ],
+        "dive": [
+          -11,
+          8
+        ]
+      },
+      "trace": "234ed950d3592444566914a689ae3b1af763f0142d0105dd2727cce48135f4a5"
+    },
+    {
+      "seed": 85001,
+      "profile": "expert",
+      "ticks": 24062,
+      "score": 7580,
+      "lives": 0,
+      "reason": "enemy_shot",
+      "firstLoss": {
+        "tick": 4603,
+        "x": 228,
+        "axis": -1,
+        "shot": [
+          -7,
+          4
+        ],
+        "dive": [
+          31,
+          -30
+        ]
+      },
+      "trace": "3a68b72784ba8f7060f8350e7a6a7b9ce5c46c9d9fc59f09e84255a938e7ddd7"
+    },
+    {
+      "seed": 85001,
+      "profile": "candidate",
+      "ticks": 27903,
+      "score": 6870,
+      "lives": 2,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 8630,
+        "x": 48,
+        "axis": 1,
+        "shot": [
+          8,
+          2
+        ],
+        "dive": [
+          -25,
+          -43
+        ]
+      },
+      "trace": "2cdd239027d50a3b8af2ee55e7fc2333d64d4c8d2c3083fa811e1ac861295cb6"
+    },
+    {
+      "seed": 85002,
+      "profile": "professional",
+      "ticks": 9727,
+      "score": 2090,
+      "lives": 0,
+      "reason": "alien_scout_collision",
+      "firstLoss": {
+        "tick": 1840,
+        "x": 111,
+        "axis": -1,
+        "shot": [
+          -7,
+          3
+        ],
+        "dive": [
+          -76,
+          -76
+        ]
+      },
+      "trace": "2ec1081f547c1ad23f09ddf59110e93cb9c0724ec2a904ca3b639096aba00347"
+    },
+    {
+      "seed": 85002,
+      "profile": "expert",
+      "ticks": 31986,
+      "score": 8190,
+      "lives": 0,
+      "reason": "alien_scout_collision",
+      "firstLoss": {
+        "tick": 26575,
+        "x": 50,
+        "axis": 1,
+        "shot": [
+          8,
+          1
+        ],
+        "dive": [
+          -27,
+          24
+        ]
+      },
+      "trace": "18990853269b0fde05e5736b02ed1c0ab9264a47f75bbcbbf5e83dfd121ef6ed"
+    },
+    {
+      "seed": 85002,
+      "profile": "candidate",
+      "ticks": 22263,
+      "score": 8480,
+      "lives": 2,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 19795,
+        "x": 226,
+        "axis": 0,
+        "shot": [
+          -54,
+          -41
+        ],
+        "dive": [
+          10,
+          8
+        ]
+      },
+      "trace": "d69186225e47604d6677cff8cdf9fc2778166f6fe740c5305f02674af950917e"
+    },
+    {
+      "seed": 85003,
+      "profile": "professional",
+      "ticks": 9128,
+      "score": 2470,
+      "lives": 0,
+      "reason": "enemy_shot",
+      "firstLoss": {
+        "tick": 3780,
+        "x": 77,
+        "axis": -1,
+        "shot": [
+          0,
+          -9
+        ],
+        "dive": [
+          4,
+          -129
+        ]
+      },
+      "trace": "3e52fb97dd974eae9e7c375521a4203492f33343edf72f1423abfbcc344e7be9"
+    },
+    {
+      "seed": 85003,
+      "profile": "expert",
+      "ticks": 28631,
+      "score": 8540,
+      "lives": 2,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 22351,
+        "x": 68,
+        "axis": 1,
+        "shot": [
+          8,
+          0
+        ],
+        "dive": [
+          -29,
+          -20
+        ]
+      },
+      "trace": "1004885d5519a8dae4e8321c39d5488a9e4ec4ef21ccba2e2a8bcd69425e9b1d"
+    },
+    {
+      "seed": 85003,
+      "profile": "candidate",
+      "ticks": 32140,
+      "score": 7270,
+      "lives": 3,
+      "reason": "mission_complete",
+      "firstLoss": null,
+      "trace": "413e4f00110894b788668285861dced7aece57d5dd49a98029316c8cd3856791"
+    },
+    {
+      "seed": 85004,
+      "profile": "professional",
+      "ticks": 14775,
+      "score": 4190,
+      "lives": 0,
+      "reason": "alien_scout_collision",
+      "firstLoss": {
+        "tick": 366,
+        "x": 219,
+        "axis": -1,
+        "shot": [
+          -8,
+          2
+        ],
+        "dive": [
+          44,
+          -119
+        ]
+      },
+      "trace": "71f234bb6e26f25cfd73ccf28833af15522cf72548a45405023e377864e89fc4"
+    },
+    {
+      "seed": 85004,
+      "profile": "expert",
+      "ticks": 30028,
+      "score": 7550,
+      "lives": 1,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 2049,
+        "x": 228,
+        "axis": -1,
+        "shot": [
+          -8,
+          3
+        ],
+        "dive": [
+          39,
+          -32
+        ]
+      },
+      "trace": "1c04f296b8e853586a77adea8e2832f7c3cf517b2d9308d9f9eae6b2c1c39259"
+    },
+    {
+      "seed": 85004,
+      "profile": "candidate",
+      "ticks": 34726,
+      "score": 7580,
+      "lives": 1,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 9324,
+        "x": 219,
+        "axis": -1,
+        "shot": [
+          -7,
+          3
+        ],
+        "dive": [
+          30,
+          -29
+        ]
+      },
+      "trace": "85bc51bf80405dc271d88d0e2bb244c42c56c2093f842c4de22e90433b14b136"
+    },
+    {
+      "seed": 85005,
+      "profile": "professional",
+      "ticks": 8810,
+      "score": 1450,
+      "lives": 0,
+      "reason": "enemy_shot",
+      "firstLoss": {
+        "tick": 4481,
+        "x": 221,
+        "axis": -1,
+        "shot": [
+          -8,
+          -8
+        ],
+        "dive": [
+          43,
+          -2
+        ]
+      },
+      "trace": "7da0fb24f9fc5088f161a406e0e7375878abc45056d692925a3b1c7e7c52cbf3"
+    },
+    {
+      "seed": 85005,
+      "profile": "expert",
+      "ticks": 27271,
+      "score": 7900,
+      "lives": 2,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 10624,
+        "x": 36,
+        "axis": 1,
+        "shot": [
+          8,
+          4
+        ],
+        "dive": [
+          -32,
+          -25
+        ]
+      },
+      "trace": "b30240f23fb8cb8ba1447168aca0cc795ddf4b3bca39ec1753c63aebcfd95f00"
+    },
+    {
+      "seed": 85005,
+      "profile": "candidate",
+      "ticks": 24424,
+      "score": 8010,
+      "lives": 2,
+      "reason": "mission_complete",
+      "firstLoss": {
+        "tick": 22881,
+        "x": 43,
+        "axis": 1,
+        "shot": [
+          8,
+          2
+        ],
+        "dive": [
+          -21,
+          -38
+        ]
+      },
+      "trace": "b2fea40b5d828700ec452afa9cf76835c327d585e0e04a29aaf37ca89794a521"
+    }
+  ]
+}
