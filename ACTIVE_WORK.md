@@ -3,7 +3,7 @@ Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 in Aurora/Pending; Dec 30 16:19 ET time-driven collectIntake completed.
 - G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 active (D1/G6), C2/C3 queued. Review after C3; no renewal implied. No cancellation.
-- D1/G6: #287 merged b76855a6. Local check-restore.cjs passed against original base and supplement readback. Independent verification outstanding.
+- D1/G6: Local check-restore.cjs passed; second Mac pending. Owner approved files:read; tools/slack/recover.cjs confirmed 9 IDs, first live files.info missing_scope (private Aurora/recovery-JSUvdx). Reinstall then retry. 20 focused tests passed.
 - D1: [Shadow reporting](SERVICE_MIGRATION.md): Dec 31/Jan 1 counts reconciled; [C1.4 Slack](tools/slack/README.md) previews installed, 11 tests passed; Jan 1 daily and Dec 28 weekly rehearsed. Verify Jan 4 live. Hold for 24 references, second Mac and Jan 6 review.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First

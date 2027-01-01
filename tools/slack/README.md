@@ -1,5 +1,15 @@
 # C1.4 Aurora Commander Slack
 
+For the approved recovery add files:read to Bot Token Scopes and reinstall.
+The scope covers files accessible to the bot; the utility narrows this to
+nine file IDs from the channel in the pinned Dec 30 snapshot (nine distinct files).
+Run node tools/slack/recover.cjs /absolute/path/to/windigo.zip to inventory,
+then append --recover for private retrieval. Each attempt creates a new
+~/Library/Application Support/Aurora/recovery-* directory. Compare receipt.jsonl
+ref hashes with the supplement, verify file hashes and seal separately before
+counting as backed up. Keep HTML inert. Never commit originals or receipts.
+Remove files:read after recovery and verify revocation before retiring access.
+
 Use https://api.slack.com/apps > Create New App > From a manifest.
 Choose Inovia, paste manifest.json in JSON mode, review scopes and install.
 The manifest assumes a public channel. For private use groups:read and
