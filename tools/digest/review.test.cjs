@@ -2,6 +2,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {windowFor,historicalWindow,draft} = require('./review.cjs');
 const {pending} = require('./shadow.cjs');
+test('quiet outstanding feedback stays private and does not trigger delivery',()=>{
+  const range=historicalWindow('weekly','2027-01-04');
+  const data={commits:[],pulls:[],issues:[{number:7,title:'private detail',state:'open',labels:[{name:'feedback'}]}]};
+  assert.match(draft(range,data),/Outstanding tagged feedback now \(1\)\n- #7 private detail/);
+  assert.equal(require('./review.cjs').preview(range,data),'');
+});
 test('Monday includes feedback-only updates without publishing private titles',()=>{
   const range=historicalWindow('weekly','2027-01-04');
   const data={commits:[],pulls:[],issues:[{title:'private',labels:[{name:'triage'}],updated_at:range.start}]};

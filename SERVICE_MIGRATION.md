@@ -154,9 +154,19 @@ recovered all 15 PNGs. Local iCloud readback private-artifacts/github-0101-readb
 decoded 15/15 via sips and matched receipt lengths and hashes. 41/43 full;
 the two partial Slack emails were test messages. A targeted search in the
 connected Gmail account did not locate the originals; not proof of deletion.
-Seek original sender exports or Owner acceptance of partial copies.
+Owner accepted both partial test emails. No other exception is implied.
 
 ### Second Mac drill
+
+Preferred: on a second trusted Mac with FileVault, independently download
+the four directories listed below into iCloud Drive/Aurora-Recovery. With
+Node 22+ and a clean checkout, disconnect networking and run
+`bash tools/triage/restore-modem.sh`. Enter the Apple Passwords backup key
+only at the hidden prompt. Inspect the three Finder samples, close them,
+then confirm. Temporary data under /private/tmp is removed on normal exit,
+error or handled interrupt; after a crash check for leftover aurora-drill.*
+directories. Record only counts, date, revision, elapsed time and outcome.
+The --rehearse mode does not satisfy this gate. Manual alternative:
 
 On a different Mac download these Aurora-Recovery directories independently.
 Use RECOVERY_266.md for utility hash and key handling. From a current checkout
@@ -238,8 +248,13 @@ an exact prompt backup; keep private destinations outside version control):
   human-reviewed to avoid two automatic issue writers.
 - Generate weekly stories, Monday 15:27 UTC: maintain up to five material
   story changes from evidence and select highlights for notification.
-- Weekly summary email, Monday 05:00 Eastern: inventory recipients privately
-  and confirm whether to keep this separate from weekly engineering notes.
+- Weekly summary email, Monday 05:00 Eastern: inventory recipients privately.
+
+Approved replacement: integrate stories into Monday notes, retain private
+drafts and reviewed Slack updates instead of duplicate email, and keep issue
+creation human-reviewed. Verify replacement delivery before retiring each
+equivalent automation. Remove temporary files:read after independent recovery
+and retest Slack access. No automatic posting, disablement or cancellation.
 
 Dec 30 encrypted snapshot: iCloud Drive/Aurora-Recovery/modem-1798645986171.
 Use the RECOVERY_266.md key procedure and recovery-stream.cjs open on this
