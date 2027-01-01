@@ -33,8 +33,8 @@ function preview({period,start,end}, {pulls,issues,commits}) {
     ['Release quality',/release|test|verification|production/i]];
   const focus = themes.filter(([,re])=>merged.some(p=>re.test(p.title))).map(([label])=>label);
   const lines = ['Aurora Commander | '+(period==='weekly'?'Weekly':'Daily')+' | '+end.slice(0,10),
-    'Through 09:00 Toronto: '+main+' first-parent commits, '+opened.length+' PRs opened, '+
-      merged.length+' merged, '+events.length+' issues opened or closed.'];
+    'Through 09:00 Toronto | First-parent commits: '+main+' | PRs opened: '+opened.length+
+      ' | Merged: '+merged.length+' | Issues opened or closed: '+events.length];
   if (focus.length) lines.push('Merged work (not necessarily released): '+focus.join(', ')+'.');
   if (period==='weekly') {
     const feedback = issues.filter(i=>!i.pull_request && [i.created_at,i.updated_at,i.closed_at].some(inside)
