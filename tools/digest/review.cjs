@@ -20,6 +20,30 @@ function windowFor(period, now = new Date()) {
   return {period, start:boundary(), end};
 }
 
+function preview({period,start,end}, {pulls,issues,commits}) {
+  const inside = t => Date.parse(t) >= Date.parse(start) && Date.parse(t) < Date.parse(end);
+  const opened = pulls.filter(p=>inside(p.created_at));
+  const merged = pulls.filter(p=>inside(p.merged_at));
+  const main = commits.filter(c=>inside(c.date)).length;
+  const events = issues.filter(i=>!i.pull_request && [i.created_at,i.closed_at].some(inside));
+  if (!main && !opened.length && !merged.length && !events.length) return '';
+  // Only fixed vocabulary and counts may cross into the shared channel.
+  const themes = [['Player experience',/player|gameplay|hud|replay/i],
+    ['Feedback and support',/feedback|triage|slack|digest/i],
+    ['Release quality',/release|test|verification|production/i]];
+  const focus = themes.filter(([,re])=>merged.some(p=>re.test(p.title))).map(([label])=>label);
+  const lines = ['Aurora Commander | '+(period==='weekly'?'Weekly':'Daily')+' | '+end.slice(0,10),
+    'Through 09:00 Toronto: '+main+' first-parent commits, '+opened.length+' PRs opened, '+
+      merged.length+' merged, '+events.length+' issues opened or closed.'];
+  if (focus.length) lines.push('Merged work (not necessarily released): '+focus.join(', ')+'.');
+  if (period==='weekly') {
+    const feedback = issues.filter(i=>!i.pull_request && [i.created_at,i.updated_at,i.closed_at].some(inside)
+      && i.labels?.some(l=>['feedback','triage'].includes(l.name)));
+    if (feedback.length) lines.push('Feedback activity: '+feedback.length+' tagged issues. Review continues.');
+  }
+  return lines.join('\n');
+}
+
 function draft({period,start,end}, {url, pulls, issues, commits, verifiedReleases=[]}) {
   const inside = t => Date.parse(t) >= Date.parse(start) && Date.parse(t) < Date.parse(end);
   const merged = pulls.filter(p => inside(p.merged_at));
@@ -99,4 +123,4 @@ if (require.main === module) {
   const verifiedReleases = args.length ? JSON.parse(require('node:fs').readFileSync(args[0],'utf8')) : [];
   console.log(draft(range,{...load(range.start),verifiedReleases}));
 }
-module.exports = {windowFor,historicalWindow,draft,load};
+module.exports = {windowFor,historicalWindow,draft,load,preview};
