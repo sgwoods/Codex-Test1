@@ -148,8 +148,47 @@ not original messages. Keep inert. Local iCloud folder decrypted to private-arti
 all nine reference IDs and hashes matched. No independent cloud restore yet.
 On a second Mac open this third folder separately as below, then run
 `node tools/slack/verify.cjs /path/to/restored-dec30-supplement /path/to/restored-slack`.
-Original receipts remain unchanged. 26/43 full; seek two original emails
-and 15 GitHub assets or obtain Owner disposition before cancellation.
+Original receipts remain unchanged. Jan 1 authenticated GitHub attachment
+requests followed by credential-free downloads from the GitHub asset host
+recovered all 15 PNGs. Local iCloud readback private-artifacts/github-0101-readback
+decoded 15/15 via sips and matched receipt lengths and hashes. 41/43 full;
+the two partial Slack emails were test messages. A targeted search in the
+connected Gmail account did not locate the originals; not proof of deletion.
+Seek original sender exports or Owner acceptance of partial copies.
+
+### Second Mac drill
+
+On a different Mac download these Aurora-Recovery directories independently.
+Use RECOVERY_266.md for utility hash and key handling. From a current checkout
+set CLOUD to the downloaded Aurora-Recovery path and KEY_FILE to the separate
+0600 file. Use a private local volume outside sync and Git. Do not install
+the scheduler on this machine. Run in a fresh shell with Node 22+ and unzip:
+
+```sh
+set -eu
+umask 077
+out=$(mktemp -d)
+for pair in modem-1798645986171:base modem-supplement-1230.sealed:supp modem-slack-0101.sealed:slack modem-github-0101.sealed:github; do
+  name=${pair%:*}
+  target="$out/${pair#*:}"
+  mkdir "$target"
+  node tools/dev/recovery-stream.cjs open "$CLOUD/$name" "$KEY_FILE" > "$target.tar"
+  tar -xf "$target.tar" -C "$target"
+done
+node tools/triage/check-restore.cjs "$out/base" "$out/supp"
+node tools/slack/verify.cjs "$out/supp" "$out/slack"
+node tools/triage/verify-github.cjs "$out/supp" "$out/github"
+```
+
+First check reports the initial 24 gaps. Later checks account for those
+as 7 complete Slack files, 2 partial messages and 15 GitHub images. Inspect
+five prompts, one topic and one image offline. Record duration, date,
+revision and counts only. Keep HTML inert; securely retire temporary files
+after review. Same-Mac checks do not satisfy this gate.
+
+Jan 4: compare daily and Monday separately, including tagged feedback-only
+updates. Jan 6: reconcile seven daily windows plus Monday, noting missing
+channel evidence separately from GitHub count parity. No automatic cutover.
 
 Dec 30 reference investigation: 15 missing GitHub attachments trace to
 PR251 (3), PR252 (5), PR265 (5), PR261 (1), PR260 (1). Authenticated
