@@ -50,3 +50,10 @@ During parallel operation do not duplicate Modem posts. Never schedule the
 sender. Preserve .reserved and .verified alongside drafts on machine transfer.
 An unverified reservation requires manual Slack reconciliation, not retry.
 Review private feedback themes separately on Monday. No email is sent.
+
+Designate one sending Mac only. The restore Mac is not a sender. Before
+failover, stop sending on the original host, transfer private receipts and
+reconcile with Slack. Before reserving, the sender checks the channel from
+cutoff for the same dated title and stops on incomplete history. This cannot
+prevent simultaneous sends on two machines. Neither a rehearsal nor a
+successful history check authorizes posting.
