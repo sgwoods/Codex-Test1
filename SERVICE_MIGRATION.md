@@ -151,7 +151,7 @@ Jan 1 after scope approval: Aurora-Recovery/modem-slack-0101.sealed
 contains six PNGs and one PDF matching exported sizes and repeat downloads.
 Two email HTML representations (244/805 and 415/1690 bytes) are partial,
 not original messages. Keep inert. Local iCloud folder decrypted to private-artifacts/slack-0101-readback;
-all nine reference IDs and hashes matched. No independent cloud restore yet.
+all nine reference IDs and hashes matched. Independent result below.
 On a second Mac open this third folder separately as below, then run
 `node tools/slack/verify.cjs /path/to/restored-dec30-supplement /path/to/restored-slack`.
 Original receipts remain unchanged. Jan 1 authenticated GitHub attachment
@@ -164,10 +164,16 @@ Owner accepted both partial test emails. No other exception is implied.
 
 ### Second Mac drill
 
+Passed 2027-01-01: Owner's iMac Terminal confirmation at revision 48e9fe6,
+79 seconds. Four archives opened: 86 topics, 121 groups, 2,028 messages,
+41 full attachments and two accepted partial test emails. Owner confirmed
+five prompts, one topic and one image readable. No private samples retained
+in Git. This closes recovery only, not the cancellation gate.
+
 Preferred: on a second trusted Mac with FileVault, independently download
 the four directories listed below into iCloud Drive/Aurora-Recovery. With
 Node 22+ and a clean checkout, disconnect networking and run
-`bash tools/triage/restore-modem.sh`. Enter the Apple Passwords backup key
+`bash tools/triage/restore-modem.sh`. Use Apple Passwords "Aurora Archive Recovery Key"
 only at the hidden prompt. Inspect the three Finder samples, close them,
 then confirm. Temporary data under /private/tmp is removed on normal exit,
 error or handled interrupt; after a crash check for leftover aurora-drill.*
@@ -271,7 +277,7 @@ Dec 30 encrypted snapshot: iCloud Drive/Aurora-Recovery/modem-1798645986171.
 Use the RECOVERY_266.md key procedure and recovery-stream.cjs open on this
 directory to restore a tar of github.json, comments.json, windigo.zip and
 sha256. Local iCloud readback matched all four source files byte for byte;
-repeat on another machine before retiring the source.
+the independent four-part drill above subsequently passed.
 
 Observed in shared Slack: daily 09:00 Toronto engineering notes and Monday
 weekly recap. Keep destination IDs, private links and exports outside Git.
