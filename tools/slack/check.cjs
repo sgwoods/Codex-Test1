@@ -26,6 +26,9 @@ async function check(call, period, now = new Date(), cutoff) {
     throw Error('Expected active channel membership');
   const start = Date.parse(range.start)/1000, end = Date.parse(range.end)/1000;
   const latest = Math.min(+now/1000,end+3600);
+  const heading = period === 'daily'
+    ? /Codex-Test1(?:\s+Daily|:\s+last 24 hours)\b/i
+    : /Codex-Test1\s+Weekly\b/i;
   const seen = new Set();
   let cursor = '', posts = 0, candidates = 0;
   for (let page = 0; page < 50; page++) {
@@ -39,7 +42,6 @@ async function check(call, period, now = new Date(), cutoff) {
       seen.add(m.ts);
       if (ts < end) posts++;
       else if (m.bot_id) {
-        const heading = new RegExp('Codex-Test1\\s+'+period,'i');
         if (heading.test(m.text) || m.blocks?.some(b=>heading.test(b.text?.text))) candidates++;
       }
     }
