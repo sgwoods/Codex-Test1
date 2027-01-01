@@ -13,8 +13,8 @@ Remove files:read after recovery and verify revocation before retiring access.
 Use https://api.slack.com/apps > Create New App > From a manifest.
 Choose Inovia, paste manifest.json in JSON mode, review scopes and install.
 The manifest assumes a public channel. For private use groups:read and
-groups:history instead of channels:read and channels:history; keep chat:write
-only for future approved posts. No inbound events, user tokens or public
+groups:history instead of channels:read and channels:history. Add chat:write
+separately for approved posting only. No inbound events, user tokens or public
 posting scope. Invite only to #cto-galaga-game via /invite @Aurora Commander.
 Workspace approval may be required. Membership limits history, not the
 metadata visible with channels:read. The local checker pins ID and name.

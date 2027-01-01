@@ -13,9 +13,7 @@
     "scopes": {
       "bot": [
         "channels:read",
-        "channels:history",
-        "files:read",
-        "chat:write"
+        "channels:history"
       ]
     }
   }
