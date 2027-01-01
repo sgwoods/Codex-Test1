@@ -94,7 +94,8 @@ Dec 31: local bare cache shows 76 total commits including 16 first-parent.
 Draft and GitHub PR records: 19 opened, 16 of those merged, three still
 open at cutoff (#270, #272, #289). Earlier #269 makes 17 merged. Both
 reports count one issue event. Modem output history reports Slack send;
-direct Dec 31 post verification still pending. Jan 1: bot enrollment verified,
+Dec 31 historical check found zero matching bot headings 09:00-10:00 ET;
+delivery remains unknown. Jan 1 returned one candidate. Jan 1: bot enrollment verified,
 one Owner-approved test accepted and read back by timestamp, bot ID and exact
 text. One-time sender removed; no recurring posting authorized or enabled.
 
@@ -115,7 +116,9 @@ On a logged-in Mac with Node 22+, Git and authenticated gh, install once
 with `node tools/digest/install-shadow.cjs`. The pinned scripts live under
 `~/Library/Application Support/Aurora/Digest` with drafts, runs.log and
 errors.log. Every 15 minutes, generate only missing outputs for the latest
-completed 09:00 Toronto day, plus weekly on Monday. No full-day backfill.
+completed 09:00 Toronto day, plus weekly on Monday. No daily backfill.
+Starting Jan 4 the latest missing Monday retries until the next Monday cutoff.
+Treat late drafts as retrospective: current issue states can differ from cutoff.
 Stop via `launchctl bootout gui/$(id -u)/com.platinumarcade.aurora.digest`;
 move the matching plist out of ~/Library/LaunchAgents before reinstalling.
 Transfer private receipts separately. Do not run both machines concurrently.
