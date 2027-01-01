@@ -1,5 +1,5 @@
 const {execFileSync} = require('node:child_process');
-const {windowFor} = require('../digest/review.cjs');
+const {windowFor,historicalWindow} = require('../digest/review.cjs');
 const channel = 'C0AKM7KBW8N';
 
 function client(token) {
@@ -18,13 +18,17 @@ function client(token) {
   };
 }
 
-async function check(call, period, now = new Date()) {
-  const range = windowFor(period,now);
+async function check(call, period, now = new Date(), cutoff) {
+  const range = cutoff === undefined ? windowFor(period,now) : historicalWindow(period,cutoff);
+  if (Date.parse(range.end) > +now) throw Error('Future cutoff');
   const {channel:info} = await call('conversations.info',{});
   if (info?.id !== channel || info.name !== 'cto-galaga-game' || !info.is_member || info.is_archived)
     throw Error('Expected active channel membership');
   const start = Date.parse(range.start)/1000, end = Date.parse(range.end)/1000;
   const latest = Math.min(+now/1000,end+3600);
+  const heading = period === 'daily'
+    ? /Codex-Test1(?:\s+Daily|:\s+last 24 hours)\b/i
+    : /Codex-Test1\s+Weekly\b/i;
   const seen = new Set();
   let cursor = '', posts = 0, candidates = 0;
   for (let page = 0; page < 50; page++) {
@@ -37,7 +41,9 @@ async function check(call, period, now = new Date()) {
       if (seen.has(m.ts) || ts < start || ts > latest) continue;
       seen.add(m.ts);
       if (ts < end) posts++;
-      else if (m.bot_id && new RegExp('Codex-Test1\\s+'+period,'i').test(m.text)) candidates++;
+      else if (m.bot_id) {
+        if (heading.test(m.text) || m.blocks?.some(b=>heading.test(b.text?.text))) candidates++;
+      }
     }
     cursor = data.response_metadata?.next_cursor;
     if (!cursor && !data.has_more) return {...range,posts,candidates};
@@ -50,6 +56,8 @@ if (require.main === module) {
   (async () => {
     const period = process.argv[2] || 'daily';
     if (!['daily','weekly'].includes(period)) throw Error('Use daily or weekly');
+    const args = process.argv.slice(3);
+    if (args.length && (args.length !== 2 || args[0] !== '--end')) throw Error('Expected --end YYYY-MM-DD');
     let token;
     try {
       token = execFileSync('/usr/bin/security',['find-generic-password','-a',channel,
@@ -58,7 +66,7 @@ if (require.main === module) {
       if (err.status === 44) throw Error('Aurora bot entry not found; run swift tools/slack/setup.swift in Terminal');
       throw Error('Keychain read failed; check access in an unlocked macOS session');
     }
-    console.log(await check(client(token),period));
+    console.log(await check(client(token),period,new Date(),args[1]));
   })().catch(err => {
     console.error(err instanceof SyntaxError ? 'Invalid Slack response' : err.message);
     process.exitCode = 1;

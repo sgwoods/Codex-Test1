@@ -27,12 +27,15 @@ Git, an argument or a shared file. Clear clipboard afterwards.
     node tools/slack/check.cjs daily
     node tools/slack/check.cjs weekly
 
+For a past cutoff use `node tools/slack/check.cjs daily --end 2026-12-31`.
+Weekly cutoffs must be Mondays. This only reads history; it never reposts.
+
 Allow the expected Keychain read if prompted. Repeat enrollment on a new
 Mac; rotate using Keychain Access (Aurora Commander Slack). Do not reuse
 News Pipeline credentials. No scheduler changes. No posting code enabled.
 
 The checker counts history entries in the Toronto digest interval and bot
-text matching Codex-Test1 Daily or Weekly from cutoff through the earlier
+text matching Codex-Test1 Daily (also Codex-Test1: last 24 hours) or Weekly from cutoff through the earlier
 of now and one hour later. It does not fetch full threads, identify the
 sender conclusively or match all rich blocks. A zero is not proof of a
 missed post. Review discrepancies in Slack; never forward private drafts.
@@ -47,3 +50,10 @@ During parallel operation do not duplicate Modem posts. Never schedule the
 sender. Preserve .reserved and .verified alongside drafts on machine transfer.
 An unverified reservation requires manual Slack reconciliation, not retry.
 Review private feedback themes separately on Monday. No email is sent.
+
+Designate one sending Mac only. The restore Mac is not a sender. Before
+failover, stop sending on the original host, transfer private receipts and
+reconcile with Slack. Before reserving, the sender checks the channel from
+cutoff for the same dated title and stops on incomplete history. This cannot
+prevent simultaneous sends on two machines. Neither a rehearsal nor a
+successful history check authorizes posting.

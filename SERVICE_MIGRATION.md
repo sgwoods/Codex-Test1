@@ -74,6 +74,24 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### C1 comparison record (Toronto)
 
+Jan 1, main 3f7fd749: old token revoked, replacement authentication and
+channel history verified. Effective scopes channels:history, channels:read,
+chat:write only. No replacement-token post yet. Keep a single sender.
+25 triage/digest/Slack tests passed. Intercepted feedback-submit on local
+dev and check-packaged-feedback on local beta and production passed. These
+are synthetic, not fresh inbox evidence. GitHub inventory: 143 open issues,
+two tagged triage (#242, #278); do not treat labels as the full backlog.
+Before shutdown reconcile private pending, Spam, duplicates and legacy
+reports with issue IDs, document human disposition per lane and observe
+cached clients for a full week. Check for new Modem records since export;
+preserve deltas privately and verify before removing access.
+
+C2 crossover: #249 (originally 1.0.1) not reproduced by
+`npm run harness:check:live-input:production` on 1.4.3 build 1384 in a
+clean signed-out browser. A/D, Z/C, left/right deltas -109/+100, -95/+95,
+-98/+98; eight non-GET requests blocked. Not proof for cached sessions.
+79 persona-mode-parity VM checks passed, not full browser career equivalence.
+
 Dec 30 baseline, not a parity day: launchctl reported 30 launches, last
 exit 0, interval 900 seconds. One daily draft, empty errors.log. SHA-256
 of installed review.cjs and shadow.cjs matched tools/digest at 0b9da490.
@@ -81,7 +99,7 @@ This measures scheduling and code identity, not content accuracy.
 
 | Window ending 09:00 | Private draft | Modem / Slack evidence | Reconciliation |
 | --- | --- | --- | --- |
-| Dec 31 | 09:10 ET, 16 first-parent commits | Modem reports sent; Slack unverified | Counts reconciled; delivery open |
+| Dec 31 | 09:10 ET, 16 first-parent commits | Modem Slack post verified 09:01:48 ET | Counts reconciled; delivery confirmed |
 | Jan 1 | 09:11 ET | Modem 09:01 Slack post verified | Match: 1 PR opened, no main commits, merges or issue events |
 | Jan 2 | Pending | Pending | Open |
 | Jan 3 | Pending | Pending | Open |
@@ -94,7 +112,11 @@ Dec 31: local bare cache shows 76 total commits including 16 first-parent.
 Draft and GitHub PR records: 19 opened, 16 of those merged, three still
 open at cutoff (#270, #272, #289). Earlier #269 makes 17 merged. Both
 reports count one issue event. Modem output history reports Slack send;
-direct Dec 31 post verification still pending. Jan 1: bot enrollment verified,
+Dec 31 initial zero was a heading mismatch. Read-only history confirmed the
+same bot as Jan 1, the Dec 30-31 Toronto window, 76 commits and 17 merged PRs.
+The alternate "last 24 hours" matcher returned one candidate each day.
+This verifies Modem delivery, not recurring replacement delivery.
+Jan 1: bot enrollment verified,
 one Owner-approved test accepted and read back by timestamp, bot ID and exact
 text. One-time sender removed; no recurring posting authorized or enabled.
 
@@ -115,7 +137,9 @@ On a logged-in Mac with Node 22+, Git and authenticated gh, install once
 with `node tools/digest/install-shadow.cjs`. The pinned scripts live under
 `~/Library/Application Support/Aurora/Digest` with drafts, runs.log and
 errors.log. Every 15 minutes, generate only missing outputs for the latest
-completed 09:00 Toronto day, plus weekly on Monday. No full-day backfill.
+completed 09:00 Toronto day, plus weekly on Monday. No daily backfill.
+Starting Jan 4 the latest missing Monday retries until the next Monday cutoff.
+Treat late drafts as retrospective: current issue states can differ from cutoff.
 Stop via `launchctl bootout gui/$(id -u)/com.platinumarcade.aurora.digest`;
 move the matching plist out of ~/Library/LaunchAgents before reinstalling.
 Transfer private receipts separately. Do not run both machines concurrently.
@@ -145,7 +169,7 @@ Jan 1 after scope approval: Aurora-Recovery/modem-slack-0101.sealed
 contains six PNGs and one PDF matching exported sizes and repeat downloads.
 Two email HTML representations (244/805 and 415/1690 bytes) are partial,
 not original messages. Keep inert. Local iCloud folder decrypted to private-artifacts/slack-0101-readback;
-all nine reference IDs and hashes matched. No independent cloud restore yet.
+all nine reference IDs and hashes matched. Independent result below.
 On a second Mac open this third folder separately as below, then run
 `node tools/slack/verify.cjs /path/to/restored-dec30-supplement /path/to/restored-slack`.
 Original receipts remain unchanged. Jan 1 authenticated GitHub attachment
@@ -154,12 +178,25 @@ recovered all 15 PNGs. Local iCloud readback private-artifacts/github-0101-readb
 decoded 15/15 via sips and matched receipt lengths and hashes. 41/43 full;
 the two partial Slack emails were test messages. A targeted search in the
 connected Gmail account did not locate the originals; not proof of deletion.
-Owner accepted only these two partial test emails as exceptions. Close the
-attachment investigation without counting partial files as originals.
-Deferred cleanup: remove temporary files:read from the installed Slack app
-and verify effective revocation later. No scope change or cancellation now.
+Owner accepted both partial test emails. No other exception is implied.
 
 ### Second Mac drill
+
+Passed 2027-01-01: Owner's iMac Terminal confirmation at revision 48e9fe6,
+79 seconds. Four archives opened: 86 topics, 121 groups, 2,028 messages,
+41 full attachments and two accepted partial test emails. Owner confirmed
+five prompts, one topic and one image readable. No private samples retained
+in Git. This closes recovery only, not the cancellation gate.
+
+Preferred: on a second trusted Mac with FileVault, independently download
+the four directories listed below into iCloud Drive/Aurora-Recovery. With
+Node 22+ and a clean checkout, disconnect networking and run
+`bash tools/triage/restore-modem.sh`. Use Apple Passwords "Aurora Archive Recovery Key"
+only at the hidden prompt. Inspect the three Finder samples, close them,
+then confirm. Temporary data under /private/tmp is removed on normal exit,
+error or handled interrupt; after a crash check for leftover aurora-drill.*
+directories. Record only counts, date, revision, elapsed time and outcome.
+The --rehearse mode does not satisfy this gate. Manual alternative:
 
 On a different Mac download these Aurora-Recovery directories independently.
 Use RECOVERY_266.md for utility hash and key handling. From a current checkout
@@ -188,6 +225,11 @@ as 7 complete Slack files, 2 partial messages and 15 GitHub images. Inspect
 five prompts, one topic and one image offline. Record duration, date,
 revision and counts only. Keep HTML inert; securely retire temporary files
 after review. Same-Mac checks do not satisfy this gate.
+
+Jan 1 after #296: 191 scheduler launches, last exit 0, 900-second interval.
+Read-only partial Monday rehearsal against GitHub: 24 first-parent commits,
+28 PRs opened, 25 merged, one tagged issue active, two outstanding. Not a
+completed window or delivery. Use one sender only per tools/slack/README.md.
 
 Jan 4: compare daily and Monday separately, including tagged feedback-only
 updates. Jan 6: reconcile seven daily windows plus Monday, noting missing
@@ -241,14 +283,19 @@ an exact prompt backup; keep private destinations outside version control):
   human-reviewed to avoid two automatic issue writers.
 - Generate weekly stories, Monday 15:27 UTC: maintain up to five material
   story changes from evidence and select highlights for notification.
-- Weekly summary email, Monday 05:00 Eastern: inventory recipients privately
-  and confirm whether to keep this separate from weekly engineering notes.
+- Weekly summary email, Monday 05:00 Eastern: inventory recipients privately.
+
+Approved replacement: integrate stories into Monday notes, retain private
+drafts and reviewed Slack updates instead of duplicate email, and keep issue
+creation human-reviewed. Verify replacement delivery before retiring each
+equivalent automation. Remove temporary files:read after independent recovery
+and retest Slack access. No automatic posting, disablement or cancellation.
 
 Dec 30 encrypted snapshot: iCloud Drive/Aurora-Recovery/modem-1798645986171.
 Use the RECOVERY_266.md key procedure and recovery-stream.cjs open on this
 directory to restore a tar of github.json, comments.json, windigo.zip and
 sha256. Local iCloud readback matched all four source files byte for byte;
-repeat on another machine before retiring the source.
+the independent four-part drill above subsequently passed.
 
 Observed in shared Slack: daily 09:00 Toronto engineering notes and Monday
 weekly recap. Keep destination IDs, private links and exports outside Git.
