@@ -30,7 +30,9 @@ function preview({period,start,end}, {pulls,issues,commits}) {
   // Only fixed vocabulary and counts may cross into the shared channel.
   const themes = [['Player experience',/player|gameplay|hud|replay/i],
     ['Feedback and support',/feedback|triage|slack|digest/i],
-    ['Release quality',/release|test|verification|production/i]];
+    ['Release quality',/release|test|verification|production/i],
+    ['Recovery and portability',/archive|recovery|restore|portability/i],
+    ['Usage reporting',/analytics|telemetry|usage reporting/i]];
   const focus = themes.filter(([,re])=>merged.some(p=>re.test(p.title))).map(([label])=>label);
   const lines = ['Aurora Commander | '+(period==='weekly'?'Weekly':'Daily')+' | '+end.slice(0,10),
     'Through 09:00 Toronto | First-parent commits: '+main+' | PRs opened: '+opened.length+
@@ -79,6 +81,9 @@ function draft({period,start,end}, {url, pulls, issues, commits, verifiedRelease
   section('Issue activity', changed.map(i => i.state+' '+item(i)));
   lines.push('', 'Open issues now: '+open.length+'. Review active requests above before sharing.');
   if (period === 'weekly') {
+    section('Outstanding tagged feedback now', open.filter(i =>
+      i.labels?.some(l=>['feedback','triage'].includes(l.name))).map(item));
+    lines.push('Review: select up to five highlights. Verify fixes, release status, risks and next steps before sharing.');
     const links = [];
     for (const p of merged) {
       for (const i of issues) {

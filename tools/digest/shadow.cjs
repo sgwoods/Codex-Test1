@@ -6,7 +6,9 @@ const {windowFor, load, draft, preview} = require('./review.cjs');
 function pending(now, exists) {
   const daily = windowFor('daily', now);
   const ranges = [daily];
-  if (new Date(daily.end).getUTCDay() === 1) ranges.push(windowFor('weekly', now));
+  // Retry the latest Monday through the week, starting with the first trial Monday.
+  const weekly = windowFor('weekly', now);
+  if (weekly.end >= '2027-01-04') ranges.push(weekly);
   return ranges.map(range => ({range, name:range.period+'-'+range.end.slice(0,10)+'.txt'}))
     .filter(({name}) => !exists(name));
 }

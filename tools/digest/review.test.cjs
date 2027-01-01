@@ -2,6 +2,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {windowFor,historicalWindow,draft} = require('./review.cjs');
 const {pending} = require('./shadow.cjs');
+test('quiet outstanding feedback stays private and does not trigger delivery',()=>{
+  const range=historicalWindow('weekly','2027-01-04');
+  const data={commits:[],pulls:[],issues:[{number:7,title:'private detail',state:'open',labels:[{name:'feedback'}]}]};
+  assert.match(draft(range,data),/Outstanding tagged feedback now \(1\)\n- #7 private detail/);
+  assert.equal(require('./review.cjs').preview(range,data),'');
+});
 test('Monday includes feedback-only updates without publishing private titles',()=>{
   const range=historicalWindow('weekly','2027-01-04');
   const data={commits:[],pulls:[],issues:[{title:'private',labels:[{name:'triage'}],updated_at:range.start}]};
@@ -15,6 +21,9 @@ test('Monday adds weekly once, and retries only missing output', () => {
   assert.deepEqual(pending(monday,()=>false).map(j=>j.name),['daily-2027-01-04.txt','weekly-2027-01-04.txt']);
   assert.equal(pending(monday,n=>n.startsWith('daily'))[0].range.period,'weekly');
   assert.equal(pending(monday,()=>true).length,0);
+  const tuesday = new Date('2027-01-05T14:01:00Z');
+  assert.deepEqual(pending(tuesday,()=>false).map(j=>j.name),['daily-2027-01-05.txt','weekly-2027-01-04.txt']);
+  assert.deepEqual(pending(tuesday,n=>n.startsWith('weekly')).map(j=>j.name),['daily-2027-01-05.txt']);
   assert.equal(pending(new Date('2027-01-04T13:59:00Z'),()=>false).length,1);
 });
 

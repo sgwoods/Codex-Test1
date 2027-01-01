@@ -6,7 +6,8 @@ const {channel} = require('./check.cjs');
 const {windowFor} = require('../digest/review.cjs');
 
 async function deliver(root,period,approval,call,now=new Date()) {
-  const date = windowFor(period,now).end.slice(0,10);
+  const cutoff = windowFor(period,now).end;
+  const date = cutoff.slice(0,10);
   const base = join(root,period+'-'+date);
   const text = fs.readFileSync(base+'.slack.txt','utf8');
   const title = 'Aurora Commander | '+(period==='weekly'?'Weekly':'Daily')+' | '+date;
@@ -18,6 +19,14 @@ async function deliver(root,period,approval,call,now=new Date()) {
   const {channel:c} = await call('conversations.info',{channel});
   if (c?.id !== channel || c.name !== 'cto-galaga-game' || !c.is_member || c.is_archived)
     throw Error('Channel mismatch');
+  // A replacement Mac may not have the original sender's local receipts.
+  const prior = await call('conversations.history',{
+    channel,oldest:Date.parse(cutoff)/1000,inclusive:true,limit:100
+  });
+  if (!Array.isArray(prior.messages) || prior.has_more || prior.response_metadata?.next_cursor)
+    throw Error('Incomplete Slack history; reconcile manually');
+  if (prior.messages.some(m=>m.text?.split('\n',1)[0]===title))
+    throw Error('Report already present; reconcile manually');
   // Retain the reservation even when Slack acceptance is uncertain.
   fs.writeFileSync(base+'.reserved',digest,{flag:'wx',mode:0o600});
   const sent = await call('chat.postMessage',{channel,text,mrkdwn:false,unfurl_links:false,unfurl_media:false});

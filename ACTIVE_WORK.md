@@ -2,9 +2,9 @@
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 in Aurora/Pending; Dec 30 16:19 ET time-driven collectIntake completed.
-- G1/G2: [Commander](AURORA_COMMANDER.md) C1 monitoring and C2 active; C3 queued. Review after C3; no renewal implied. No cancellation.
-- D1/G6: #292 merged 13be7e39. [Four-part drill](SERVICE_MIGRATION.md#second-mac-drill): 41 full, two partial test emails accepted. Independent restore and later files:read removal pending.
-- D1: #289-291 merged through 48948d58 after two reviews. 22 focused tests passed. [Shadow reporting](SERVICE_MIGRATION.md): Dec 31/Jan 1 counts reconciled; Monday feedback preview fix installed. Verify Jan 4 live and review Jan 6.
+- G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 and C2 active. Review after C3; no renewal implied. No cancellation.
+- D1/G6: [Independent restore](SERVICE_MIGRATION.md#second-mac-drill) #298 merged 3f7fd749. Slack files:read removal verified. C2 G4/G3 resumed alongside C1 Jan 1 by Owner request; #249 not reproduced on clean production, 79 VM parity checks passed. C3 not started.
+- D1: #296 merged 13f3c274. [Shadow reporting](SERVICE_MIGRATION.md): 2/7 daily reconciled, both Modem posts verified. Monday rehearsal only; 25 tests passed including duplicate preflight. Verify Jan 4 live and review Jan 6.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
@@ -21,7 +21,7 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
   Keep offline. G4.2 controlled capture/rescue plus two pauses matched 950
   ticks; next verify actual browser focus. See linked experiment reports below.
 - G5.3 [ten seeds](tools/replay-probe/CAREERS.md): Professional median
-  1810 to 7160 with Expert lanes; both capped runs cleared by 12 min (stalls.json). Next: held-out equal caps and G4.2 browser Pause focus.
+  1810 to 7160 with Expert lanes; investigate capped runs 81006 and 81009.
 
 - Recovery sequence step 1 merged PR266 (f4f64ac7). Step 2 (G6.3) uses
   [restore instructions](RECOVERY_266.md). Step 3 (G1.3/G2.3) merged in
