@@ -202,6 +202,11 @@ five prompts, one topic and one image offline. Record duration, date,
 revision and counts only. Keep HTML inert; securely retire temporary files
 after review. Same-Mac checks do not satisfy this gate.
 
+Jan 1 after #296: 191 scheduler launches, last exit 0, 900-second interval.
+Read-only partial Monday rehearsal against GitHub: 24 first-parent commits,
+28 PRs opened, 25 merged, one tagged issue active, two outstanding. Not a
+completed window or delivery. Use one sender only per tools/slack/README.md.
+
 Jan 4: compare daily and Monday separately, including tagged feedback-only
 updates. Jan 6: reconcile seven daily windows plus Monday, noting missing
 channel evidence separately from GitHub count parity. No automatic cutover.
