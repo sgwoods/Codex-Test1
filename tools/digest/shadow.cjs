@@ -1,7 +1,7 @@
 // Run from a private directory with a separate bare Git cache.
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
-const {windowFor, load, draft} = require('./review.cjs');
+const {windowFor, load, draft, preview} = require('./review.cjs');
 
 function pending(now, exists) {
   const daily = windowFor('daily', now);
@@ -27,6 +27,12 @@ if (require.main === module) {
     const data = load(jobs.at(-1).range.start);
     for (const {name,range} of jobs) {
       const text = 'Collected '+now.toISOString()+'\n'+draft(range,data)+'\n';
+      const summary = preview(range,data);
+      if (summary) {
+        const target = name.replace('.txt','.slack.txt');
+        fs.writeFileSync(target+'.tmp',summary,{mode:0o600});
+        fs.renameSync(target+'.tmp',target);
+      }
       fs.writeFileSync(name+'.tmp',text,{mode:0o600});
       fs.renameSync(name+'.tmp',name);
       console.log('Created '+name);
