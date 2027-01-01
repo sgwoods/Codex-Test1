@@ -3,6 +3,16 @@ const assert = require('node:assert/strict');
 const {check,channel} = require('./check.cjs');
 const now = new Date('2026-12-31T14:45:00Z');
 const info = {id:channel,name:'cto-galaga-game',is_member:true};
+test('alternate 24-hour heading counts only as a daily bot post',async () => {
+  const monday = new Date('2027-01-04T14:15:00Z');
+  const text = '**Codex-Test1: last 24 hours** (Toronto)';
+  const call = async (method,p) => method === 'conversations.info' ? {channel:info} : {
+    messages:[{ts:String(p.latest-1),bot_id:'test',text},
+      {ts:String(p.latest-2),text},{ts:String(p.latest-3),bot_id:'test',text:'Other: last 24 hours'}]
+  };
+  assert.equal((await check(call,'daily',monday)).candidates,1);
+  assert.equal((await check(call,'weekly',monday)).candidates,0);
+});
 test('historical read caps at cutoff plus one hour and refuses future windows',async () => {
   const call = async (method,p) => {
     if (method === 'conversations.info') return {channel:info};

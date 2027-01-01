@@ -4,7 +4,7 @@ Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 in Aurora/Pending; Dec 30 16:19 ET time-driven collectIntake completed.
 - G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 active (D1/G6), C2/C3 queued. Review after C3; no renewal implied. No cancellation.
 - D1/G6: [Four-part drill](SERVICE_MIGRATION.md#second-mac-drill): guided rehearsal passed Jan 1, 41/43 full, two partial test emails accepted. Independent restore pending; then remove files:read. Monday consolidates stories and flags open feedback privately.
-- D1: #294 merged b0e570d0. [Shadow reporting](SERVICE_MIGRATION.md): Dec 31/Jan 1 counts reconciled; Slack candidates 0/1, first unknown. Weekly retry installed, script hashes matched, 24 tests passed. Verify Jan 4 live and review Jan 6.
+- D1: #295 merged 2433d0aa. [Shadow reporting](SERVICE_MIGRATION.md): Dec 31/Jan 1 counts reconciled and both Modem deliveries verified. Dec 31 alternate heading covered. Weekly retry installed. Verify Jan 4 live and review Jan 6.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 

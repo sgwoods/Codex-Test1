@@ -81,7 +81,7 @@ This measures scheduling and code identity, not content accuracy.
 
 | Window ending 09:00 | Private draft | Modem / Slack evidence | Reconciliation |
 | --- | --- | --- | --- |
-| Dec 31 | 09:10 ET, 16 first-parent commits | Modem reports sent; Slack unverified | Counts reconciled; delivery open |
+| Dec 31 | 09:10 ET, 16 first-parent commits | Modem Slack post verified 09:01:48 ET | Counts reconciled; delivery confirmed |
 | Jan 1 | 09:11 ET | Modem 09:01 Slack post verified | Match: 1 PR opened, no main commits, merges or issue events |
 | Jan 2 | Pending | Pending | Open |
 | Jan 3 | Pending | Pending | Open |
@@ -94,8 +94,11 @@ Dec 31: local bare cache shows 76 total commits including 16 first-parent.
 Draft and GitHub PR records: 19 opened, 16 of those merged, three still
 open at cutoff (#270, #272, #289). Earlier #269 makes 17 merged. Both
 reports count one issue event. Modem output history reports Slack send;
-Dec 31 historical check found zero matching bot headings 09:00-10:00 ET;
-delivery remains unknown. Jan 1 returned one candidate. Jan 1: bot enrollment verified,
+Dec 31 initial zero was a heading mismatch. Read-only history confirmed the
+same bot as Jan 1, the Dec 30-31 Toronto window, 76 commits and 17 merged PRs.
+The alternate "last 24 hours" matcher returned one candidate each day.
+This verifies Modem delivery, not recurring replacement delivery.
+Jan 1: bot enrollment verified,
 one Owner-approved test accepted and read back by timestamp, bot ID and exact
 text. One-time sender removed; no recurring posting authorized or enabled.
 

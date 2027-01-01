@@ -35,7 +35,7 @@ Mac; rotate using Keychain Access (Aurora Commander Slack). Do not reuse
 News Pipeline credentials. No scheduler changes. No posting code enabled.
 
 The checker counts history entries in the Toronto digest interval and bot
-text matching Codex-Test1 Daily or Weekly from cutoff through the earlier
+text matching Codex-Test1 Daily (also Codex-Test1: last 24 hours) or Weekly from cutoff through the earlier
 of now and one hour later. It does not fetch full threads, identify the
 sender conclusively or match all rich blocks. A zero is not proof of a
 missed post. Review discrepancies in Slack; never forward private drafts.
