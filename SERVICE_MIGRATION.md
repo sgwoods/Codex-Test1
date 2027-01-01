@@ -133,6 +133,16 @@ compare the 19 image hashes with filenames, parse the five prompt entries
 and inspect the receipt. Keep the key and restored material private.
 Do not count same-machine readback as independent verification.
 
+Jan 1 follow-up: ZIP message captions identify five PR252 document captures,
+five PR265 HUD/persona captures, one PR261 play example and the PR260 chart.
+For PR260 see reference-artifacts/analyses/persona-score-history/aurora-expert-veto-comparison.png
+at 277f69cf (semantic substitute, not verified original). Three PR251 links
+absent from exported body. No matching size candidates among local project
+PNG/PDF/HTML files for nine Slack files (excluding dependencies and Git).
+Channel history access does not grant file downloads. Request authorized
+originals or a private export; do not broaden bot permissions automatically.
+All 24 remain unresolved for byte recovery.
+
 Dec 30 reference investigation: 15 missing GitHub attachments trace to
 PR251 (3), PR252 (5), PR265 (5), PR261 (1), PR260 (1). Authenticated
 PR body lookup still matched 12 URLs, none on PR251; not proof of bytes.
