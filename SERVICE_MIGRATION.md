@@ -154,7 +154,10 @@ recovered all 15 PNGs. Local iCloud readback private-artifacts/github-0101-readb
 decoded 15/15 via sips and matched receipt lengths and hashes. 41/43 full;
 the two partial Slack emails were test messages. A targeted search in the
 connected Gmail account did not locate the originals; not proof of deletion.
-Seek original sender exports or Owner acceptance of partial copies.
+Owner accepted only these two partial test emails as exceptions. Close the
+attachment investigation without counting partial files as originals.
+Deferred cleanup: remove temporary files:read from the installed Slack app
+and verify effective revocation later. No scope change or cancellation now.
 
 ### Second Mac drill
 
