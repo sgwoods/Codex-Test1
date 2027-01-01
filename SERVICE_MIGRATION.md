@@ -74,6 +74,24 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### C1 comparison record (Toronto)
 
+Jan 1, main 3f7fd749: old token revoked, replacement authentication and
+channel history verified. Effective scopes channels:history, channels:read,
+chat:write only. No replacement-token post yet. Keep a single sender.
+25 triage/digest/Slack tests passed. Intercepted feedback-submit on local
+dev and check-packaged-feedback on local beta and production passed. These
+are synthetic, not fresh inbox evidence. GitHub inventory: 143 open issues,
+two tagged triage (#242, #278); do not treat labels as the full backlog.
+Before shutdown reconcile private pending, Spam, duplicates and legacy
+reports with issue IDs, document human disposition per lane and observe
+cached clients for a full week. Check for new Modem records since export;
+preserve deltas privately and verify before removing access.
+
+C2 crossover: #249 (originally 1.0.1) not reproduced by
+`npm run harness:check:live-input:production` on 1.4.3 build 1384 in a
+clean signed-out browser. A/D, Z/C, left/right deltas -109/+100, -95/+95,
+-98/+98; eight non-GET requests blocked. Not proof for cached sessions.
+79 persona-mode-parity VM checks passed, not full browser career equivalence.
+
 Dec 30 baseline, not a parity day: launchctl reported 30 launches, last
 exit 0, interval 900 seconds. One daily draft, empty errors.log. SHA-256
 of installed review.cjs and shadow.cjs matched tools/digest at 0b9da490.

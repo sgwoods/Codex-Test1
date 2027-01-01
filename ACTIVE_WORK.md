@@ -2,8 +2,8 @@
 Recovery cycle after November 2026. Owner: Codex lead in Aurora Project Lead.
 Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G2/G4: [1.4.3 live](docs/qual143.md), public f2db9f0. #285 merged; Slack confirmed. PA143PROD1384 in Aurora/Pending; Dec 30 16:19 ET time-driven collectIntake completed.
-- G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 active (D1/G6), C2/C3 queued. Review after C3; no renewal implied. No cancellation.
-- D1/G6: [Four-part drill](SERVICE_MIGRATION.md#second-mac-drill): independent iMac restore passed Jan 1 (48e9fe6, 79s), 41/43 full, two partial test emails accepted. Remove files:read and verify remaining access. #297 merged 1d8bc51f.
+- G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 and C2 active. Review after C3; no renewal implied. No cancellation.
+- D1/G6: [Independent restore](SERVICE_MIGRATION.md#second-mac-drill) #298 merged 3f7fd749. Slack files:read removal verified. C2 G4/G3 resumed alongside C1 Jan 1 by Owner request; #249 not reproduced on clean production, 79 VM parity checks passed. C3 not started.
 - D1: #296 merged 13f3c274. [Shadow reporting](SERVICE_MIGRATION.md): 2/7 daily reconciled, both Modem posts verified. Monday rehearsal only; 25 tests passed including duplicate preflight. Verify Jan 4 live and review Jan 6.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
