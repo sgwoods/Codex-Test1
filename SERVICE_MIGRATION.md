@@ -74,6 +74,15 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### C1 comparison record (Toronto)
 
+Jan 1 Platinum read-only Gmail audit: five matching conversations across
+Pending and bug/feature subjects, all synthetic and labelled Aurora/Pending.
+DEV PA-1361 (existing #278) and PA-1361B, beta PA-1384, production
+PA143PROD1384 and PA-1533: retain as delivery probes, no new issues.
+Spam search for Aurora, Web3Forms or Galaxy Guardians returned no matches.
+No messages opened or relabelled. This snapshot cannot establish week-long
+coverage, historical Modem completeness or cached-build behavior. Review
+new messages and final export delta at cutover, not just these five probes.
+
 Jan 1, main 3f7fd749: old token revoked, replacement authentication and
 channel history verified. Effective scopes channels:history, channels:read,
 chat:write only. No replacement-token post yet. Keep a single sender.
