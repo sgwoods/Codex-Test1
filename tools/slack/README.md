@@ -27,6 +27,9 @@ Git, an argument or a shared file. Clear clipboard afterwards.
     node tools/slack/check.cjs daily
     node tools/slack/check.cjs weekly
 
+For a past cutoff use `node tools/slack/check.cjs daily --end 2026-12-31`.
+Weekly cutoffs must be Mondays. This only reads history; it never reposts.
+
 Allow the expected Keychain read if prompted. Repeat enrollment on a new
 Mac; rotate using Keychain Access (Aurora Commander Slack). Do not reuse
 News Pipeline credentials. No scheduler changes. No posting code enabled.
