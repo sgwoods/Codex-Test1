@@ -1,5 +1,10 @@
 # Agent Workflow
 
+Follow the [Aurora Commander agreement](AURORA_COMMANDER.md) for the
+Owner-approved C1-C3 trial. Check ACTIVE_WORK.md for the current cycle.
+Report goal IDs, evidence, commits, worker usage, limits and next action.
+If a dependency stalls, continue safe independent work within the timebox.
+
 Adopted October 3, 2026. This operating model complements
 `MULTI_MACHINE_WORKFLOW.md` and existing conformance and release gates.
 

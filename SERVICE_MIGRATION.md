@@ -72,6 +72,30 @@ Never substitute the previous account's form or treat a 2xx as inbox receipt.
 
 ### D1 cancellation gate: reporting and history
 
+### C1 comparison record (Toronto)
+
+Dec 30 baseline, not a parity day: launchctl reported 30 launches, last
+exit 0, interval 900 seconds. One daily draft, empty errors.log. SHA-256
+of installed review.cjs and shadow.cjs matched tools/digest at 0b9da490.
+This measures scheduling and code identity, not content accuracy.
+
+| Window ending 09:00 | Private draft | Modem / Slack evidence | Reconciliation |
+| --- | --- | --- | --- |
+| Dec 31 | Pending | Pending | Open |
+| Jan 1 | Pending | Pending | Open |
+| Jan 2 | Pending | Pending | Open |
+| Jan 3 | Pending | Pending | Open |
+| Jan 4 daily | Pending | Pending | Open |
+| Jan 4 weekly | Pending | Pending | Open |
+| Jan 5 | Pending | Pending | Open |
+| Jan 6 | Pending | Pending | Open |
+
+For each row record reviewed totals and discrepancies, not private text.
+Missing evidence is unknown, never zero. Confirm quiet periods against
+source activity. Investigate missed events before accepting parity; repeat
+affected checks after fixes. Keep originals private and require separate
+Owner cancellation approval even if every row passes.
+
 Dec 30, 2026: replacement approved for parallel operation, NOT cancellation.
 The local launch agent produced a private quiet-day draft. Compare Dec 31
 through Jan 6 (Monday Jan 4 included) at 09:45 Toronto. Record missing days,
