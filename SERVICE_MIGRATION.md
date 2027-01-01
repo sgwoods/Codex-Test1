@@ -81,14 +81,22 @@ This measures scheduling and code identity, not content accuracy.
 
 | Window ending 09:00 | Private draft | Modem / Slack evidence | Reconciliation |
 | --- | --- | --- | --- |
-| Dec 31 | Pending | Pending | Open |
-| Jan 1 | Pending | Pending | Open |
+| Dec 31 | 09:10 ET, 16 first-parent commits | Modem reports sent; Slack unverified | Counts reconciled; delivery open |
+| Jan 1 | 09:11 ET | Modem 09:01 Slack post verified | Match: 1 PR opened, no main commits, merges or issue events |
 | Jan 2 | Pending | Pending | Open |
 | Jan 3 | Pending | Pending | Open |
 | Jan 4 daily | Pending | Pending | Open |
 | Jan 4 weekly | Pending | Pending | Open |
 | Jan 5 | Pending | Pending | Open |
 | Jan 6 | Pending | Pending | Open |
+
+Dec 31: local bare cache shows 76 total commits including 16 first-parent.
+Draft and GitHub PR records: 19 opened, 16 of those merged, three still
+open at cutoff (#270, #272, #289). Earlier #269 makes 17 merged. Both
+reports count one issue event. Modem output history reports Slack send;
+direct Dec 31 post verification still pending. Jan 1: bot enrollment verified,
+one Owner-approved test accepted and read back by timestamp, bot ID and exact
+text. One-time sender removed; no recurring posting authorized or enabled.
 
 For each row record reviewed totals and discrepancies, not private text.
 Missing evidence is unknown, never zero. Confirm quiet periods against

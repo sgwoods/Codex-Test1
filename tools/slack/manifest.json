@@ -1,0 +1,20 @@
+{
+  "display_information": {
+    "name": "Aurora Commander",
+    "description": "Review Aurora daily reporting and deliver approved updates."
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Aurora Commander",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "channels:read",
+        "channels:history"
+      ]
+    }
+  }
+}
