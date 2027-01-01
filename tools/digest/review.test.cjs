@@ -2,6 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {windowFor,historicalWindow,draft} = require('./review.cjs');
 const {pending} = require('./shadow.cjs');
+test('Monday includes feedback-only updates without publishing private titles',()=>{
+  const range=historicalWindow('weekly','2027-01-04');
+  const data={commits:[],pulls:[],issues:[{title:'private',labels:[{name:'triage'}],updated_at:range.start}]};
+  const text=require('./review.cjs').preview(range,data);
+  assert.match(text,/Feedback activity: 1/);
+  assert.doesNotMatch(text,/private/);
+  assert.match(draft(range,data),/human review required/);
+});
 test('Monday adds weekly once, and retries only missing output', () => {
   const monday = new Date('2027-01-04T14:01:00Z');
   assert.deepEqual(pending(monday,()=>false).map(j=>j.name),['daily-2027-01-04.txt','weekly-2027-01-04.txt']);

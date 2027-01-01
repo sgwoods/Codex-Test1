@@ -26,7 +26,7 @@ function preview({period,start,end}, {pulls,issues,commits}) {
   const merged = pulls.filter(p=>inside(p.merged_at));
   const main = commits.filter(c=>inside(c.date)).length;
   const events = issues.filter(i=>!i.pull_request && [i.created_at,i.closed_at].some(inside));
-  if (!main && !opened.length && !merged.length && !events.length) return '';
+  const active = main || opened.length || merged.length || events.length;
   // Only fixed vocabulary and counts may cross into the shared channel.
   const themes = [['Player experience',/player|gameplay|hud|replay/i],
     ['Feedback and support',/feedback|triage|slack|digest/i],
@@ -40,8 +40,9 @@ function preview({period,start,end}, {pulls,issues,commits}) {
     const feedback = issues.filter(i=>!i.pull_request && [i.created_at,i.updated_at,i.closed_at].some(inside)
       && i.labels?.some(l=>['feedback','triage'].includes(l.name)));
     if (feedback.length) lines.push('Feedback activity: '+feedback.length+' tagged issues. Review continues.');
+    if (feedback.length) return lines.join('\n');
   }
-  return lines.join('\n');
+  return active ? lines.join('\n') : '';
 }
 
 function draft({period,start,end}, {url, pulls, issues, commits, verifiedReleases=[]}) {
@@ -63,7 +64,7 @@ function draft({period,start,end}, {url, pulls, issues, commits, verifiedRelease
   }
   lines.push('First-parent commits: '+main.length+'; PRs opened: '+opened.length+
     '; merged: '+merged.length+'; issues opened or closed: '+issueEvents.length);
-  lines.push(main.length || opened.length || merged.length || issueEvents.length || releases.length
+  lines.push(preview({period,start,end},{pulls,issues,commits}) || releases.length
     ? 'Slack: human review required; do not forward this draft.'
     : 'Slack: skip (quiet window).');
   section('PRs opened in window', opened.map(item));
