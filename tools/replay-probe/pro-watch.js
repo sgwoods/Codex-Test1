@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const {machine,sources} = require('./ticks');
 
-function run(seed, profile, watch=false) {
+function run(seed, profile, watch=false, pursuit=false) {
   const {ctx,state:s} = machine(null,seed,3);
   const persona = profile==='expert' ? profile : 'professional';
   if (profile==='candidate') {
@@ -12,6 +12,15 @@ function run(seed, profile, watch=false) {
     ctx.guardiansPersonaEffectiveCfg=(state,cfg)=>({
       ...original(state,cfg),safeLane:1,holdFireDuringUrgentThreat:0
     });
+    if (pursuit) {
+      // Prefer higher-value dives while the rack is populous. Never delay cleanup.
+      const score=ctx.guardiansPersonaTargetScore;
+      ctx.guardiansPersonaTargetScore=(alien,state,cfg)=>{
+        if(alien.mode==='diving') return score(alien,state,cfg)+500;
+        if(state.aliens.filter(a=>a.hp>0).length>10 && alien.role==='flagship') return -1000;
+        return score(alien,state,cfg);
+      };
+    }
   }
   const hash=createHash('sha256');
   let ticks=0, firstLoss=null;
@@ -45,14 +54,17 @@ function run(seed, profile, watch=false) {
     firstLoss,trace:hash.digest('hex')};
 }
 
+const confirm=process.argv.includes('--confirm');
+const pursuit=confirm||process.argv.includes('--pursuit');
 const rows=[];
-for(let seed=83001;seed<=83005;seed++) {
+const start=confirm?85001:pursuit?84001:83001;
+for(let seed=start;seed<start+5;seed++) {
   for(const profile of ['professional','expert','candidate']) {
-    const result=run(seed,profile);
-    if(profile==='candidate') assert.deepEqual(run(seed,profile,true),result);
+    const result=run(seed,profile,false,pursuit);
+    if(profile==='candidate') assert.deepEqual(run(seed,profile,true,pursuit),result);
     rows.push(result);
   }
 }
 const report={sources,rows};
-if(process.argv.includes('--check')) assert.deepEqual(report,require('./pro-watch.json'));
+if(process.argv.includes('--check')) assert.deepEqual(report,require(confirm?'./confirm.json':pursuit?'./pursuit.json':'./pro-watch.json'));
 else console.log(JSON.stringify(report,null,2));
