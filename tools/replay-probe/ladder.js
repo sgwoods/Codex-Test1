@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {machine, sources} = require('./ticks');
 
-function trial(seed, persona, safeLane = false) {
+function trial(seed, persona, safeLane = false, observe = null, limit = 36000) {
   const {ctx,state} = machine(null,seed,3);
   assert.equal(ctx.guardiansHarnessPersonaCfgForKey(persona)?.name, persona);
   if (safeLane) {
@@ -17,8 +17,9 @@ function trial(seed, persona, safeLane = false) {
     };
   }
   let ticks = 0, shots = 0;
-  while (!state.gameOver && ticks < 36000) {
+  while (!state.gameOver && ticks < limit) {
     const input = ctx.galaxyGuardiansHarnessPersonaInput(state,persona);
+    if (observe) observe(state,input,ticks);
     if (input.fire) shots++;
     ctx.stepGalaxyGuardiansRuntime(state,1/60,input);
     ticks++;

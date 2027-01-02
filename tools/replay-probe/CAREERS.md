@@ -46,3 +46,18 @@ and 81009 still had seven and one enemies at cutoff. Scores include partial
 runs, not inferred endings. Next measure time since last kill and suppressed
 fire for those cases, then repeat on unseen seeds and variable timing.
 Advanced lost nine runs to shots; investigate separately. No live tuning.
+
+## C2 cutoff follow-up
+
+Baseline 13be7e39. Run `node tools/replay-probe/stalls.js --check`.
+Current source hashes in stalls.json include the newer metrics adapter;
+both ten-minute result rows still match ladder.json exactly. Last unchanged
+enemy-count intervals were 930 and 205 ticks with six and two fire inputs.
+idleReady counts visible, off-cooldown, no-shot, non-reset ticks without
+fire, not a claim about aim, cadence or deliberate suppression.
+
+Same-seed reruns with a 43,200 tick ceiling cleared naturally at 39,942
+(81006, score 7840) and 36,945 (81009, score 6380). These are slow finishes,
+not permanent stalls. Only the two censored Professional + Expert lanes
+cases were extended. Preserve the original ten-minute results; compare
+all arms with equal budgets on held-out seeds before considering tuning.
