@@ -66,6 +66,6 @@ if (process.argv.includes('--report')) {
     }
   });
   test('measured baseline matches retained evidence',()=>{
-    assert.deepEqual(report,require('./ticks-evidence.json'));
+    assert.deepEqual(report,require('./ticks-current.json'));
   });
 }

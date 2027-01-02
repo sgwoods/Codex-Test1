@@ -58,6 +58,6 @@ if (process.argv.includes('--report')) {
     assert.equal(timestep.field,'world.simT');
   });
   test('trace matches measured baseline',()=>{
-    assert.deepEqual(report,require('./aurora-evidence.json'));
+    assert.deepEqual(report,require('./aurora-current.json'));
   });
 }

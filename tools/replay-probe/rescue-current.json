@@ -1,0 +1,75 @@
+{
+  "sources": {
+    "reference-artifacts/preserved-sources/neo-galaga-history-2026-03-to-2026-04/sessions/neo-galaga-session-ngt-1774353057804-3.json": "de7facd8ba8bf00906048a9b0206c8730d00d64f1a8515cedc182c7b025c4408",
+    "tools/harness/run-gameplay.js": "3ab0dfef66fbdfa83100040725f7f5559df30400e60612216490cb81c7b55af2",
+    "src/js/00-boot.js": "56c2053901fd1371b7b7472b46635ce38c7c86fccc53784f43008116e32d8df5",
+    "src/js/05-player-flow.js": "911c0312dd968a010655321447f399bae3b9fa7a13763f5121b611944f5dd4d6",
+    "src/js/10-gameplay.js": "9aafedc92487daf8c2924d1c891f6a6b109a57f383985e94cc85f22cba091121",
+    "src/js/01-runtime-shell.js": "51aa6457e160e430db95288a2ada804507dcc0ec9ba3d241b1e9cf277cd68a9e",
+    "src/js/21-render-board.js": "0dc985230420bb1281a22992ca9cd78b8516196f81b19a6c1d71e7a761c036cc",
+    "src/js/05-player-combat.js": "c01720fd25b08ef4e439107d2aca1a3a0915149ac675f203f61d245bf94d722f",
+    "src/js/02-replay-telemetry.js": "0b77fc930f2a6581035c5c5ac1153cf1abd60978a95e473a26f94bba2dadc602",
+    "src/js/13-aurora-game-pack.js": "5c444a5bcecbbef08f5a138a0a836b54b6e26208781498e09adc22ea77c7a465",
+    "src/js/13-game-pack-registry.js": "474c9b3f232effbbc71f030745d89be49d5fbf0e51b771360592ba43098b6621",
+    "src/js/14-entity-model.js": "11773685054745ed071a6d855db2754be2ee89eed0812901334899e1ab8f1b00",
+    "src/js/06-enemy-behavior.js": "1f5df7a14c1b8819c6f73e885182d719e5e35b37fac82b545233db88e05dac31",
+    "src/js/07-capture-rescue.js": "f2dba97150a9c18ee61cf1e46b4ca993251d4669c15a8c15b3d986b954ad7aec",
+    "src/js/08-score-awards.js": "3ac30077b7327aed0feb7c9d09fb99b7a4d0393980caf36a199940b724641389",
+    "src/js/09-stage-flow.js": "83dd9fe19db4edf12c995c1080a082e46f41d6d24b178264357c4953fa94e2f8"
+  },
+  "method": "3d4c9924a584088b23d7244d92cdd16a11b7095fba54d3010e888e8f0ef747d1",
+  "fixture": "fc9bb18b95847e66ad0227810588a5712e9795dda83e145c274217b7cca56851",
+  "trace": "a9d9dec0b70e3a1bbe620f505642dac543f7269b60bd84c1a6ea664a863f6dfc",
+  "ticks": {
+    "capture_started": 48,
+    "fighter_captured": 122,
+    "player_shot": 736,
+    "captured_fighter_released": 758,
+    "fighter_rescued": 848,
+    "stage_clear": 848
+  },
+  "pauses": [
+    [
+      81,
+      111
+    ],
+    [
+      781,
+      801
+    ]
+  ],
+  "frames": 950,
+  "final": {
+    "simT": 16.260000000000034,
+    "wallMs": 17163.333333333365,
+    "score": 1400,
+    "lives": 1,
+    "dual": 1,
+    "shots": 1,
+    "hits": 1
+  },
+  "firstDifference": {
+    "launch": null,
+    "beamPaused": null,
+    "carried": null,
+    "dockPaused": null,
+    "detached": {
+      "tick": 91,
+      "field": "world.p.capBossIndex",
+      "expected": 0,
+      "actual": -1
+    },
+    "unpaused": {
+      "tick": 91,
+      "field": "world.e.0.x",
+      "expected": 137.43247134062122,
+      "actual": 137.40844328443495
+    },
+    "dockExpired": {
+      "tick": 801,
+      "field": "world.stage",
+      "expected": 1,
+      "actual": 2
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # G4.2 | Offline divergence probes
 
+Jan 2 2027, main 8e677be0: historical *-evidence.json receipts below remain
+unchanged. Same-build tests now compare *-current.json. Aurora and rescue
+outputs differed only in source hashes before repointing (rescue also hashes
+its own test file). Guardians' 720-tick tape includes source hashes: serializing
+the new capture with the historical sources header reproduced the original
+digest exactly. Do not refresh on a behavioral difference without review.
+
 ## Same-build Guardians ticks
 
 Baseline 8a0df621619baa95c93051833705734f90b22fcd, Node v26.15.1, from root:

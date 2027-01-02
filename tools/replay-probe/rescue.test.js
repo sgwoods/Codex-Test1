@@ -87,6 +87,6 @@ if (process.argv.includes('--report')) {
     assert.notDeepEqual(dockExpired.expected,dockExpired.actual);
   });
   test('capture receipt matches measured baseline',()=>{
-    assert.deepEqual(report,require('./rescue-evidence.json'));
+    assert.deepEqual(report,require('./rescue-current.json'));
   });
 }
