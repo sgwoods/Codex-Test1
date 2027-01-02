@@ -54,6 +54,8 @@ function run(seed, profile, watch=false, pursuit=false) {
     firstLoss,trace:hash.digest('hex')};
 }
 
+module.exports={run};
+if (require.main!==module) return;
 const confirm=process.argv.includes('--confirm');
 const pursuit=confirm||process.argv.includes('--pursuit');
 const rows=[];
