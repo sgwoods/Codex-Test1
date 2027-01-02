@@ -5,7 +5,7 @@ Primary chat: `019eb8a3-78b6-7ce2-acc7-4f5e64c41275`.
 - G1/G2: Owner approved [Commander](AURORA_COMMANDER.md) Dec 30 Toronto, C1 and C2 active. Review after C3; no renewal implied. No cancellation.
 - D1/G6: [Independent restore](SERVICE_MIGRATION.md#second-mac-drill) #298 merged 3f7fd749. Slack files:read removal verified. C2 G4/G3 resumed alongside C1 Jan 1 by Owner request; #249 not reproduced on clean production, 79 VM parity checks passed. C3 not started.
 - D1: #301 merged. [Shadow reporting](SERVICE_MIGRATION.md): 2/7 daily reconciled. Jan 1 Platinum: five probes, no matching Spam. Verify Monday Jan 4 and review Jan 6; cached builds and final delta still open.
-- C2 Jan 2: #293/300/302 merged. [Paired Watch](tools/replay-probe/PAIRED.md) 10/10 browser matches, no consistent score lead. Replay receipts refreshed after metadata comparison. Next: broader paired cohort and browser pause/focus.
+- C2 Jan 2: #303 merged dfdd6770. [Expanded evidence](tools/replay-probe/JAN02.md): 20 paired seeds favor lane on clears, no promotion. Pause passed; Aurora matched medians reproduced on dev 1407. Next: fresh Aurora seeds and two lane losses.
 G4 / D2: [dev-only analytics](tools/analytics/README.md) PR271 merged. Hosted SQL and Cron installed. Supabase UTC dev readback: Aurora starts 1 to 3, Guardians 0 to 1, active accounts 0 to 1; only one of three exits observed after rapid reloads. Original opt-out restored. Verify scheduled expiry and exit coverage separately. No billing change.
 ## Read First
 
@@ -20,7 +20,7 @@ Keep this packet at150 lines or fewer. Historical approvals are not release auth
 - PR268 a3d07bb1. [D0-D3](SERVICE_MIGRATION.md): verify invoices, routing, parity and recovery before retirement.
 - G3.4 joint policy repaired 14/22; fresh hits 132 to 102 but 15 new.
   Keep offline. G4.2 controlled capture/rescue plus two pauses matched 950
-  ticks; next verify actual browser focus. See linked experiment reports below.
+  ticks; browser focus separately verified Jan 2, not combined with capture.
 - G5.3 [ten seeds](tools/replay-probe/CAREERS.md): Professional median
   1810 to 7160 with Expert lanes; investigate capped runs 81006 and 81009.
 
